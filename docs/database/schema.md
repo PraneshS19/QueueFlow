@@ -10,7 +10,9 @@ Public numbers increase continuously per service so an overnight active token ca
 
 Development seed creates organisation, services, closed counters and users only. Passwords come from generated ignored local environment values. It does not insert fabricated activity. Integration tests use an isolated disposable organisation and clean up only their own fixtures. Browser verification records real test actions in the development organisation.
 
-The overview reports the current daily queue cohort and its outcomes; the waiting count includes active carryover tickets. Historical charts group arrivals and their outcomes by arrival date in the organisation timezone. These are cohort reports rather than a ledger of completion events grouped independently by completion date.
+The overview reports each event on its local day: a carried-over ticket completed today counts as today's completion even if it joined yesterday. Waiting includes all active carryover tickets. Historical multi-day charts group arrivals and their outcomes by arrival date in the current organisation timezone; those charts are cohort reports. Reporting bounds use PostgreSQL IANA/DST conversion. Utilisation intersects service intervals with actual desk-open sessions and clips both to the selected calendar range, including sessions opened earlier.
+
+Queue sequence high-water marks survive token removal and timezone/day changes. User/organisation locks protect counter actions and concurrent administrator retirement. The reporting-index migration adds calledAt/completedAt and counter-session interval indexes. See the [detailed ER diagram](er-diagram.md).
 
 Retention policy: sessions expire after seven days and the session store prunes them. Retain operational events and predictions for 365 days by default; production removal must be separately approved and preceded by backup/export. No automatic irreversible token purge is enabled. Do not collect names, phone numbers or emails for guest tickets. PostgreSQL backups, encryption and restore drills must be configured when a production provider is provisioned.
 

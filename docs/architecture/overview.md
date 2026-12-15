@@ -100,3 +100,23 @@ flowchart LR
 ```
 
 Prefer same-site custom subdomains or same-origin proxy for cookies. Render free services may sleep; this is unsuitable for always-on operational queues. Keep the API on one instance until distributed Socket.IO fanout and transaction contention have been evaluated.
+
+The [detailed ER diagram](../database/er-diagram.md) includes keys, timestamps, session storage and audit/model relations. Reporting resolves calendar boundaries in PostgreSQL using the organisation's IANA timezone, including DST. Daily overview metrics follow each event's timestamp; multi-day charts group arrivals and their outcomes by arrival date. Utilisation intersects service intervals with actual open-counter sessions, clipping both to the selected calendar range.
+
+```mermaid
+sequenceDiagram
+  participant UI as Browser at app domain
+  participant Proxy as Same-origin REST proxy
+  participant API as Render Express
+  participant DB as Neon PostgreSQL
+  UI->>Proxy: /api/v1/auth/csrf and login
+  Proxy->>API: Forward request and secure session cookie
+  API->>DB: Persist CSRF/session before replying
+  API-->>Proxy: Host-only HttpOnly Secure SameSite=Lax cookie
+  Proxy-->>UI: Cookie belongs to app domain
+  UI->>API: WSS public invalidation connection (explicit socket origin)
+  API-->>UI: serviceId + revision only
+  UI->>Proxy: Fetch private ticket or role-authorised state
+```
+
+Direct cross-origin WSS does not assume the app-domain cookie is available at the API hostname. It carries public invalidations; private data always comes through the authenticated REST path. Same-origin Docker verifies the full cookie/room path. Actual provider domains and proxy headers remain a hosted acceptance check, not a claimed completed deployment.

@@ -1,5 +1,5 @@
 {
-  "version": "queueflow-1f7122d90381",
+  "version": "queueflow-d002d93ac503",
   "source": "synthetic",
   "selected": "random_forest",
   "eligible": true,
@@ -16,10 +16,14 @@
     "arrival_rate",
     "workload"
   ],
+  "protocol": "arrival-purged-chronological-v2",
+  "dataset_sha256": "1f7122d90381fbf49ef7339b7765e583d54a4116ff9f83b125cd1f1993a92485",
+  "configuration_sha256": "27b085564d898e06e230724d0d68beb68f389ee197abab8c9c8156503b12dd79",
   "rows": {
     "train": 33247,
     "validation": 7067,
-    "test": 7145
+    "test": 7145,
+    "purged": 169
   },
   "boundaries": {
     "validation_start": "2026-03-04 13:36:16.779980166+00:00",
@@ -58,7 +62,7 @@
       },
       "test": {
         "mae": 4.716334848480525,
-        "rmse": 8.119641123342264,
+        "rmse": 8.119641123342266,
         "r2": 0.9749087456048594
       }
     },
@@ -75,5 +79,5 @@
       }
     }
   },
-  "note": "Synthetic experiment only. Never an operational accuracy claim."
+  "note": "Synthetic experiments never establish operational accuracy. Real-data activation requires independent validation."
 }

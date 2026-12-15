@@ -21,6 +21,7 @@ io.on('connection', async (socket) => {
   void socket.join('public-queues');
   const req = socket.request as IncomingMessage & { session?: Session & Partial<SessionData> };
   try {
+    const rooms: string[] = [];
     const user = req.session?.userId
       ? await db.user.findUnique({ where: { id: req.session.userId } })
       : null;
@@ -32,12 +33,12 @@ io.on('connection', async (socket) => {
         where: { organisationId: org.id, archived: false },
         select: { id: true },
       });
-      await socket.join(services.map((service) => `service:${service.id}`));
+      rooms.push(...services.map((service) => `service:${service.id}`));
     }
     const ticket = await currentTicket(req.session?.ticketId, req.session?.ticketCredential);
-    if (ticket) await socket.join(`ticket:${ticket.id}`);
+    if (ticket) rooms.push(`ticket:${ticket.id}`);
     if (user?.active) {
-      await socket.join(`staff:${user.organisationId}`);
+      rooms.push(`staff:${user.organisationId}`);
       const counters = await db.counter.findMany({
         where: {
           service: { organisationId: user.organisationId },
@@ -45,8 +46,9 @@ io.on('connection', async (socket) => {
         },
         select: { id: true },
       });
-      await socket.join(counters.map((counter) => `counter:${counter.id}`));
+      rooms.push(...counters.map((counter) => `counter:${counter.id}`));
     }
+    if (socket.connected) await socket.join(rooms);
   } catch {
     /* Public invalidation and HTTP recovery remain available during transient DB outages. */
   }

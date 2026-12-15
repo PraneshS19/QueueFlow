@@ -97,6 +97,8 @@ model Token {
   @@index([queueId,status,sequence])
   @@index([counterId,status])
   @@index([joinedAt])
+  @@index([calledAt])
+  @@index([completedAt])
   @@index([guestId,status])
 }
 model TokenEvent {
@@ -117,6 +119,7 @@ model CounterSession {
   openedAt DateTime @default(now()) @db.Timestamptz(3)
   closedAt DateTime? @db.Timestamptz(3)
   @@index([counterId,closedAt])
+  @@index([openedAt,closedAt])
 }
 model ModelVersion {
   id String @id @default(uuid())

@@ -14,7 +14,11 @@ const loginLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too many sign-in attempts. Please try again later.' },
 });
-authRouter.get('/csrf', (req, res) => res.json({ token: csrfToken(req) }));
+authRouter.get('/csrf', async (req, res) => {
+  const token = csrfToken(req);
+  await saveSession(req);
+  res.json({ token });
+});
 authRouter.get('/me', async (req, res) => {
   const user = req.session.userId
     ? await db.user.findUnique({ where: { id: req.session.userId } })

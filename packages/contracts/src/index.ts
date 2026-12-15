@@ -39,6 +39,7 @@ export interface Counter {
   serviceId: string;
   open: boolean;
   tokenId: string | null;
+  ownerId?: string | null;
 }
 export interface User {
   id: string;

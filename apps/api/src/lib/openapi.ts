@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import { joinSchema, loginSchema, serviceSchema } from '@queueflow/contracts';
+import { apiSchemas, responseNames } from './api-schemas.js';
 const response = {
   description:
-    'Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.',
+    'Successful response. Resources are returned directly. Staff history uses {tickets,services,page,pages,total}; admin token pagination uses {data,page,limit,total,pages}. All queue/session responses use Cache-Control: no-store.',
   content: { 'application/json': { schema: {} } },
 };
 const paths: Record<string, Record<string, unknown>> = {};
@@ -21,7 +22,62 @@ function route(method: string, path: string, summary: string, privileged = false
       schema: { type: 'string' },
       description: 'Obtain from GET /auth/csrf; rotated after login/logout.',
     });
+  if (method === 'get' && ['/staff/history', '/admin/tokens', '/admin/analytics'].includes(path)) {
+    const queries =
+      path === '/admin/analytics'
+        ? ['days']
+        : path === '/staff/history'
+          ? ['page', 'limit', 'search']
+          : ['page', 'limit', 'status', 'serviceId'];
+    for (const name of queries)
+      parameters.push({
+        name,
+        in: 'query',
+        required: false,
+        schema: ['page', 'limit', 'days'].includes(name)
+          ? {
+              type: 'integer',
+              minimum: 1,
+              ...(name === 'limit'
+                ? { maximum: path === '/staff/history' ? 100 : 100 }
+                : name === 'days'
+                  ? { maximum: 90 }
+                  : {}),
+            }
+          : { type: 'string' },
+      });
+  }
+  if (path.endsWith('/call-next'))
+    parameters.push({
+      name: 'Idempotency-Key',
+      in: 'header',
+      required: false,
+      schema: { type: 'string', format: 'uuid' },
+      description: 'Reuse the same key when retrying this call, including after completion.',
+    });
   paths[path] ??= {};
+  const name =
+    method === 'get'
+      ? responseNames[path]
+      : path === '/queues/join'
+        ? 'Ticket'
+        : path === '/auth/login'
+          ? 'LoginResult'
+          : path === '/auth/logout'
+            ? 'LogoutResult'
+            : 'Ok';
+  const resourceSchema = name ? { $ref: `#/components/schemas/${name}` } : undefined;
+  const success = resourceSchema
+    ? {
+        ...response,
+        content: {
+          'application/json': {
+            schema:
+              path === '/auth/me' ? { anyOf: [resourceSchema, { type: 'null' }] } : resourceSchema,
+          },
+        },
+      }
+    : response;
   paths[path][method] = {
     summary,
     ...(privileged ? { security: [{ cookieAuth: [] }] } : {}),
@@ -35,14 +91,19 @@ function route(method: string, path: string, summary: string, privileged = false
         }
       : {}),
     responses: {
-      '200': response,
-      ...(path === '/queues/join' ? { '201': response } : {}),
+      ...(path === '/queues/join' || (path === '/admin/staff' && method === 'post')
+        ? { '201': success }
+        : { '200': success }),
       '400': { description: 'Invalid input' },
       '401': { description: 'Sign-in required' },
       '403': { description: 'Role, ownership, origin or CSRF denied' },
+      '404': { description: 'Resource not found' },
       '409': { description: 'State conflict or duplicate record' },
       '429': { description: 'Rate limit exceeded' },
       '500': { description: 'Unexpected error; no internal details exposed' },
+      ...(path === '/ready'
+        ? { '503': { description: 'Database unavailable; do not route traffic' } }
+        : {}),
     },
   };
 }
@@ -94,16 +155,23 @@ for (const name of [
   );
 route('put', '/admin/services/{id}', 'Create or update service', true, 'ServiceInput');
 route('delete', '/admin/services/{id}', 'Archive inactive service; preserve history', true);
-route('put', '/admin/counters/{id}', 'Create or edit a closed counter', true);
+route('put', '/admin/counters/{id}', 'Create or edit a closed counter', true, 'CounterInput');
 route('delete', '/admin/counters/{id}', 'Remove unused counter', true);
-route('post', '/admin/staff', 'Create staff or administrator (12+ character password)', true);
+route(
+  'post',
+  '/admin/staff',
+  'Create staff or administrator (12+ characters; max 72 UTF-8 bytes)',
+  true,
+  'StaffInput',
+);
 route(
   'patch',
   '/admin/staff/{id}',
-  'Edit name/role or deactivate access; self-demotion blocked',
+  'Edit name/role or deactivate access; self-demotion and last-admin removal blocked; close owned desks first',
   true,
+  'StaffUpdate',
 );
-route('put', '/admin/settings', 'Update organisation name and IANA timezone', true);
+route('put', '/admin/settings', 'Update organisation name and IANA timezone', true, 'Settings');
 export const openapi = {
   openapi: '3.1.0',
   info: {
@@ -120,6 +188,9 @@ export const openapi = {
       Join: z.toJSONSchema(joinSchema),
       Login: z.toJSONSchema(loginSchema),
       ServiceInput: z.toJSONSchema(serviceSchema),
+      ...Object.fromEntries(
+        Object.entries(apiSchemas).map(([name, schema]) => [name, z.toJSONSchema(schema)]),
+      ),
     },
   },
 };

@@ -26,6 +26,7 @@ import { snapshot, currentTicket } from './modules/queues/read.js';
 import { cancelTicket, counterAction, joinQueue, tokenAction } from './modules/queues/service.js';
 export const app = express();
 app.disable('x-powered-by');
+app.disable('etag');
 app.set('trust proxy', env.TRUST_PROXY);
 app.use(helmet());
 app.use(
@@ -42,15 +43,28 @@ app.use(
       'req.headers.x-csrf-token',
       'res.headers.set-cookie',
     ],
-    autoLogging: env.NODE_ENV !== 'test',
+    autoLogging: env.NODE_ENV === 'production',
+    serializers: {
+      req: (request) => ({ id: request.id, method: request.method, url: request.url }),
+      res: (response) => ({ statusCode: response.statusCode }),
+    },
   }),
 );
 app.use(express.json({ limit: '32kb' }));
+app.use('/api', (_req, res, next) => {
+  // Session and queue state must never be reused by browser/CDN caches.
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 app.get('/api/v1/health', (_req, res) => res.json({ status: 'ok' }));
 app.get('/api/v1/openapi.json', (_req, res) => res.json(openapi));
 app.get('/api/v1/ready', async (_req, res) => {
-  await db.$queryRaw`SELECT 1`;
-  res.json({ status: 'ready' });
+  try {
+    await db.$queryRaw`SELECT 1`;
+    res.json({ status: 'ready' });
+  } catch {
+    res.status(503).json({ status: 'unavailable' });
+  }
 });
 app.use(
   '/api',
@@ -172,7 +186,8 @@ app.post('/api/v1/staff/tokens/:id/:action', async (req, res) => {
 });
 app.use('/api/v1/admin', authenticate, adminRouter);
 app.use((_req, _res, next) => next(new AppError(404, 'Endpoint not found.')));
-const errors: ErrorRequestHandler = (error: unknown, req, res, _next) => {
+const errors: ErrorRequestHandler = (error: unknown, req, res, next) => {
+  if (res.headersSent) return next(error);
   if (
     error &&
     typeof error === 'object' &&

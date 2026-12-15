@@ -44,15 +44,15 @@ export async function joinQueue(serviceId: string, idempotencyKey: string, guest
       const open = await tx.counter.count({ where: { serviceId, open: true } });
       if (!open) throw new AppError(409, 'No counters are open for this service.');
       const day = dayKey(service.organisation.timezone);
-      const lastToken = await tx.token.findFirst({
-        where: { queue: { serviceId } },
-        orderBy: { sequence: 'desc' },
-        select: { sequence: true },
+      const lastQueue = await tx.queue.aggregate({
+        where: { serviceId },
+        _max: { sequence: true },
       });
+      const nextSequence = (lastQueue._max.sequence || 0) + 1;
       const queue = await tx.queue.upsert({
         where: { serviceId_day: { serviceId, day } },
-        create: { serviceId, day, sequence: (lastToken?.sequence || 0) + 1 },
-        update: { sequence: { increment: 1 } },
+        create: { serviceId, day, sequence: nextSequence },
+        update: { sequence: nextSequence },
       });
       const token = await tx.token.create({
         data: {
@@ -72,6 +72,12 @@ export async function joinQueue(serviceId: string, idempotencyKey: string, guest
   );
 }
 type Actor = { id: string; role: 'STAFF' | 'ADMIN'; organisationId: string };
+async function lockActor(tx: Prisma.TransactionClient, actor: Actor) {
+  await tx.$queryRaw`SELECT id FROM "User" WHERE id=${actor.id} FOR UPDATE`;
+  const user = await tx.user.findUnique({ where: { id: actor.id } });
+  if (!user?.active || user.role !== actor.role || user.organisationId !== actor.organisationId)
+    throw new AppError(403, 'Your access changed. Sign in again.');
+}
 function ownsCounter(counter: { ownerId: string | null }, actor: Actor) {
   if (actor.role !== 'ADMIN' && counter.ownerId !== actor.id)
     throw new AppError(403, 'This counter is assigned to another staff member.');
@@ -84,6 +90,7 @@ export async function counterAction(
 ) {
   return db.$transaction(
     async (tx) => {
+      await lockActor(tx, actor);
       const preview = await tx.counter.findUnique({ where: { id } });
       if (!preview) throw new AppError(404, 'Counter not found.');
       const service = await lockService(tx, preview.serviceId);
@@ -91,6 +98,8 @@ export async function counterAction(
         throw new AppError(403, 'Counter access denied.');
       await tx.$queryRaw`SELECT id FROM "Counter" WHERE id=${id} FOR UPDATE`;
       const counter = await tx.counter.findUniqueOrThrow({ where: { id } });
+      if (counter.serviceId !== service.id)
+        throw new AppError(409, 'Counter configuration changed. Reload and retry.');
       const active = await tx.token.findFirst({
         where: { counterId: id, status: { in: ['CALLED', 'SERVING'] } },
       });
@@ -164,6 +173,7 @@ export async function tokenAction(
   actor: Actor,
 ) {
   return db.$transaction(async (tx) => {
+    await lockActor(tx, actor);
     const preview = await tx.token.findUnique({ where: { id }, include: { queue: true } });
     if (!preview) throw new AppError(404, 'Ticket not found.');
     const service = await lockService(tx, preview.queue.serviceId);

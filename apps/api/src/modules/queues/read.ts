@@ -1,12 +1,22 @@
 import { estimateWait, type Snapshot, type Ticket, type Overview } from '@queueflow/contracts';
 import { db } from '../../lib/db.js';
-import { dayKey, hashCredential } from './service.js';
+import { hashCredential } from './service.js';
+import { reportingWindow } from '../../lib/reporting.js';
 export async function snapshot(privileged = false, organisationId?: string): Promise<Snapshot> {
   const org = organisationId
     ? await db.organisation.findUnique({ where: { id: organisationId } })
     : await db.organisation.findFirst();
   if (!org) return { services: [], counters: [], tickets: [], overview: emptyOverview() };
-  const today = dayKey(org.timezone);
+  const window = privileged ? await reportingWindow(org.timezone) : null;
+  const todayActivity = window
+    ? [
+        { joinedAt: { gte: window.start, lt: window.end } },
+        { calledAt: { gte: window.start, lt: window.end } },
+        { completedAt: { gte: window.start, lt: window.end } },
+        { cancelledAt: { gte: window.start, lt: window.end } },
+        { noShowAt: { gte: window.start, lt: window.end } },
+      ]
+    : [];
   const services = await db.service.findMany({
     where: { organisationId: org.id, archived: false },
     include: {
@@ -16,10 +26,7 @@ export async function snapshot(privileged = false, organisationId?: string): Pro
           tokens: {
             where: privileged
               ? {
-                  OR: [
-                    { status: { in: ['WAITING', 'CALLED', 'SERVING'] } },
-                    { queue: { day: today } },
-                  ],
+                  OR: [{ status: { in: ['WAITING', 'CALLED', 'SERVING'] } }, ...todayActivity],
                 }
               : {
                   OR: [
@@ -39,15 +46,30 @@ export async function snapshot(privileged = false, organisationId?: string): Pro
       s.queues.flatMap((q) => q.tokens.map((t) => ({ ...t, serviceId: s.id, day: q.day }))),
     )
     .sort((a, b) => a.joinedAt.getTime() - b.joinedAt.getTime() || a.sequence - b.sequence);
+  const activeByCounter = new Map(
+    all
+      .filter((t) => t.counterId && ['CALLED', 'SERVING'].includes(t.status))
+      .map((t) => [t.counterId, t.id]),
+  );
+  const positions = new Map<string, number>();
+  const waitingByService = new Map<string, number>();
+  const publicIds = new Set<string>();
+  for (const token of all) {
+    if (token.status === 'WAITING') {
+      const position = (waitingByService.get(token.serviceId) || 0) + 1;
+      waitingByService.set(token.serviceId, position);
+      positions.set(token.id, position);
+      if (position <= 6) publicIds.add(token.id);
+    } else if (['CALLED', 'SERVING'].includes(token.status)) publicIds.add(token.id);
+  }
   const counters = services.flatMap((s) =>
     s.counters.map((c) => ({
       id: c.id,
       name: c.name,
       serviceId: c.serviceId,
       open: c.open,
-      tokenId:
-        all.find((t) => t.counterId === c.id && ['CALLED', 'SERVING'].includes(t.status))?.id ||
-        null,
+      ...(privileged ? { ownerId: c.ownerId } : {}),
+      tokenId: activeByCounter.get(c.id) || null,
     })),
   );
   const mappedServices = services.map((s) => ({
@@ -57,14 +79,17 @@ export async function snapshot(privileged = false, organisationId?: string): Pro
     prefix: s.prefix,
     averageMinutes: s.averageMinutes,
     paused: s.paused,
-    waiting: all.filter((t) => t.serviceId === s.id && t.status === 'WAITING').length,
+    waiting: waitingByService.get(s.id) || 0,
     activeCounters: s.counters.filter((c) => c.open).length,
   }));
+  const serviceMap = new Map(mappedServices.map((s) => [s.id, s]));
+  const busyByService = new Map<string, number>();
+  for (const c of counters)
+    if (c.open && c.tokenId)
+      busyByService.set(c.serviceId, (busyByService.get(c.serviceId) || 0) + 1);
   const tickets: Ticket[] = all.map((t) => {
-    const s = mappedServices.find((s) => s.id === t.serviceId)!;
-    const ahead = all
-      .filter((x) => x.serviceId === s.id && x.status === 'WAITING')
-      .findIndex((x) => x.id === t.id);
+    const s = serviceMap.get(t.serviceId)!;
+    const ahead = (positions.get(t.id) || 1) - 1;
     return {
       id: t.id,
       number: t.number,
@@ -78,25 +103,25 @@ export async function snapshot(privileged = false, organisationId?: string): Pro
       position: t.status === 'WAITING' ? ahead + 1 : 0,
       estimateMinutes:
         t.status === 'WAITING'
-          ? estimateWait(
-              ahead,
-              s.activeCounters,
-              counters.filter((c) => c.serviceId === s.id && c.open && c.tokenId).length,
-              s.averageMinutes,
-            )
+          ? estimateWait(ahead, s.activeCounters, busyByService.get(s.id) || 0, s.averageMinutes)
           : null,
     };
   });
   const todayTokens = privileged
     ? await db.token.findMany({
-        where: { queue: { day: today, service: { organisationId: org.id } } },
+        where: {
+          OR: todayActivity,
+          queue: { service: { organisationId: org.id } },
+        },
       })
     : [];
+  const isToday = (date: Date | null) =>
+    !!date && !!window && date >= window.start && date < window.end;
   const waits = todayTokens
-    .filter((t) => t.calledAt)
+    .filter((t) => isToday(t.calledAt))
     .map((t) => (t.calledAt!.getTime() - t.joinedAt.getTime()) / 60000);
   const durations = todayTokens
-    .filter((t) => t.completedAt && t.startedAt)
+    .filter((t) => isToday(t.completedAt) && t.startedAt)
     .map((t) => (t.completedAt!.getTime() - t.startedAt!.getTime()) / 60000);
   const average = (values: number[]) =>
     values.length
@@ -110,12 +135,14 @@ export async function snapshot(privileged = false, organisationId?: string): Pro
       hour12: false,
     }).format(date) + ':00';
   for (const t of todayTokens) {
-    const key = hour(t.joinedAt);
-    const row = hours.get(key) || { hour: key, arrivals: 0, completed: 0 };
-    row.arrivals++;
-    hours.set(key, row);
-    if (t.completedAt) {
-      const completedHour = hour(t.completedAt);
+    if (isToday(t.joinedAt)) {
+      const key = hour(t.joinedAt);
+      const row = hours.get(key) || { hour: key, arrivals: 0, completed: 0 };
+      row.arrivals++;
+      hours.set(key, row);
+    }
+    if (isToday(t.completedAt)) {
+      const completedHour = hour(t.completedAt!);
       const completed = hours.get(completedHour) || {
         hour: completedHour,
         arrivals: 0,
@@ -127,11 +154,11 @@ export async function snapshot(privileged = false, organisationId?: string): Pro
   }
   const overview: Overview = privileged
     ? {
-        total: todayTokens.length,
+        total: todayTokens.filter((t) => isToday(t.joinedAt)).length,
         waiting: all.filter((t) => t.status === 'WAITING').length,
-        completed: todayTokens.filter((t) => t.status === 'COMPLETED').length,
-        missed: todayTokens.filter((t) => t.status === 'NO_SHOW').length,
-        cancelled: todayTokens.filter((t) => t.status === 'CANCELLED').length,
+        completed: todayTokens.filter((t) => isToday(t.completedAt)).length,
+        missed: todayTokens.filter((t) => isToday(t.noShowAt)).length,
+        cancelled: todayTokens.filter((t) => isToday(t.cancelledAt)).length,
         averageWait: average(waits),
         averageService: average(durations),
         hourly: [...hours.values()].sort((a, b) => a.hour.localeCompare(b.hour)),
@@ -146,15 +173,7 @@ export async function snapshot(privileged = false, organisationId?: string): Pro
     counters,
     tickets: privileged
       ? tickets
-      : tickets.filter(
-          (t) =>
-            ['CALLED', 'SERVING'].includes(t.status) ||
-            recentlyCalled.some((x) => x.id === t.id) ||
-            tickets
-              .filter((x) => x.serviceId === t.serviceId && x.status === 'WAITING')
-              .slice(0, 6)
-              .some((x) => x.id === t.id),
-        ),
+      : tickets.filter((t) => publicIds.has(t.id) || recentlyCalled.some((x) => x.id === t.id)),
     overview,
   };
 }
@@ -177,12 +196,20 @@ export async function currentTicket(id?: string, credential?: string): Promise<T
     include: { queue: { include: { service: { include: { counters: true } } } } },
   });
   if (!token || token.accessHash !== hashCredential(credential)) return null;
-  const waiters = await db.token.findMany({
-    where: { queue: { serviceId: token.queue.serviceId }, status: 'WAITING' },
-    orderBy: [{ joinedAt: 'asc' }, { sequence: 'asc' }],
-    select: { id: true },
-  });
-  const position = token.status === 'WAITING' ? waiters.findIndex((t) => t.id === id) + 1 : 0;
+  const position =
+    token.status === 'WAITING'
+      ? 1 +
+        (await db.token.count({
+          where: {
+            queue: { serviceId: token.queue.serviceId },
+            status: 'WAITING',
+            OR: [
+              { joinedAt: { lt: token.joinedAt } },
+              { joinedAt: token.joinedAt, sequence: { lt: token.sequence } },
+            ],
+          },
+        }))
+      : 0;
   const service = token.queue.service;
   const active = service.counters.filter((c) => c.open);
   const busy = await db.token.count({

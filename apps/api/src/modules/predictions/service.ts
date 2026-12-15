@@ -86,16 +86,15 @@ export async function predictTicket(ticket: Ticket, persist = false): Promise<Ti
           version: z.string().nullable().optional(),
         })
         .parse(await response.json());
-      if (['baseline', 'unavailable', 'observed'].includes(value.source)) {
+      if (['baseline', 'unavailable'].includes(value.source)) {
         minutes = value.minutes;
         source = value.source;
-        if (value.version) {
-          const version = await db.modelVersion.findUnique({ where: { version: value.version } });
-          if (version?.active && version.source === 'observed') modelVersionId = version.id;
-          else if (value.source === 'observed') {
-            minutes = ticket.estimateMinutes;
-            source = 'baseline';
-          }
+      } else if (value.source === 'observed' && value.version && value.minutes !== null) {
+        const version = await db.modelVersion.findUnique({ where: { version: value.version } });
+        if (version?.active && version.source === 'observed') {
+          modelVersionId = version.id;
+          minutes = value.minutes;
+          source = 'observed';
         }
       }
     }
@@ -119,10 +118,10 @@ export async function forecast(organisationId: string) {
   if (!rows.length) return { status: 'insufficient_data', forecast: [] };
   const observedDates = [...new Set(rows.map((r) => r.date))];
   const observations = observedDates.flatMap((date) =>
-    Array.from({ length: 8 }, (_, i) => ({
+    Array.from({ length: 24 }, (_, i) => ({
       date,
-      hour: 9 + i,
-      arrivals: rows.find((r) => r.date === date && r.hour === 9 + i)?.arrivals || 0,
+      hour: i,
+      arrivals: rows.find((r) => r.date === date && r.hour === i)?.arrivals || 0,
     })),
   );
   try {
@@ -133,10 +132,20 @@ export async function forecast(organisationId: string) {
       signal: AbortSignal.timeout(1000),
     });
     if (response.ok)
-      return (await response.json()) as {
-        status: string;
-        forecast: { weekday: number; hour: number; arrivals: number }[];
-      };
+      return z
+        .object({
+          status: z.enum(['ready', 'insufficient_data', 'unavailable']),
+          forecast: z
+            .array(
+              z.object({
+                weekday: z.number().int().min(0).max(6),
+                hour: z.number().int().min(0).max(23),
+                arrivals: z.number().min(0).max(100000),
+              }),
+            )
+            .max(168),
+        })
+        .parse(await response.json());
   } catch {
     /* Forecast can be unavailable without affecting queues. */
   }

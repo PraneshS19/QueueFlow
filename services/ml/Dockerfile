@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 WORKDIR /app
-COPY requirements.lock.txt .
-RUN pip install --no-cache-dir -r requirements.lock.txt
+COPY requirements-runtime.lock.txt .
+RUN pip install --no-cache-dir -r requirements-runtime.lock.txt
 COPY . .
 RUN useradd --create-home queueflow && mkdir -p models && chown -R queueflow:queueflow /app
 USER queueflow

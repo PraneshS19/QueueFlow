@@ -68,11 +68,13 @@ adminRouter.get('/tokens', async (req, res) => {
 adminRouter.put('/services/:id', async (req, res) => {
   const input = serviceSchema.parse(req.body);
   const id = String(req.params.id);
-  const existing = await db.service.findUnique({ where: { id } });
-  if (existing && existing.organisationId !== req.actor!.organisationId)
-    throw new AppError(403, 'Service access denied.');
   await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Organisation" WHERE id=${req.actor!.organisationId} FOR UPDATE`;
     await tx.$queryRaw`SELECT id FROM "Service" WHERE id=${id} FOR UPDATE`;
+    const existing = await tx.service.findUnique({ where: { id } });
+    if (existing && existing.organisationId !== req.actor!.organisationId)
+      throw new AppError(403, 'Service access denied.');
+    if (existing?.archived) throw new AppError(409, 'Archived services cannot be edited.');
     await tx.service.upsert({
       where: { id },
       create: { id, ...input, organisationId: req.actor!.organisationId },
@@ -127,6 +129,12 @@ adminRouter.put('/counters/:id', async (req, res) => {
       await tx.$queryRaw`SELECT id FROM "Service" WHERE id=${serviceId} FOR UPDATE`;
     await tx.$queryRaw`SELECT id FROM "Counter" WHERE id=${id} FOR UPDATE`;
     const existing = await tx.counter.findUnique({ where: { id }, include: { service: true } });
+    const target = await tx.service.findFirst({
+      where: { id: value.serviceId, organisationId: req.actor!.organisationId, archived: false },
+    });
+    if (!target) throw new AppError(404, 'Service not found.');
+    if (existing && existing.serviceId !== preview?.serviceId)
+      throw new AppError(409, 'Counter configuration changed. Reload and retry.');
     if (existing) {
       if (existing.service.organisationId !== req.actor!.organisationId)
         throw new AppError(403, 'Counter access denied.');
@@ -152,6 +160,8 @@ adminRouter.delete('/counters/:id', async (req, res) => {
     await tx.$queryRaw`SELECT id FROM "Counter" WHERE id=${id} FOR UPDATE`;
     const counter = await tx.counter.findUnique({ where: { id } });
     if (!counter) throw new AppError(404, 'Counter not found.');
+    if (counter.serviceId !== preview.serviceId)
+      throw new AppError(409, 'Counter configuration changed. Reload and retry.');
     if (counter.open) throw new AppError(409, 'Close this counter first.');
     if (
       (await tx.token.count({ where: { counterId: id } })) ||
@@ -177,7 +187,13 @@ adminRouter.post('/staff', async (req, res) => {
     .object({
       name: z.string().min(2).max(80),
       email: z.email(),
-      password: z.string().min(12).max(128),
+      password: z
+        .string()
+        .min(12)
+        .refine(
+          (value) => Buffer.byteLength(value, 'utf8') <= 72,
+          'Password must be at most 72 UTF-8 bytes.',
+        ),
       role: z.enum(['STAFF', 'ADMIN']),
     })
     .parse(req.body);
@@ -203,11 +219,37 @@ adminRouter.patch('/staff/:id', async (req, res) => {
   const id = String(req.params.id);
   if (id === req.actor!.id && (value.active === false || value.role === 'STAFF'))
     throw new AppError(409, 'You cannot remove your own administrator access.');
-  const result = await db.user.updateMany({
-    where: { id, organisationId: req.actor!.organisationId },
-    data: value,
+  await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Organisation" WHERE id=${req.actor!.organisationId} FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM "User" WHERE id=${id} FOR UPDATE`;
+    const actor = await tx.user.findUnique({ where: { id: req.actor!.id } });
+    if (!actor?.active || actor.role !== 'ADMIN')
+      throw new AppError(403, 'Administrator access is no longer available.');
+    const target = await tx.user.findFirst({
+      where: { id, organisationId: req.actor!.organisationId },
+    });
+    if (!target) throw new AppError(404, 'Team member not found.');
+    if (
+      target.active &&
+      target.role === 'ADMIN' &&
+      (value.active === false || value.role === 'STAFF') &&
+      !(await tx.user.count({
+        where: {
+          organisationId: target.organisationId,
+          active: true,
+          role: 'ADMIN',
+          id: { not: id },
+        },
+      }))
+    )
+      throw new AppError(409, 'At least one active administrator must remain.');
+    if (value.active === false && (await tx.counter.count({ where: { ownerId: id, open: true } })))
+      throw new AppError(
+        409,
+        'Close this team member’s counters before deactivating their account.',
+      );
+    await tx.user.update({ where: { id }, data: value });
   });
-  if (!result.count) throw new AppError(404, 'Team member not found.');
   res.json({ ok: true });
 });
 adminRouter.put('/settings', async (req, res) => {
@@ -231,12 +273,10 @@ adminRouter.get('/predictions', async (req, res) => {
   const observations = await db.token.count({
     where: {
       queue: { service: { organisationId: req.actor!.organisationId } },
-      calledAt: { not: null },
     },
   });
   res.json({
     observations,
-    message: 'No operationally validated model activated.',
     ...(await forecast(req.actor!.organisationId)),
   });
 });
