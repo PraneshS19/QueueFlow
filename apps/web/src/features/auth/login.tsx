@@ -39,11 +39,11 @@ export function LoginPage() {
     <div className="login-layout">
       <div className="login-story">
         <span className="eyebrow">BEHIND A CALMER CAMPUS</span>
-        <h1>
+        <h2 className="login-story-title">
           A little teamwork.
           <br />
           <span>A better flow.</span>
-        </h1>
+        </h2>
         <p>Your workspace for helping people get back to their day.</p>
         <div className="login-illustration">
           <div>

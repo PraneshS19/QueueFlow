@@ -44,6 +44,8 @@ export function TicketPage() {
   const connected = useConnection();
   const [confirm, setConfirm] = useState(false);
   const [sound, setSound] = useState(false);
+  const [soundError, setSoundError] = useState('');
+  const audioRef = useRef<AudioContext | null>(null);
   const previous = useRef(ticket?.status);
   const client = useQueryClient();
   const cancel = useMutation({
@@ -55,7 +57,8 @@ export function TicketPage() {
   });
   useEffect(() => {
     if (sound && ticket?.status === 'CALLED' && previous.current !== 'CALLED') {
-      const audio = new AudioContext();
+      const audio = audioRef.current;
+      if (!audio) return;
       const oscillator = audio.createOscillator();
       const gain = audio.createGain();
       gain.gain.value = 0.08;
@@ -64,12 +67,17 @@ export function TicketPage() {
       oscillator.frequency.value = 660;
       oscillator.start();
       oscillator.stop(audio.currentTime + 0.25);
-      oscillator.onended = () => void audio.close();
     }
     previous.current = ticket?.status;
   }, [ticket?.status, sound]);
+  useEffect(
+    () => () => {
+      void audioRef.current?.close();
+    },
+    [],
+  );
   if (isLoading) return <Loading />;
-  if (error) return <ErrorMessage error={error} />;
+  if (error && !ticket) return <ErrorMessage error={error} />;
   if (!ticket)
     return (
       <EmptyState
@@ -94,6 +102,11 @@ export function TicketPage() {
         Back to services
       </Link>
       <PageHeading eyebrow="A LITTLE FREEDOM, ON US" title={title} description={description} />
+      {error && (
+        <div className="notice" role="status">
+          Showing your last saved ticket. Live details will return when the connection recovers.
+        </div>
+      )}
       <div className="ticket-layout">
         <motion.section
           initial={{ opacity: 0, y: 18 }}
@@ -164,14 +177,10 @@ export function TicketPage() {
               </span>
             </div>
             <progress
-              aria-label="Queue progress"
-              max={100}
+              aria-label="Ticket lifecycle: waiting, called, in service, closed"
+              max={3}
               value={
-                ended
-                  ? 100
-                  : ticket.status === 'WAITING'
-                    ? Math.max(10, 100 - ticket.position * 10)
-                    : 85
+                ended ? 3 : ticket.status === 'WAITING' ? 0 : ticket.status === 'CALLED' ? 1 : 2
               }
             />
           </div>
@@ -201,7 +210,16 @@ export function TicketPage() {
                 ['A little time for yourself', 'Watch your position and stay nearby.'],
                 ['Your turn at the counter', 'Your counter appears here when called.'],
               ].map(([title, desc], i) => (
-                <li className={i === 0 || ticket.status !== 'WAITING' ? 'done' : ''} key={title}>
+                <li
+                  className={
+                    i === 0 ||
+                    (i === 1 && ['CALLED', 'SERVING', 'COMPLETED'].includes(ticket.status)) ||
+                    (i === 2 && ['SERVING', 'COMPLETED'].includes(ticket.status))
+                      ? 'done'
+                      : ''
+                  }
+                  key={title}
+                >
                   <span>{i === 0 ? <Check size={16} /> : i + 1}</span>
                   <div>
                     <strong>{title}</strong>
@@ -210,10 +228,34 @@ export function TicketPage() {
                 </li>
               ))}
             </ol>
-            <Button variant="secondary" onClick={() => setSound(!sound)}>
-              <Volume2 size={17} />
-              {sound ? 'Sound notification on' : 'Enable sound notification'}
-            </Button>
+            {!ended && (
+              <Button
+                variant="secondary"
+                aria-pressed={sound}
+                onClick={async () => {
+                  if (!sound) {
+                    try {
+                      audioRef.current ||= new AudioContext();
+                      await audioRef.current.resume();
+                    } catch {
+                      setSoundError(
+                        'Sound is unavailable in this browser. Your ticket will still update on screen.',
+                      );
+                      return;
+                    }
+                  }
+                  setSound(!sound);
+                }}
+              >
+                <Volume2 size={17} />
+                {sound ? 'Sound notification on' : 'Enable sound notification'}
+              </Button>
+            )}
+            {soundError && (
+              <p className="notice" role="status">
+                {soundError}
+              </p>
+            )}
             <p className="small-note">
               Keep this page open for updates. Your ticket recovers after a refresh on this device.
             </p>

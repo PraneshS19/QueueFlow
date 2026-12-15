@@ -14,6 +14,13 @@ export function DisplayPage() {
   const { data, error, isLoading } = useSnapshot();
   const connected = useConnection();
   const [now, setNow] = useState(new Date());
+  const [fullscreen, setFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState('');
+  useEffect(() => {
+    const update = () => setFullscreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', update);
+    return () => document.removeEventListener('fullscreenchange', update);
+  }, []);
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
@@ -35,13 +42,29 @@ export function DisplayPage() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Enter fullscreen"
-            onClick={() => void document.documentElement.requestFullscreen()}
+            aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            disabled={!document.fullscreenEnabled}
+            onClick={async () => {
+              try {
+                setFullscreenError('');
+                if (document.fullscreenElement) await document.exitFullscreen();
+                else await document.documentElement.requestFullscreen();
+              } catch {
+                setFullscreenError(
+                  'Fullscreen is unavailable in this browser. The queue board continues updating.',
+                );
+              }
+            }}
           >
             <Maximize2 />
           </Button>
         </div>
       </header>
+      {fullscreenError && (
+        <p className="notice" role="status">
+          {fullscreenError}
+        </p>
+      )}
       <div className="display-title">
         <span className="eyebrow">A LITTLE CLOSER TO YOUR TURN</span>
         <h1>

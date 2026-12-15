@@ -135,19 +135,16 @@ export function Layout() {
         {user ? (
           <DropdownMenu
             trigger={
-              <button
-                className="profile"
-                aria-label={`Open profile menu for ${user.name}, ${user.role === 'ADMIN' ? 'Administrator' : 'Service team'}`}
-                title="Profile and access"
-              >
-                <span className="avatar">
+              <button className="profile" title="Profile and access">
+                <span className="sr-only">Open profile menu for </span>
+                <span className="avatar" aria-hidden="true">
                   {user.name
                     .split(' ')
                     .map((n) => n[0])
                     .join('')}
                 </span>
                 <span>
-                  <strong>{user.name}</strong>
+                  <strong>{user.name}</strong>{' '}
                   <small>{user.role === 'ADMIN' ? 'Administrator' : 'Service team'}</small>
                 </span>
                 <ChevronDown size={17} />

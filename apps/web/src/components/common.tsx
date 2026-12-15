@@ -42,18 +42,18 @@ export function EmptyState({
   description,
   action,
   level = 3,
+  icon,
 }: {
   title: string;
   description: string;
   action?: ReactNode;
   level?: 1 | 3;
+  icon?: ReactNode;
 }) {
   const Heading = level === 1 ? 'h1' : 'h3';
   return (
     <div className="empty-state">
-      <span className="empty-icon">
-        <Check />
-      </span>
+      <span className="empty-icon">{icon || <Check />}</span>
       <Heading>{title}</Heading>
       <p>{description}</p>
       {action}

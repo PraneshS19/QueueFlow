@@ -38,7 +38,7 @@ test('real customer and staff lifecycle updates over Socket.IO, persists and app
     const previous = Number(
       await admin
         .locator('.metric-card')
-        .filter({ hasText: 'Completed services' })
+        .filter({ hasText: 'Completed today' })
         .locator('strong')
         .innerText(),
     );
@@ -76,7 +76,7 @@ test('real customer and staff lifecycle updates over Socket.IO, persists and app
     });
     await admin.reload();
     await expect(
-      admin.locator('.metric-card').filter({ hasText: 'Completed services' }).locator('strong'),
+      admin.locator('.metric-card').filter({ hasText: 'Completed today' }).locator('strong'),
     ).toHaveText(String(previous + 1));
     await admin.goto('/admin/analytics');
     await expect(

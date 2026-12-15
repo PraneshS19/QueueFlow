@@ -40,10 +40,21 @@ const DesignSystem = import.meta.env.DEV
   ? lazy(() => import('@/features/design-system').then((m) => ({ default: m.DesignSystem })))
   : () => null;
 import { Loading } from '@/components/feedback';
+import { Button } from '@/components/ui/button';
+import { Compass, LockKeyhole, TriangleAlert } from 'lucide-react';
 function Protected({ children, admin = false }: { children: ReactNode; admin?: boolean }) {
-  const { data: user, isLoading } = useUser();
+  const { data: user, isLoading, error, refetch } = useUser();
   const location = useLocation();
   if (isLoading) return <Loading />;
+  if (error && !user)
+    return (
+      <EmptyState
+        level={1}
+        title="Let’s reconnect your workspace."
+        description="Your session could not be checked. Try again when the connection is available."
+        action={<Button onClick={() => void refetch()}>Try again</Button>}
+      />
+    );
   if (!user)
     return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />;
   if (admin && user.role !== 'ADMIN') return <Navigate to="/403" replace />;
@@ -132,6 +143,7 @@ export function AppRouter() {
               <EmptyState
                 level={1}
                 title="This workspace is for administrators."
+                icon={<LockKeyhole />}
                 description="Sign in with an administrator account to access this page."
                 action={<BackToServices />}
               />
@@ -143,6 +155,7 @@ export function AppRouter() {
               <EmptyState
                 level={1}
                 title="A small bump in the flow."
+                icon={<TriangleAlert />}
                 description="Something went wrong. Please try again shortly."
                 action={<BackToServices />}
               />
@@ -154,6 +167,7 @@ export function AppRouter() {
               <EmptyState
                 level={1}
                 title="A little off the beaten path."
+                icon={<Compass />}
                 description="We couldn’t find this page. Let’s get you back to your day."
                 action={<BackToServices />}
               />

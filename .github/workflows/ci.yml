@@ -39,6 +39,7 @@ jobs:
       - run: npm run db:migrate && npm run db:seed
       - run: npm run typecheck && npm run lint && npm test && npm run build
       - run: python -m pytest services/ml/tests -q
+      - run: python -m ruff format --check services/ml
       - run: python services/ml/training/simulate.py --days 60 && python services/ml/training/train.py
       - run: cd apps/api && npx tsx src/jobs/register-model.ts
       - run: npx playwright install --with-deps chromium
@@ -47,8 +48,23 @@ jobs:
           printf 'SEED_ADMIN_PASSWORD=%s\nSEED_STAFF_PASSWORD=%s\n' "$SEED_ADMIN_PASSWORD" "$SEED_STAFF_PASSWORD" > .env
           npm run dev > /tmp/queueflow.log 2>&1 &
           python services/ml/scripts/serve.py > /tmp/queueflow-ml.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5173 && curl -fsS http://127.0.0.1:4000/api/v1/ready && break; sleep 2; done
-      - run: npm run test:e2e
+          ready=false
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5173 && curl -fsS http://127.0.0.1:4000/api/v1/ready; then ready=true; break; fi
+            sleep 2
+          done
+          $ready || { cat /tmp/queueflow.log; exit 1; }
+      - run: E2E_REPORT_DIR=playwright-report/real E2E_RESULTS_DIR=test-results/real npm run test:e2e
+      - name: Verify the isolated labelled frontend preview
+        run: |
+          VITE_DATA_MODE=mock npm run dev -w @queueflow/web -- --port 5174 --bypass-lock > /tmp/queueflow-mock.log 2>&1 &
+          ready=false
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5174; then ready=true; break; fi
+            sleep 2
+          done
+          $ready || { cat /tmp/queueflow-mock.log; exit 1; }
+          E2E_MODE=mock E2E_BASE_URL=http://127.0.0.1:5174 E2E_REPORT_DIR=playwright-report/mock E2E_RESULTS_DIR=test-results/mock npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -57,6 +73,7 @@ jobs:
             playwright-report
             test-results
             docs/machine-learning/evaluation.json
+            docs/machine-learning/figures
   containers:
     runs-on: ubuntu-latest
     steps:

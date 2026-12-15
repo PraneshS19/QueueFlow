@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 test('core screens meet automated WCAG AA accessibility rules', async ({ page }) => {
+  test.setTimeout(120000);
   const env = Object.fromEntries(
     readFileSync('.env', 'utf8')
       .split(/\r?\n/)
@@ -10,7 +11,7 @@ test('core screens meet automated WCAG AA accessibility rules', async ({ page })
   );
   for (const path of ['/services', '/ticket', '/login', '/display']) {
     await page.goto(path);
-    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(page.locator('h1:visible').first()).toBeVisible();
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();

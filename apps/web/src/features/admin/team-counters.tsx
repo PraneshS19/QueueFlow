@@ -155,7 +155,7 @@ export function TeamPage() {
                 name="password"
                 type="password"
                 minLength={12}
-                maxLength={128}
+                maxLength={72}
                 autoComplete="new-password"
                 required
               />

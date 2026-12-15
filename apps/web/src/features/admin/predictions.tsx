@@ -34,7 +34,7 @@ export function PredictionsPage() {
         : request<Forecast>('/admin/predictions'),
   });
   if (models.isLoading) return <Loading />;
-  const model = models.data?.[0];
+  const model = models.data?.find((model) => model.active) || models.data?.[0];
   return (
     <>
       <PageHeading
@@ -147,7 +147,7 @@ export function PredictionsPage() {
               description={
                 insights.data?.status === 'unavailable'
                   ? 'The inference service is temporarily unavailable. Queue operations continue normally.'
-                  : `${insights.data?.observations || 0} called observations. Multiple weeks of recorded arrivals are needed for a seasonal forecast.`
+                  : `${insights.data?.observations || 0} recorded arrivals. Multiple weeks of history are needed for a seasonal forecast.`
               }
             />
           )}

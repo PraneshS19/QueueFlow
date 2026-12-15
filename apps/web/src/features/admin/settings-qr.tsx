@@ -6,8 +6,18 @@ import { PageHeading, QRPanel } from '@/components/common';
 import { Button } from '@/components/ui/button';
 import { ErrorMessage, Loading } from '@/components/feedback';
 import { api } from '@/services/api';
+const commonTimezones = ['Asia/Kolkata', 'UTC', 'Europe/London', 'America/New_York'];
+const supportedTimezones =
+  typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
 export function SettingsPage() {
   const { data, error, isLoading } = useQuery({ queryKey: ['settings'], queryFn: api.settings });
+  const timezones = [
+    ...new Set([
+      ...commonTimezones,
+      ...supportedTimezones,
+      ...(data?.timezone ? [data.timezone] : []),
+    ]),
+  ];
   const client = useQueryClient();
   const save = useMutation({
     mutationFn: async (form: HTMLFormElement) => {
@@ -51,10 +61,9 @@ export function SettingsPage() {
             />
             <label htmlFor="organisation-timezone">Reporting timezone</label>
             <select id="organisation-timezone" name="timezone" defaultValue={data?.timezone}>
-              <option>Asia/Kolkata</option>
-              <option>UTC</option>
-              <option>Europe/London</option>
-              <option>America/New_York</option>
+              {timezones.map((timezone) => (
+                <option key={timezone}>{timezone}</option>
+              ))}
             </select>
             <p className="small-note">
               Timestamps stay in UTC. Daily reports and ticket displays use this timezone.

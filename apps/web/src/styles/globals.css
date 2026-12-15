@@ -17,7 +17,7 @@
   --lime: #d9f99d;
   --peach: #ffdcc8;
   --destructive: #b4233a;
-  --raised: -6px -6px 16px #ffffffb8, 7px 7px 20px #a0afcd32;
+  --raised: -5px -5px 14px #ffffffb8, 6px 8px 20px #a0afcd26;
   --inset: inset 3px 3px 9px #a0afcd24, inset -3px -3px 9px #ffffffb8;
 }
 * {
@@ -98,7 +98,7 @@ strong {
   font-weight: 600;
 }
 small {
-  font-size: 11px;
+  font-size: 12px;
 }
 button {
   border: 0;
@@ -107,6 +107,8 @@ input,
 select,
 textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 46px;
   border: 1px solid #d5dbea;
   border-radius: 12px;
@@ -199,13 +201,13 @@ form .error-message {
 .button-sm {
   min-height: 36px;
   padding: 8px 13px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
   font-weight: 600;
   padding: 6px 10px;
@@ -227,7 +229,7 @@ form .error-message {
   color: #535e77;
 }
 .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.9px;
   font-weight: 700;
   color: #535e77;
@@ -249,6 +251,8 @@ form .error-message {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 30;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .brand {
   display: flex;
@@ -296,15 +300,15 @@ form .error-message {
   place-items: center;
 }
 .organisation strong {
-  font-size: 11px;
+  font-size: 12px;
   display: block;
 }
 .organisation span:not(.org-icon) {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .nav-caption {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.3px;
   color: #535e77;
   margin: 0 10px 14px;
@@ -319,7 +323,7 @@ form .error-message {
   padding: 12px 13px;
   color: #535e77;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
   background: transparent;
   margin-bottom: 7px;
@@ -341,13 +345,13 @@ form .error-message {
 }
 .nav-count {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   background: #f7f4ff;
   border-radius: 6px;
   padding: 2px 5px;
 }
 .tiny-label {
-  font-size: 11px;
+  font-size: 12px;
   background: #d8cff3;
   padding: 1px 5px;
   border-radius: 4px;
@@ -372,7 +376,7 @@ form .error-message {
   position: relative;
 }
 .sidebar-note p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 8px 0 0;
   line-height: 1.8;
 }
@@ -386,7 +390,7 @@ form .error-message {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   padding: 14px 4px;
   border-top: 1px solid #dfe3ed;
@@ -409,14 +413,14 @@ form .error-message {
   background: #e0daf1;
   color: #535e77;
   padding: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .profile strong {
-  font-size: 11px;
+  font-size: 12px;
   display: block;
 }
 .profile small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   display: block;
 }
@@ -441,7 +445,7 @@ form .error-message {
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .topbar-left > svg {
@@ -464,12 +468,12 @@ form .error-message {
   background: #e9e5f6;
   padding: 5px 42px;
   color: #535e77;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 .demo-bar span {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0;
   font-weight: 400;
   color: #535e77;
@@ -484,7 +488,7 @@ form .error-message {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   border-top: 1px solid #dee3ed;
   padding: 20px 42px;
@@ -513,7 +517,7 @@ form .error-message {
   margin: 0 0 32px;
 }
 .welcome-label {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: #535e77;
   font-weight: 700;
@@ -559,7 +563,7 @@ form .error-message {
   align-items: center;
   gap: 8px;
   color: #535e77;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   min-height: 32px;
 }
@@ -614,7 +618,7 @@ form .error-message {
   height: 22px;
 }
 .art-ticket-top span {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: #535e77;
 }
@@ -623,7 +627,7 @@ form .error-message {
   color: #535e77;
 }
 .art-small {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .art-ticket > strong {
@@ -668,7 +672,7 @@ form .error-message {
   color: #535e77;
 }
 .art-bottom > span {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 .art-chip {
@@ -681,7 +685,7 @@ form .error-message {
   border: 1px solid #fff;
   border-radius: 13px;
   box-shadow: 4px 6px 16px #96a0bb20;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   z-index: 2;
 }
@@ -699,7 +703,7 @@ form .error-message {
   transform: rotate(-5deg);
 }
 .chip-leaf span:last-child {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .leaf-circle {
@@ -739,7 +743,7 @@ form .error-message {
 }
 .section-heading .eyebrow {
   margin-bottom: 7px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.5px;
 }
 .section-heading h2 {
@@ -747,11 +751,11 @@ form .error-message {
   margin-bottom: 0;
 }
 .section-heading p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 7px 0 0;
 }
 .service-total {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .service-grid {
@@ -834,7 +838,7 @@ form .error-message {
   margin-bottom: 8px;
 }
 .service-card > p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   min-height: 36px;
   margin-bottom: 18px;
@@ -844,7 +848,7 @@ form .error-message {
   display: flex;
   align-items: center;
   gap: 18px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   border-top: 1px solid #e0deeb;
   padding-top: 14px;
@@ -855,7 +859,7 @@ form .error-message {
   gap: 5px;
 }
 .counter-caption {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   display: flex;
   align-items: center;
@@ -896,12 +900,12 @@ form .error-message {
   margin-bottom: 8px;
 }
 .service-tip p {
-  font-size: 11px;
+  font-size: 12px;
   max-width: 210px;
   margin-bottom: 13px;
 }
 .service-tip > span:last-child {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   display: flex;
   gap: 5px;
@@ -918,7 +922,7 @@ form .error-message {
   box-shadow: var(--raised);
 }
 .join-summary > .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
 }
 .summary-heading {
   display: flex;
@@ -942,7 +946,7 @@ form .error-message {
   letter-spacing: -0.4px;
 }
 .join-summary > p {
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 19px;
 }
 .summary-estimate {
@@ -953,7 +957,7 @@ form .error-message {
   margin-bottom: 21px;
 }
 .summary-estimate > span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .summary-estimate strong {
@@ -965,7 +969,7 @@ form .error-message {
   font-variant-numeric: tabular-nums;
 }
 .summary-estimate strong > span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   margin-left: 7px;
   color: #535e77;
@@ -988,25 +992,25 @@ form .error-message {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   margin-bottom: 14px;
 }
 .summary-row strong {
   color: #43425b;
-  font-size: 11px;
+  font-size: 12px;
 }
 .join-summary > .button {
   width: 100%;
   margin-top: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .privacy-note {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   margin-top: 12px;
 }
@@ -1019,7 +1023,7 @@ form .error-message {
   color: #535e77;
 }
 .wait-note p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   margin: 0;
 }
@@ -1039,22 +1043,22 @@ form .error-message {
   box-shadow: 0 2px 5px #98a4bc12;
 }
 .qr-panel .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.8px;
   margin-bottom: 7px;
 }
 .qr-panel h3 {
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 5px;
   letter-spacing: -0.2px;
 }
 .qr-panel p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin-bottom: 5px;
 }
 .qr-panel a {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   display: flex;
   gap: 5px;
@@ -1068,11 +1072,11 @@ form .error-message {
   color: #535e77;
 }
 .help-panel strong {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .help-panel p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   margin: 4px 0 0;
 }
@@ -1090,22 +1094,22 @@ form .error-message {
   line-height: 1.5;
 }
 .how-it-works .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.1px;
 }
 .how-step > span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   display: block;
   margin-bottom: 11px;
 }
 .how-step h3 {
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 6px;
   letter-spacing: -0.2px;
 }
 .how-step p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 0;
 }
 .privacy-footer {
@@ -1113,7 +1117,7 @@ form .error-message {
   align-items: center;
   gap: 7px;
   margin-top: 28px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .privacy-footer > span {
@@ -1144,11 +1148,11 @@ form .error-message {
   max-width: 780px;
 }
 .page-heading p {
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 0;
 }
 .page-heading .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
 }
 .page-heading > .button {
   flex-shrink: 0;
@@ -1157,7 +1161,7 @@ form .error-message {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   margin-bottom: 22px;
   min-height: 30px;
@@ -1173,7 +1177,7 @@ form .error-message {
 .empty-state p {
   max-width: 360px;
   margin: 0 auto 20px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .empty-icon {
   display: grid;
@@ -1209,7 +1213,7 @@ form .error-message {
   border-bottom: 1px solid #e9e4f2;
 }
 .ticket-header > span {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.4px;
   display: flex;
   align-items: center;
@@ -1217,7 +1221,7 @@ form .error-message {
   color: #535e77;
 }
 .ticket-header .badge {
-  font-size: 11px;
+  font-size: 12px;
 }
 .ticket-number-wrap {
   text-align: center;
@@ -1228,7 +1232,7 @@ form .error-message {
 }
 .ticket-label {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: #535e77;
 }
@@ -1241,7 +1245,7 @@ form .error-message {
   display: block;
 }
 .ticket-number-wrap > p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 8px 0 0;
 }
 .ticket-perforation {
@@ -1283,7 +1287,7 @@ form .error-message {
   color: #535e77;
 }
 .ticket-metrics span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .ticket-metrics strong {
@@ -1297,7 +1301,7 @@ form .error-message {
 .ticket-progress > div {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   margin-bottom: 9px;
 }
@@ -1324,12 +1328,12 @@ progress::-webkit-progress-value {
   background: #eae4f430;
 }
 .ticket-footer > span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .ticket-footer strong {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   margin-top: 5px;
 }
@@ -1339,7 +1343,7 @@ progress::-webkit-progress-value {
   align-items: center;
   gap: 5px;
   padding: 15px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   background: #e9e4f630;
 }
@@ -1371,7 +1375,7 @@ progress::-webkit-progress-value {
   border-radius: 50%;
   background: #e5e7f0;
   color: #535e77;
-  font-size: 11px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 .journey-steps li.done > span {
@@ -1379,17 +1383,17 @@ progress::-webkit-progress-value {
   color: #535e77;
 }
 .journey-steps strong {
-  font-size: 11px;
+  font-size: 12px;
 }
 .journey-steps p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 3px 0 0;
 }
 .ticket-aside .button-secondary {
-  font-size: 11px;
+  font-size: 12px;
 }
 .small-note {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   color: #535e77;
   margin: 14px 0 0;
@@ -1411,7 +1415,7 @@ progress::-webkit-progress-value {
   margin: 15px 0 7px;
 }
 .calm-note p {
-  font-size: 11px;
+  font-size: 12px;
   max-width: 250px;
   margin: 0;
 }
@@ -1419,7 +1423,7 @@ progress::-webkit-progress-value {
   width: 100%;
   margin: 15px 0;
   color: #535e77;
-  font-size: 11px;
+  font-size: 12px;
 }
 .assigned-counter {
   margin: 25px;
@@ -1432,7 +1436,7 @@ progress::-webkit-progress-value {
   color: #535e77;
 }
 .assigned-counter span {
-  font-size: 11px;
+  font-size: 12px;
 }
 .assigned-counter strong {
   display: block;
@@ -1444,7 +1448,7 @@ progress::-webkit-progress-value {
   border: 1px solid #e6d5bd;
   border-radius: 15px;
   padding: 15px;
-  font-size: 11px;
+  font-size: 12px;
   background: #f7ead9;
   margin: 15px 0;
   color: #535e77;
@@ -1457,12 +1461,12 @@ progress::-webkit-progress-value {
   max-width: 1000px;
   margin: 40px auto;
 }
-.login-story h1 {
+.login-story-title {
   font-size: 44px;
   line-height: 1.25;
   letter-spacing: -2px;
 }
-.login-story h1 span {
+.login-story-title span {
   color: #535e77;
 }
 .login-story > p {
@@ -1488,7 +1492,7 @@ progress::-webkit-progress-value {
   transform: rotate(-12deg);
 }
 .login-illustration > span {
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 25px;
 }
 .login-form {
@@ -1511,7 +1515,7 @@ progress::-webkit-progress-value {
   margin-bottom: 12px;
 }
 .login-form > p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .login-form form > .button {
   width: 100%;
@@ -1524,17 +1528,17 @@ progress::-webkit-progress-value {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .demo-credentials strong {
   margin-bottom: 5px;
 }
 .demo-credentials code {
-  font-size: 11px;
+  font-size: 12px;
 }
 .demo-credentials small {
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 6px;
 }
 .error-message {
@@ -1542,7 +1546,7 @@ progress::-webkit-progress-value {
   border: 1px solid #efc8ce;
   background: #fbe9ed;
   color: #942d40;
-  font-size: 11px;
+  font-size: 12px;
   border-radius: 12px;
   margin-bottom: 14px;
 }
@@ -1550,12 +1554,12 @@ progress::-webkit-progress-value {
   padding: 12px 15px;
   background: #e5efd7;
   color: #535e77;
-  font-size: 11px;
+  font-size: 12px;
   border-radius: 12px;
   margin-bottom: 14px;
 }
 .field-error {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--destructive);
 }
 .modal-overlay {
@@ -1588,7 +1592,7 @@ progress::-webkit-progress-value {
   margin-bottom: 10px;
 }
 .modal > p {
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 24px;
 }
 .modal-close {
@@ -1616,13 +1620,13 @@ progress::-webkit-progress-value {
 }
 .counter-picker {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   min-width: 170px;
 }
 .counter-picker select {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .staff-layout {
   display: grid;
@@ -1642,7 +1646,7 @@ progress::-webkit-progress-value {
   margin: 0 0 6px;
 }
 .counter-control-header p {
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 0;
 }
 .counter-control-header .badge {
@@ -1653,7 +1657,7 @@ progress::-webkit-progress-value {
   padding: 37px 0 30px;
 }
 .current-customer .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
 }
 .staff-token {
   font-size: 64px;
@@ -1664,7 +1668,7 @@ progress::-webkit-progress-value {
   margin: 5px 0 10px;
 }
 .current-customer > p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 12px 0 0;
 }
 .ready-icon {
@@ -1692,7 +1696,7 @@ progress::-webkit-progress-value {
 }
 .split-actions > .button {
   flex: 1;
-  font-size: 11px;
+  font-size: 12px;
   padding: 10px;
 }
 .counter-stats {
@@ -1711,7 +1715,7 @@ progress::-webkit-progress-value {
   font-variant-numeric: tabular-nums;
 }
 .counter-stats span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .counter-stats > div + div {
@@ -1734,7 +1738,7 @@ progress::-webkit-progress-value {
   border-bottom: 1px solid #d9d2e9;
 }
 .upcoming-list > div > span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .upcoming-list strong {
@@ -1744,30 +1748,30 @@ progress::-webkit-progress-value {
   font-variant-numeric: tabular-nums;
 }
 .upcoming-list small {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   margin-left: auto;
 }
 .upcoming-list .badge {
-  font-size: 11px;
+  font-size: 12px;
 }
 .recent-activity h3 {
   margin-bottom: 20px;
 }
 .recent-activity > p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .activity-row {
   display: flex;
   gap: 9px;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
   padding: 13px 0;
   border-bottom: 1px solid #e4e7ef;
 }
 .activity-row small {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .activity-dot {
@@ -1796,7 +1800,7 @@ progress::-webkit-progress-value {
   margin: 20px 0 10px;
 }
 .counter-grid p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .counter-grid .button {
   margin-top: 20px;
@@ -1818,10 +1822,10 @@ progress::-webkit-progress-value {
 .table-toolbar input {
   max-width: 230px;
   min-height: 40px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .count-bubble {
-  font-size: 11px;
+  font-size: 12px;
   background: #e8e3f7;
   color: #535e77;
   padding: 4px 7px;
@@ -1835,11 +1839,11 @@ progress::-webkit-progress-value {
 table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
 }
 th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #535e77;
@@ -1865,7 +1869,7 @@ td {
   justify-content: space-between;
   gap: 10px;
   margin-top: 20px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .metric-grid {
@@ -1888,7 +1892,7 @@ td {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   gap: 8px;
 }
@@ -1904,7 +1908,7 @@ td {
   margin: 9px 0 2px;
 }
 .metric-caption {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .metric-peach .metric-title svg {
@@ -1934,7 +1938,7 @@ td {
 .chart-legend {
   display: flex;
   gap: 20px;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   justify-content: center;
   margin-top: 15px;
@@ -1974,7 +1978,7 @@ td {
   place-items: center;
 }
 .insight-panel > .badge {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 .insight-panel h2 {
@@ -1984,13 +1988,13 @@ td {
   color: #5a467a;
 }
 .insight-panel > p {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   line-height: 1.9;
   max-width: 260px;
 }
 .insight-status {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   display: flex;
   align-items: center;
@@ -1998,7 +2002,7 @@ td {
   margin: 22px 0;
 }
 .insight-panel .button {
-  font-size: 11px;
+  font-size: 12px;
   min-height: 41px;
   padding: 10px 14px;
   box-shadow: none;
@@ -2034,13 +2038,13 @@ td {
   background: #dbb09d;
 }
 .service-performance-row > div > strong {
-  font-size: 11px;
+  font-size: 12px;
   display: block;
   min-width: 130px;
 }
 .service-performance-row > div > span {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   margin-top: 4px;
 }
@@ -2051,7 +2055,7 @@ td {
 }
 .service-performance-row small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .mini-bar {
@@ -2079,12 +2083,12 @@ td {
   gap: 20px;
   padding: 17px 0;
   border-bottom: 1px solid #e1e4ed;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .health-row strong {
   color: #535e77;
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
 }
 .management-card {
@@ -2101,7 +2105,7 @@ td {
   margin-bottom: 10px;
 }
 .management-card p {
-  font-size: 11px;
+  font-size: 12px;
   min-height: 36px;
 }
 .management-details {
@@ -2110,7 +2114,7 @@ td {
   gap: 12px;
   padding: 15px 0;
   border-top: 1px solid #dfe3ed;
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .management-details span {
@@ -2154,7 +2158,7 @@ td {
   justify-content: center;
 }
 .qr-card .qr-panel p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .qr-card h2 {
   font-size: 16px;
@@ -2173,7 +2177,7 @@ td {
   margin: 16px 0;
 }
 .prediction-hero p {
-  font-size: 11px;
+  font-size: 12px;
   max-width: 550px;
   margin: 0;
 }
@@ -2307,7 +2311,7 @@ td {
   font-size: 12px;
 }
 .display-bottom .qr-panel .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
 }
 .upcoming-tokens {
   display: grid;
@@ -2322,7 +2326,7 @@ td {
   font-variant-numeric: tabular-nums;
 }
 .upcoming-tokens span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 .public-display > footer {
@@ -2351,7 +2355,7 @@ td {
 .token-swatches span {
   background: white;
   color: #20243b;
-  font-size: 11px;
+  font-size: 12px;
   position: absolute;
   bottom: 5px;
   left: 5px;
@@ -2423,10 +2427,10 @@ td {
     font-size: 12px;
   }
   .service-card-bottom {
-    font-size: 11px;
+    font-size: 12px;
   }
   .counter-caption {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-icon {
     width: 49px;
@@ -2439,10 +2443,10 @@ td {
     font-size: 17px;
   }
   .summary-row {
-    font-size: 11px;
+    font-size: 12px;
   }
   .join-summary > p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-tip p {
     font-size: 12px;
@@ -2478,7 +2482,7 @@ td {
   }
   .service-card-bottom {
     gap: 12px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .customer-intro h1 {
     font-size: 40px;
@@ -2517,11 +2521,11 @@ td {
   .login-layout {
     gap: 35px;
   }
-  .login-story h1 {
+  .login-story-title {
     font-size: 37px;
   }
   .topbar-left {
-    font-size: 11px;
+    font-size: 12px;
   }
   .how-it-works {
     gap: 18px;
@@ -2548,18 +2552,18 @@ td {
     gap: 7px;
   }
   .organisation strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .organisation span:not(.org-icon) {
-    font-size: 11px;
+    font-size: 12px;
   }
   .nav-link {
-    font-size: 11px;
+    font-size: 12px;
     padding: 11px 10px;
     gap: 9px;
   }
   .nav-caption {
-    font-size: 11px;
+    font-size: 12px;
   }
   .sidebar-note {
     padding: 18px 12px;
@@ -2631,7 +2635,7 @@ td {
     letter-spacing: -1.5px;
   }
   .customer-intro > div > p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .hero-art {
     transform: scale(0.78);
@@ -2661,7 +2665,7 @@ td {
     gap: 6px;
   }
   .ticket-header > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-metrics {
     padding: 22px 12px;
@@ -2700,7 +2704,7 @@ td {
     font-size: 27px;
   }
   .page-heading > .button {
-    font-size: 11px;
+    font-size: 12px;
   }
   .login-layout {
     grid-template-columns: 1fr;
@@ -2751,22 +2755,22 @@ td {
   }
   .topbar-left {
     gap: 7px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .topbar-left > svg {
     display: none;
   }
   .topbar > .badge {
-    font-size: 11px;
+    font-size: 12px;
     padding: 6px 8px;
   }
   .demo-bar {
     padding: 5px 20px;
-    font-size: 11px;
+    font-size: 12px;
     gap: 8px;
   }
   .demo-bar span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .main-content {
     padding: 25px 20px;
@@ -2777,7 +2781,7 @@ td {
     gap: 0;
   }
   .welcome-label {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 1.2px;
     margin-bottom: 16px;
   }
@@ -2786,7 +2790,7 @@ td {
     letter-spacing: -1.6px;
   }
   .customer-intro > div > p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .hero-art {
     transform: scale(0.65);
@@ -2823,11 +2827,11 @@ td {
     padding-right: 0;
   }
   .service-card > p {
-    font-size: 11px;
+    font-size: 12px;
     min-height: 36px;
   }
   .service-card-bottom {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-tip {
     display: none;
@@ -2836,14 +2840,14 @@ td {
     font-size: 19px;
   }
   .section-heading .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-total {
-    font-size: 11px;
+    font-size: 12px;
   }
   .footer {
     padding: 20px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .footer > span:last-child {
     display: none;
@@ -2871,16 +2875,16 @@ td {
     padding-bottom: 10px;
   }
   .mobile-navigation .staff-login {
-    font-size: 11px;
+    font-size: 12px;
   }
   .page-heading h1 {
     font-size: 30px;
   }
   .page-heading .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
   }
   .page-heading p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-layout {
     max-width: 600px;
@@ -2904,14 +2908,14 @@ td {
     gap: 8px;
   }
   .journey-steps p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-aside .button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 10px;
   }
   .ticket-header .badge {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-header .badge svg {
     width: 10px;
@@ -2951,7 +2955,7 @@ td {
     padding: 22px;
   }
   .display-token > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .display-token > strong {
     font-size: 55px;
@@ -2960,7 +2964,7 @@ td {
     font-size: 20px;
   }
   .public-display > footer {
-    font-size: 11px;
+    font-size: 12px;
     gap: 15px;
   }
   .public-display > footer .badge {
@@ -2981,7 +2985,7 @@ td {
     font-size: 23px;
   }
   .prediction-hero .badge {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 @media (max-width: 580px) {
@@ -3002,11 +3006,11 @@ td {
     display: none;
   }
   .welcome-label {
-    font-size: 11px;
+    font-size: 12px;
     margin-top: 8px;
   }
   .customer-intro .text-link {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-workspace {
     grid-template-columns: 1fr;
@@ -3029,30 +3033,30 @@ td {
     width: 20px;
   }
   .service-card h3 {
-    font-size: 11px;
+    font-size: 12px;
     min-height: 28px;
     line-height: 1.5;
     margin-bottom: 5px;
   }
   .service-card > p {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
     min-height: 43px;
     margin-bottom: 15px;
   }
   .service-card-bottom {
     gap: 8px;
-    font-size: 11px;
+    font-size: 12px;
     flex-wrap: wrap;
   }
   .service-card-bottom svg {
     width: 11px;
   }
   .counter-caption {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-card-top > .badge {
-    font-size: 11px;
+    font-size: 12px;
     padding: 5px 7px;
   }
   .radio-check {
@@ -3066,11 +3070,11 @@ td {
     font-size: 23px;
   }
   .section-heading .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 1.4px;
   }
   .service-total {
-    font-size: 11px;
+    font-size: 12px;
   }
   .join-summary {
     padding: 25px;
@@ -3079,10 +3083,10 @@ td {
     font-size: 17px;
   }
   .join-summary > .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
   }
   .join-summary > p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .summary-estimate {
     padding: 20px;
@@ -3091,13 +3095,13 @@ td {
     font-size: 37px;
   }
   .summary-estimate > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .summary-estimate strong > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .summary-row {
-    font-size: 11px;
+    font-size: 12px;
   }
   .summary-row strong {
     font-size: 13px;
@@ -3107,10 +3111,10 @@ td {
     min-height: 49px;
   }
   .privacy-note {
-    font-size: 11px;
+    font-size: 12px;
   }
   .wait-note p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .join-column .qr-panel {
     padding: 22px 8px;
@@ -3120,22 +3124,22 @@ td {
     font-size: 13px;
   }
   .qr-panel p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .qr-panel .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
   }
   .qr-panel a {
-    font-size: 11px;
+    font-size: 12px;
   }
   .help-panel {
     padding: 17px 8px;
   }
   .help-panel strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .help-panel p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .how-it-works {
     grid-template-columns: 1fr;
@@ -3146,7 +3150,7 @@ td {
     font-size: 20px;
   }
   .how-it-works .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
   }
   .how-step {
     padding-left: 40px;
@@ -3162,10 +3166,10 @@ td {
     font-size: 12px;
   }
   .how-step p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .privacy-footer {
-    font-size: 11px;
+    font-size: 12px;
     align-items: flex-start;
   }
   .privacy-footer > span {
@@ -3182,10 +3186,10 @@ td {
     padding: 23px;
   }
   .ticket-header > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-header .badge {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-number-wrap {
     padding: 30px 20px;
@@ -3197,16 +3201,16 @@ td {
     font-size: 28px;
   }
   .ticket-metrics span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-footer {
     padding: 23px;
   }
   .ticket-footer > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-footer strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-aside .panel {
     padding: 25px;
@@ -3219,19 +3223,19 @@ td {
     font-size: 12px;
   }
   .journey-steps p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .journey-steps li {
     gap: 14px;
   }
   .ticket-aside .button {
-    font-size: 11px;
+    font-size: 12px;
   }
   .calm-note h3 {
     font-size: 17px;
   }
   .calm-note p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .page-heading {
     flex-wrap: wrap;
@@ -3243,10 +3247,10 @@ td {
     letter-spacing: -1.3px;
   }
   .page-heading > .button {
-    font-size: 11px;
+    font-size: 12px;
   }
   .page-heading .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 1.4px;
   }
   .back-link {
@@ -3259,7 +3263,7 @@ td {
     padding: 18px;
   }
   .metric-title {
-    font-size: 11px;
+    font-size: 12px;
   }
   .metric-title svg {
     width: 16px;
@@ -3268,7 +3272,7 @@ td {
     font-size: 35px;
   }
   .metric-caption {
-    font-size: 11px;
+    font-size: 12px;
   }
   .metric-grid {
     margin-bottom: 25px;
@@ -3289,17 +3293,17 @@ td {
     font-size: 26px;
   }
   .insight-panel > p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .insight-panel .button {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-performance-row {
     gap: 10px;
   }
   .service-performance-row > div > strong {
     min-width: 100px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .management-grid,
   .counter-grid {
@@ -3310,13 +3314,13 @@ td {
     font-size: 21px;
   }
   .management-card p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .management-card > .button {
-    font-size: 11px;
+    font-size: 12px;
   }
   .management-details {
-    font-size: 11px;
+    font-size: 12px;
   }
   .prediction-hero {
     flex-direction: column;
@@ -3328,10 +3332,10 @@ td {
     font-size: 29px;
   }
   .prediction-hero p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .prediction-hero .badge {
-    font-size: 11px;
+    font-size: 12px;
   }
   .prediction-orb {
     width: 75px;
@@ -3363,10 +3367,10 @@ td {
     padding: 23px;
   }
   .upcoming-list {
-    font-size: 11px;
+    font-size: 12px;
   }
   .upcoming-list small {
-    font-size: 11px;
+    font-size: 12px;
   }
   .login-layout {
     margin: 0 auto;
@@ -3382,7 +3386,7 @@ td {
     flex-wrap: wrap;
   }
   .modal-actions .button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 11px 13px;
   }
   .form-row {
@@ -3416,7 +3420,7 @@ td {
     font-size: 43px;
   }
   .display-title .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
   }
   .serving-grid {
     grid-template-columns: 1fr;
@@ -3438,7 +3442,7 @@ td {
     font-size: 24px;
   }
   .upcoming-tokens span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .display-bottom .qr-panel {
     flex-direction: column;
@@ -3454,19 +3458,19 @@ td {
     font-size: 23px;
   }
   .display-empty p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .skeleton-grid {
     grid-template-columns: 1fr;
   }
   .topbar-left > span:last-child {
-    font-size: 11px;
+    font-size: 12px;
   }
   .demo-bar {
     letter-spacing: 0.6px;
   }
   .demo-bar span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .chart-container {
     height: 225px;
@@ -3486,7 +3490,7 @@ td {
     font-size: 37px;
   }
   .customer-intro > div > p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-grid {
     gap: 11px;
@@ -3495,15 +3499,15 @@ td {
     padding: 14px 12px;
   }
   .service-card h3 {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-card > p {
-    font-size: 11px;
+    font-size: 12px;
     min-height: 56px;
   }
   .service-card-bottom {
     gap: 7px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-card-bottom > span {
     gap: 3px;
@@ -3512,17 +3516,17 @@ td {
     font-size: 21px;
   }
   .service-total {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-card-top > .badge {
-    font-size: 11px;
+    font-size: 12px;
   }
   .service-icon {
     width: 33px;
     height: 33px;
   }
   .counter-caption {
-    font-size: 11px;
+    font-size: 12px;
   }
   .join-summary {
     padding: 23px;
@@ -3534,22 +3538,22 @@ td {
     padding: 20px 15px;
   }
   .ticket-header > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-header .badge {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ticket-footer {
     padding: 20px 16px;
   }
   .ticket-footer strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .metric-card {
     padding: 15px;
   }
   .metric-title {
-    font-size: 11px;
+    font-size: 12px;
   }
   .metric-title svg {
     width: 13px;
@@ -3564,7 +3568,7 @@ td {
     font-size: 27px;
   }
   .service-performance-row > div > strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .demo-bar {
     font-size: 5px;
@@ -3671,11 +3675,11 @@ td {
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  font-size: 11px;
+  font-size: 12px;
   gap: 5px;
 }
 .forecast-grid span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
 }
 
@@ -3742,7 +3746,7 @@ td {
   flex-wrap: wrap;
 }
 .display-recent span {
-  font-size: 11px;
+  font-size: 12px;
   color: #535e77;
   display: flex;
   gap: 8px;
@@ -3753,7 +3757,7 @@ td {
   color: #62429f;
 }
 .display-recent p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 0;
 }
 @media (max-width: 580px) {
@@ -3770,7 +3774,7 @@ td {
   gap: 14px;
 }
 .command-trigger {
-  font-size: 11px;
+  font-size: 12px;
   min-height: 36px;
   padding: 7px 10px;
 }
@@ -3826,7 +3830,7 @@ kbd {
   color: white;
   padding: 8px 11px;
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 12px;
   z-index: 110;
 }
 .tooltip-content svg {
@@ -4031,5 +4035,187 @@ kbd {
     bottom: 20px;
     right: 16px;
     max-width: calc(100% - 32px);
+  }
+}
+/* Product audit: legibility, contained data layouts and an actionable desk brief. */
+.page-heading p {
+  font-size: 14px;
+  max-width: 64ch;
+}
+.nav-link {
+  font-size: 13px;
+}
+.service-card h3 {
+  font-size: 14px;
+}
+.service-card > p,
+.ticket-aside p,
+.current-customer > p,
+.help-content p {
+  font-size: 13px;
+}
+.button {
+  font-size: 13px;
+  transition:
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
+}
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.analytics-layout > *,
+.dashboard-lower > *,
+.prediction-hero > div {
+  min-width: 0;
+}
+.prediction-hero .badge {
+  white-space: normal;
+  line-height: 1.65;
+  max-width: 100%;
+}
+.prediction-hero p {
+  overflow-wrap: anywhere;
+}
+.metric-card {
+  position: relative;
+  overflow: hidden;
+}
+.metric-card:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 36px;
+  height: 3px;
+  background: #ae9adf;
+  border-radius: 0 0 4px 4px;
+}
+.metric-peach:after {
+  background: #c18466;
+}
+.metric-lime:after {
+  background: #7b965a;
+}
+.metric-blue:after {
+  background: #7c95b8;
+}
+.operations-brief {
+  padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #e7e1f6, #f3effb);
+  border: 1px solid #d8cfee;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.brief-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+  gap: 18px;
+  color: #5c468d;
+}
+.operations-brief h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  letter-spacing: -0.045em;
+  margin: 27px 0 12px;
+}
+.operations-brief > p {
+  font-size: 13px;
+}
+.brief-list {
+  width: 100%;
+  margin: 6px 0 26px;
+}
+.brief-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  font-size: 12px;
+  border-bottom: 1px solid #cfc4e5;
+}
+.brief-list strong {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 19px;
+}
+.operations-brief > .button {
+  margin-top: auto;
+  width: 100%;
+}
+.counter-grid > .panel {
+  border: 1px solid #dce2ef;
+  border-top: 3px solid #b2a0d9;
+}
+.counter-grid .button {
+  width: 100%;
+  margin-top: 12px;
+}
+@media (max-width: 580px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .service-grid {
+    gap: 12px;
+  }
+  .service-card {
+    padding: 16px 12px;
+  }
+  .service-card h3 {
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .service-card > p {
+    font-size: 12px;
+  }
+  .service-card-bottom {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .service-card .badge {
+    font-size: 11px;
+  }
+  .operations-brief {
+    padding: 24px;
+  }
+  .button-sm {
+    min-height: 44px;
+  }
+  .metric-caption {
+    font-size: 12px;
+  }
+  .prediction-hero {
+    align-items: flex-start;
+  }
+  .page-heading > .button {
+    width: 100%;
+  }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  .sidebar {
+    padding-top: 22px;
+  }
+  .sidebar .organisation {
+    margin-top: 24px;
+    margin-bottom: 20px;
+  }
+  .sidebar .nav-link {
+    margin-bottom: 3px;
+    min-height: 42px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .sidebar-note {
+    display: none;
+  }
+  .sidebar-bottom {
+    padding-top: 16px;
   }
 }

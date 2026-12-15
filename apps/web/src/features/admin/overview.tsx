@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -6,7 +6,6 @@ import {
   Clock3,
   Download,
   Monitor,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import {
@@ -17,26 +16,22 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-  Bar,
-  BarChart,
 } from 'recharts';
 import { useSnapshot } from '@/app/providers/data';
 import { Badge, EmptyState, PageHeading } from '@/components/common';
 import { ErrorMessage, Loading } from '@/components/feedback';
 import { Button } from '@/components/ui/button';
-import { QueueTable } from '@/features/staff/workspace';
+import { csvText } from '@/lib/csv';
 import { isDemo } from '@/services/api';
 export function AdminOverview() {
   const { data, error, isLoading } = useSnapshot();
-  const path = useLocation().pathname;
-  const analytics = path.endsWith('/analytics');
   if (isLoading) return <Loading />;
   if (error || !data) return <ErrorMessage error={error || Error('Unable to load overview.')} />;
   const { overview: o } = data;
   const stats = [
     ['Customers today', o.total, Users, 'lavender'],
     ['Currently waiting', o.waiting, Clock3, 'peach'],
-    ['Completed services', o.completed, CheckCircle2, 'lime'],
+    ['Completed today', o.completed, CheckCircle2, 'lime'],
     ['Active counters', data.counters.filter((c) => c.open).length, Monitor, 'blue'],
   ] as const;
   const exportCsv = () => {
@@ -51,20 +46,18 @@ export function AdminOverview() {
         t.completedAt || '',
       ]),
     ];
-    const value = rows
-      .map((row) => row.map((s) => `"${s.replaceAll('"', '""')}"`).join(','))
-      .join('\n');
+    const value = csvText(rows);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([value], { type: 'text/csv' }));
-    a.download = 'queueflow-tickets.csv';
+    a.href = URL.createObjectURL(new Blob(['\ufeff', value], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'queueflow-current-records.csv';
     a.click();
     URL.revokeObjectURL(a.href);
   };
   return (
     <>
       <PageHeading
-        eyebrow={analytics ? 'A CLEARER VIEW OF YOUR CENTRE' : 'EVERY LITTLE MOMENT COUNTS'}
-        title={analytics ? 'The story behind the flow.' : 'A calmer campus, at a glance.'}
+        eyebrow="YOUR CENTRE, RIGHT NOW"
+        title="A calmer campus, at a glance."
         description={
           isDemo
             ? 'Preview analytics · Deterministic sample activity, not operational records.'
@@ -73,7 +66,7 @@ export function AdminOverview() {
         action={
           <Button variant="secondary" onClick={exportCsv}>
             <Download size={16} />
-            Export records
+            Export current records
           </Button>
         }
       />
@@ -88,7 +81,9 @@ export function AdminOverview() {
             <span className="metric-caption">
               {title === 'Active counters'
                 ? `${data.counters.length} counters configured`
-                : 'Recorded today'}
+                : title === 'Currently waiting'
+                  ? 'Across all active queues'
+                  : 'Recorded today'}
             </span>
           </div>
         ))}
@@ -164,31 +159,56 @@ export function AdminOverview() {
             </span>
           </div>
         </section>
-        <section className="insight-panel">
-          <span className="insight-icon">
-            <Sparkles size={22} />
-          </span>
-          <Badge tone="lavender">ML INSIGHTS</Badge>
-          <h2>
-            Better estimates.
-            <br />
-            Built on real learning.
-          </h2>
-          <p>
-            Models learn from queue history. Until enough observations are available, capacity-based
-            estimates keep things moving.
-          </p>
-          <div className="insight-status">
-            <span className="dot-gray" />
-            Insufficient operational data
+        <aside className="operations-brief">
+          <div className="brief-header">
+            <span className="eyebrow">THE NEXT GOOD MOMENT</span>
+            <Monitor size={22} />
           </div>
-          <Button variant="secondary" asChild>
-            <Link to="/admin/predictions">
-              Explore model insights
+          <h2>
+            {o.waiting ? (
+              <>
+                {o.waiting} {o.waiting === 1 ? 'person' : 'people'}.<br />
+                Your team makes the difference.
+              </>
+            ) : (
+              <>
+                A clear queue.
+                <br />
+                Room to breathe.
+              </>
+            )}
+          </h2>
+          <p>A live view of what needs your attention.</p>
+          <div className="brief-list">
+            <Link to="/admin/queues">
+              <span>Waiting for help</span>
+              <strong>
+                {o.waiting}
+                <ArrowRight size={15} />
+              </strong>
+            </Link>
+            <Link to="/admin/counters">
+              <span>Counters welcoming customers</span>
+              <strong>
+                {data.counters.filter((c) => c.open).length}
+                <ArrowRight size={15} />
+              </strong>
+            </Link>
+            <Link to="/admin/services">
+              <span>Services paused</span>
+              <strong>
+                {data.services.filter((s) => s.paused).length}
+                <ArrowRight size={15} />
+              </strong>
+            </Link>
+          </div>
+          <Button asChild>
+            <Link to="/admin/queues">
+              Manage the live queue
               <ArrowRight size={16} />
             </Link>
           </Button>
-        </section>
+        </aside>
       </div>
       <div className="dashboard-lower">
         <section className="panel service-performance">
@@ -221,9 +241,8 @@ export function AdminOverview() {
         <section className="panel quick-health">
           <span className="eyebrow">THE PACE OF TODAY</span>
           <h2>
-            Room to improve.
-            <br />
-            Data to guide you.
+            A little perspective.
+            <br />A better next step.
           </h2>
           <div className="health-row">
             <span>Average wait</span>
@@ -242,35 +261,11 @@ export function AdminOverview() {
             <strong>{o.missed}</strong>
           </div>
           <div className="health-row">
-            <span>Cancellation rate</span>
-            <strong>{o.total ? Math.round((o.cancelled / o.total) * 100) : 0}%</strong>
+            <span>Cancelled today</span>
+            <strong>{o.cancelled}</strong>
           </div>
         </section>
       </div>
-      {analytics && (
-        <>
-          <section className="panel">
-            <h2>Service distribution</h2>
-            <div className="chart-container">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={data.services.map((s) => ({
-                    name: s.name,
-                    customers: data.tickets.filter((t) => t.serviceId === s.id).length,
-                  }))}
-                >
-                  <CartesianGrid vertical={false} strokeDasharray="4 5" />
-                  <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                  <YAxis allowDecimals={false} />
-                  <Tooltip />
-                  <Bar dataKey="customers" fill="#7256d8" radius={[8, 8, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </section>
-          <QueueTable data={data} history />
-        </>
-      )}
     </>
   );
 }

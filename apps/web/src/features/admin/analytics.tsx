@@ -102,7 +102,10 @@ export function AnalyticsPage() {
                   <LineChart data={data.daily}>
                     <CartesianGrid strokeDasharray="4 6" vertical={false} />
                     <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-                    <YAxis unit="m" />
+                    <YAxis
+                      unit="m"
+                      tickFormatter={(value: number) => Number(value.toFixed(2)).toString()}
+                    />
                     <Tooltip />
                     <Line
                       dataKey="averageWait"
@@ -120,14 +123,20 @@ export function AnalyticsPage() {
             <section className="panel">
               <h2>Counter utilisation</h2>
               <p className="small-note">
-                Completed service time / recorded counter-open time. Active service is excluded
-                until completed.
+                Recorded service time / counter-open time within this period, including active
+                service so far.
               </p>
               <div className="chart-container">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.utilisation}>
                     <CartesianGrid vertical={false} strokeDasharray="4 6" />
-                    <XAxis dataKey="counter" tick={{ fontSize: 10 }} />
+                    <XAxis
+                      dataKey="counter"
+                      tick={{ fontSize: 12 }}
+                      tickFormatter={(value: string) =>
+                        value.length > 14 ? `${value.slice(0, 13)}…` : value
+                      }
+                    />
                     <YAxis domain={[0, 100]} unit="%" />
                     <Tooltip />
                     <Bar
@@ -142,11 +151,23 @@ export function AnalyticsPage() {
             </section>
             <section className="panel">
               <h2>Service distribution</h2>
-              <div className="chart-container">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="chart-container" style={{ overflowY: 'auto' }}>
+                <ResponsiveContainer
+                  width="100%"
+                  height={Math.max(225, data.distribution.length * 40)}
+                >
                   <BarChart data={data.distribution} layout="vertical" margin={{ left: 25 }}>
                     <XAxis type="number" allowDecimals={false} />
-                    <YAxis dataKey="service" type="category" width={100} tick={{ fontSize: 9 }} />
+                    <YAxis
+                      dataKey="service"
+                      type="category"
+                      width={100}
+                      interval={0}
+                      tick={{ fontSize: 12 }}
+                      tickFormatter={(value: string) =>
+                        value.length > 13 ? `${value.slice(0, 12)}…` : value
+                      }
+                    />
                     <Tooltip />
                     <Bar dataKey="count" name="Arrivals" fill="#91a9ca" radius={[0, 6, 6, 0]} />
                   </BarChart>
@@ -163,12 +184,13 @@ export function AnalyticsPage() {
                   key={`${row.weekday}-${row.hour}`}
                   style={{
                     background: `rgba(114,86,216,${Math.min(0.4, 0.07 + row.arrivals / 100)})`,
+                    color: 'var(--ink)',
                   }}
                 >
                   <strong>
                     {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][row.weekday]} {row.hour}:00
                   </strong>
-                  <span>{row.arrivals} arrivals</span>
+                  <span style={{ color: 'inherit' }}>{row.arrivals} arrivals</span>
                 </div>
               ))}
             </div>
