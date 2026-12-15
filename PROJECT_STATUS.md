@@ -1,50 +1,41 @@
-# QueueFlow progress
+# QueueFlow project status
 
-Current phase: 11/11 complete — local application implemented, tested, documented and running; hosted deployment remains subject to explicit authorisation. Updated 15 December 2026 (Asia/Kolkata).
+Updated 15 December 2026 (Asia/Kolkata). Initial implementation and product refinement are complete and locally verified. Original commit e56d7eb is preserved. Public deployment, purchases and remote Git publication remain unauthorised.
 
-## Completed implementation
+## Completed refinement
 
-- npm monorepo: strict TypeScript React/Vite/Tailwind frontend, shared Zod contracts, Express/Socket.IO API, PostgreSQL 17/Prisma 7, isolated Python/Flask ML service.
-- Customer service/QR entry, private refresh-safe guest ticket, live position/estimates, cancellation confirmation, called/serving/completed/no-show states and optional sound.
-- Staff counter ownership/open/close, FIFO call/recall/start/complete/no-show, waiting list, activity and server-paginated all-date history.
-- Administrator service/counter/team management, archival/deactivation, organisation/timezone settings, QR printing/copy, CSV export, recorded analytics and model evaluation/forecast views.
-- Public waiting-area display with current/upcoming/recent calls, local time, QR and organisation announcement.
-- Custom lavender visual system, reusable form/data/overlay components, keyboard command menu and drawer, responsive sticky join action, local font/logo, reduced-motion support and development component preview.
-- PostgreSQL sessions and login rotation, bcrypt, CSRF/origin checks, role/ownership enforcement, rate limiting, private ticket credentials, redacted logs and database constraints.
-- Transaction locks and idempotency enforce concurrent joining/calling. Public Socket.IO messages contain invalidation metadata only; session-derived rooms are authorised on the server. Reconnection and polling recover state.
-- ML event simulator, causal arrival-time features, chronological baseline/linear/RF/gradient-boosting comparisons, saved pipelines, registry, bounded inference/fallback and data-sufficient seasonal forecasting.
-- Dockerfiles/Compose, GitHub Actions workflow, Vercel configuration generator, Render blueprint, OpenAPI, architecture/database/design/testing/ML/deployment documentation.
+- Reviewed every production page at desktop, tablet and mobile widths. Refined typography, shadows, overview hierarchy, responsive ML cards, compact navigation, ticket lifecycle, counter selection, dense charts and accessible labels/contrast.
+- Fixed calendar/DST reporting, carry-over event totals, utilisation intersected with open sessions including ongoing service, token sequence high-water marks, staff/admin concurrency and private owner metadata.
+- Enforced observed-model version trust, validated training provenance/causal targets/splits, retained all forecast hours and raised the bounded payload limit for valid hourly history. Baseline remains operational.
+- Hardened session persistence, API no-store policy, redacted production logs, readiness 503 responses and safe CSV export. Split staff components, removed unreachable overview code and separated inference dependencies from QA/plotting.
+- Added response schemas and expanded OpenAPI, architecture and ER diagrams, API reference, ML report/charts, responsive evidence, acceptance record and deployment/readiness documentation.
 
-## Verified results
+## Verification
 
-- 16 TypeScript tests passed (4 files), including real PostgreSQL concurrency with 20 joins and simultaneous calls, invalid transitions, ownership, sessions, CSRF, privacy, historical pagination, rate limits and historical-record retention.
-- 10 Python tests passed, including full 60-day training/artifact-to-Flask inference, causal simulation, validation, authentication, fallback and forecast sufficiency.
-- 3 real-API browser tests passed: automated WCAG 2/2.1 A/AA checks on core screens; separate customer/staff/admin contexts with refresh, realtime, offline/reconnect and no-show; actual management CRUD.
-- 6 isolated mock-preview browser tests passed: component/keyboard interaction, guest/staff/admin workflows and no-overflow screenshots at 320/375/390/768/1024/1280/1440 and display 1920. Mock evidence is explicitly labelled and the final application uses the real API.
-- Typecheck, ESLint and production builds passed. Clean Linux container installation/build passed after repairing optional cross-platform npm lock entries. Production compilation excludes development React and the component preview; no bundle-size warning remains.
-- Automated setup verified: database readiness, committed migrations, repeatable development seed, ignored access file. npm audit reports zero vulnerabilities.
-- Final API/web/ML/PostgreSQL containers are all healthy. The actual restart test passed against final images: ticket/auth session survive API/PostgreSQL restarts and stopping ML returns a finite baseline within the deadline; ML was restored. The final Docker browser suite passed 3/3 after those checks.
+- 25 TypeScript tests passed in six files, including real PostgreSQL concurrency, independent two-staff/twelve-guest fixtures, analytics/DB reconciliation, DST, permission races, inference trust, readiness/cache and CSV safety.
+- 15 Python tests passed in 21.35 seconds, including actual 60-day simulation/training/artifact-to-Flask serving. Ruff formatting and pip checks passed.
+- Five real browser tests passed on the final production image in 52.1 seconds: twelve-screen Axe audit, queue lifecycle/analytics, actual management dialogs, seven-context multi-user operation and comprehensive navigation/control audit.
+- Six isolated labelled preview browser tests passed in 20.8 seconds, including component keyboard/overlay behavior and required viewport coverage.
+- Strict typecheck, ESLint, production builds and npm audit passed; zero reported npm vulnerabilities. Clean Linux image builds passed; all four containers are healthy.
+- Actual API/PostgreSQL restart preserves private tickets and authenticated sessions. Stopped ML returns a finite mathematical baseline within the three-second deadline; ML restored. Third reporting-index migration applied.
+- 69 final responsive captures cover 22 production routes plus the component preview at 1440/768/390px; no document-level overflow. All twelve contact sheets reviewed plus selected full-size captures. Additional tests cover 320/375/1024/1280/1920px. Baseline evidence has 66 production captures.
+- Local documentation links and staged-secret scans pass. Generated credentials and model binaries/datasets remain ignored.
 
 ## ML evidence and limits
 
-60 simulated days generated 50,166 arrivals / 48,284 called observations. Random forest selected by chronological validation; synthetic held-out MAE 4.7163 minutes, RMSE 8.1196, R² .97491 versus baseline MAE 8.8138. These are synthetic evaluation results, never operational accuracy. Synthetic models remain inactive; real tickets use the mathematical baseline until a real-data model is validated and activated. Forecast evaluation MAE 24.6894 arrivals; operational forecasts explicitly report insufficient history until 28 days/four samples per cell exist.
+50,166 synthetic arrivals / 48,284 called observations over 60 business days. Random forest selected by chronological validation: synthetic test MAE 4.7163 minutes, RMSE 8.1196, R² .97491; baseline MAE 8.8138. Version queueflow-d002d93ac503 remains inactive. These are not real-world accuracy claims. Operational forecasts correctly report insufficient recorded history. See docs/machine-learning/model-comparison.md for survivor bias, training/serving distinctions, hashes, purging and promotion criteria.
 
-## Running local environment
+## Local review
 
-- Real Vite/Express: http://localhost:5173 / API 4000 (session 72003).
-- Local Flask: port 5000 (session 41289).
-- Isolated labelled mock preview: port 5174 (session 81262).
-- Complete Docker stack: http://localhost:8080, PostgreSQL on loopback 5432; API and ML container ports are internal.
-- Generated review credentials/secrets are in ignored LOCAL_ACCESS.md and .env. Never commit or print them. Local test actions are verification records, not production traffic.
+- Complete Docker application: http://localhost:8080. API/ML ports are internal; PostgreSQL is loopback-only on 5432. Use this as the review target.
+- Review credentials: ignored LOCAL_ACCESS.md; configuration secrets: ignored .env. Do not print or commit them.
+- Host real development web/API: 5173/4000 (transient session 93856); labelled mock preview: 5174 (session 88157). Host Flask is not running; Docker Flask is healthy.
+- Browser/test records are development verification activity, not production customer traffic. Disposable fixture accounts are deactivated and services archived by tests; historical records are retained intentionally.
 
-## Handover
+## External release gates
 
-All independent local milestones and final regression checks are complete. Production customer screen was visually reviewed; generated dependency backup was removed. Source, npm/Python lockfiles, migrations, evaluation reports, screenshots and deployment configurations are prepared for repository handover. See docs/acceptance.md for criterion-by-criterion evidence. Local credentials remain ignored. A controlled compiled administrator bootstrap is implemented and tested; absent credentials fail safely without changing accounts.
+No public deployment, purchase, remote push or hosted Actions run occurred. Approved accounts, quoted costs, allocated domains and real HTTPS/cookie/WebSocket validation remain necessary. Provider backups/restore drills, monitoring, physical phone/TV checks and formal assistive-technology review remain external acceptance. Real operational data must be independently evaluated before trained-model promotion. Scope remains one organisation and one API replica; no distributed throughput guarantee is claimed.
 
-## External acceptance not yet verified
+## Continuation
 
-No public deployment, paid resources, remote Git push or hosted GitHub Actions run has been authorised or attempted. Final Vercel/Render/Neon accounts/domains, HTTPS/cookie/WebSocket checks on allocated domains, provider backups/monitoring, real separate physical devices and a formal manual assistive-technology audit require the eventual provisioned environment. Separate local browser contexts verify networked role workflows, not physical-device acceptance. No known critical application defect remains in the verified local application.
-
-## Resume notes
-
-Read this file first. Use npm.cmd on Windows. Workspace is C:\Users\Lordp\OneDrive\Desktop\QueueFlow. Loopback/database/Docker/network commands require escalated shell in this sandbox; failures without that permission are not application failures. Git metadata is read-only under default permissions; commits require escalation. See git log for the handover commit. Runtime source is frozen after passing verification; only deployment provisioning remains externally gated. Host dev sessions: 72003 (web/API), 41289 (Flask), 81262 (labelled mock preview). Docker on localhost:8080 is the review target. Browser 2/tab 1 was reviewed on that production URL, viewport reset and marked as a deliverable; browser activity was completed. Final browser run 22034 passed 3/3; final Python run 4905 passed 10/10 in 21.77s. API bootstrap and shared-NAT security regression are included in 16 passing TS tests. Expected transient readiness failures during the deliberate database restart recovered successfully. No public deployment or Git remote push was performed.
+Read this file and docs/production-readiness.md first. Use npm.cmd on Windows. Docker is the reproducible reference. Loopback/database/Docker commands and Git writes need escalated execution in this sandbox. Never expose .env or LOCAL_ACCESS.md. Run heavy browser/ML/restart checks sequentially. Host process IDs are transient; avoid polling accumulated dev logs. No subagents, public provisioning or purchases are authorised. Source changes are committed with meaningful messages; inspect git log/status for exact revisions. The next phase is an explicitly authorised hosted release, not further assembly by the product owner.

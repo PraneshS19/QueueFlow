@@ -1,5 +1,7 @@
 # Visual walkthrough
 
+The refinement review adds [69 responsive captures and a page-by-page audit](audit/README.md). Review the updated [administrator overview](audit/after/admin-1440.png), [staff workspace](audit/after/staff-1440.png), [mobile ML comparison](audit/after/admin-predictions-390.png) and [settings](audit/after/admin-settings-390.png). These captures use the real local backend; wide data tables retain internal horizontal scrolling on phones.
+
 QueueFlow uses a cool paper background, selective tactile surfaces, a deep purple primary action and dark text on pastel accents. Plus Jakarta Sans is bundled locally. The original ticket mark, perforated digital ticket and calm editorial headings form the product identity. Designs were inspected as rendered screenshots, not only compiled.
 
 ## Customer service selection

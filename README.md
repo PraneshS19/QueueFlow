@@ -69,7 +69,7 @@ npm run ml:test
 
 The helpers create/use the isolated interpreter, install the Python lockfile, serve Flask, or generate/train/evaluate/register the synthetic experiment. Training and registration are trusted CLI operations, never public endpoints. Export deidentified real observations with `apps/api/src/jobs/export-training.ts`. Docker installs the Python environment automatically. No local ML setup is required for the full Docker stack or its supported baseline-only mode.
 
-The recorded synthetic experiment selected random forest: test MAE **4.72 minutes** versus baseline **8.81 minutes**. These are synthetic test results, not operational accuracy. Synthetic artifacts remain inactive for real tickets. [Methodology](docs/machine-learning/methodology.md) and [full evaluation](docs/machine-learning/evaluation.json) document the data, chronological split and limitations.
+The recorded synthetic experiment selected random forest: test MAE **4.72 minutes** versus baseline **8.81 minutes**. These are synthetic test results, not operational accuracy. Synthetic artifacts remain inactive for real tickets. [Methodology](docs/machine-learning/methodology.md) and [comparison report and charts](docs/machine-learning/model-comparison.md), and [evaluation data](docs/machine-learning/evaluation.json) document the data, chronological split and limitations.
 
 ## Organisation
 
@@ -88,10 +88,15 @@ Mock mode is isolated behind a gateway and always labelled. Root setup defaults 
 ## Review and continuation
 
 - [Visual walkthrough and screenshots](docs/design/walkthrough.md)
+- [Refinement audit and responsive screenshot matrix](docs/design/audit/README.md)
+- [Production readiness review](docs/production-readiness.md)
+- [ML comparison, leakage review and evaluation charts](docs/machine-learning/model-comparison.md)
 - [Current status and verification evidence](PROJECT_STATUS.md)
 - [Acceptance record and remaining external checks](docs/acceptance.md)
 - [Architecture and diagrams](docs/architecture/overview.md)
 - [Database invariants](docs/database/schema.md)
+- [Entity relationship diagram](docs/database/er-diagram.md)
+- [API reference](docs/api/README.md)
 - [OpenAPI contract](docs/api/openapi.json), also served at `/api/v1/openapi.json`
 - [Design references](docs/design/references.md) and [design tokens](docs/design/system.md)
 - [Testing guide](docs/testing.md)

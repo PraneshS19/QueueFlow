@@ -1,0 +1,5810 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "file": "home-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 1440,
+    "file": "services-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/join/admissions",
+    "width": 1440,
+    "file": "join-admissions-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/ticket",
+    "width": 1440,
+    "file": "ticket-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Back to services",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Enable sound notification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Leave this queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/login",
+    "width": 1440,
+    "file": "login-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "email",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "password",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Sign in to workspace",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/display",
+    "width": 1440,
+    "file": "display-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Enter fullscreen",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/403",
+    "width": 1440,
+    "file": "403-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/error",
+    "width": 1440,
+    "file": "error-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/not-found",
+    "width": 1440,
+    "file": "not-found-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "file": "home-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 768,
+    "file": "services-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/join/admissions",
+    "width": 768,
+    "file": "join-admissions-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/ticket",
+    "width": 768,
+    "file": "ticket-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Back to services",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Enable sound notification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Leave this queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/login",
+    "width": 768,
+    "file": "login-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "email",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "password",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Sign in to workspace",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/display",
+    "width": 768,
+    "file": "display-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Enter fullscreen",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/403",
+    "width": 768,
+    "file": "403-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/error",
+    "width": 768,
+    "file": "error-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/not-found",
+    "width": 768,
+    "file": "not-found-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "file": "home-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 390,
+    "file": "services-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/join/admissions",
+    "width": 390,
+    "file": "join-admissions-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Find your service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "AdmissionsYour next chapter starts here. Applications, eligibility & enrolment.1 waiting6 min1 counter open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedFee paymentsTuition fees, payment receipts & scholarship enquiries.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedDocument verificationGet your academic documents checked and verified.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedCertificate collectionCollect transcripts, certificates & official letters.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "ClosedGeneral enquiriesA little guidance, whenever you need it.0 waitingUnavailableWe’ll be back shortly",
+        "disabled": true
+      },
+      {
+        "tag": "A",
+        "name": "View my ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/ticket",
+    "width": 390,
+    "file": "ticket-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Back to services",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Enable sound notification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Leave this queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/login",
+    "width": 390,
+    "file": "login-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "email",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "password",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Sign in to workspace",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/display",
+    "width": 390,
+    "file": "display-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Enter fullscreen",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/403",
+    "width": 390,
+    "file": "403-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/error",
+    "width": 390,
+    "file": "error-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/not-found",
+    "width": 390,
+    "file": "not-found-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services05",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My ticket",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queue board",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Staff & admin sign in",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore services",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff",
+    "width": 1440,
+    "file": "staff-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Call next customer",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Pause / close counter",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff/counters",
+    "width": 1440,
+    "file": "staff-counters-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff/queue",
+    "width": 1440,
+    "file": "staff-queue-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "route": "/staff/history",
+    "width": 1440,
+    "file": "staff-history-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff",
+    "width": 768,
+    "file": "staff-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Call next customer",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Pause / close counter",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff/counters",
+    "width": 768,
+    "file": "staff-counters-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff/queue",
+    "width": 768,
+    "file": "staff-queue-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "route": "/staff/history",
+    "width": 768,
+    "file": "staff-history-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff",
+    "width": 390,
+    "file": "staff-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Call next customer",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Pause / close counter",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff/counters",
+    "width": 390,
+    "file": "staff-counters-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Select counter",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff/queue",
+    "width": 390,
+    "file": "staff-queue-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "route": "/staff/history",
+    "width": 390,
+    "file": "staff-history-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "My workspace",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Waiting queue",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Service history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Sam Taylor, Service team",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Select counter",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin",
+    "width": 1440,
+    "file": "admin-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Export records",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore model insights",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Manage",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/queues",
+    "width": 1440,
+    "file": "admin-queues-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "route": "/admin/services",
+    "width": 1440,
+    "file": "admin-services-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/counters",
+    "width": 1440,
+    "file": "admin-counters-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/staff",
+    "width": 1440,
+    "file": "admin-staff-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add team member",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit Alex Morgan",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Deactivate Alex Morgan",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit Sam Taylor",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Deactivate Sam Taylor",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/analytics",
+    "width": 1440,
+    "file": "admin-analytics-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Analytics date range",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/predictions",
+    "width": 1440,
+    "file": "admin-predictions-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/qr-codes",
+    "width": 1440,
+    "file": "admin-qr-codes-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/settings",
+    "width": 1440,
+    "file": "admin-settings-1440.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "name",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Asia/KolkataUTCEurope/LondonAmerica/New_York",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Save changes",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin",
+    "width": 768,
+    "file": "admin-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Export records",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore model insights",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Manage",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/queues",
+    "width": 768,
+    "file": "admin-queues-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "route": "/admin/services",
+    "width": 768,
+    "file": "admin-services-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/counters",
+    "width": 768,
+    "file": "admin-counters-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/staff",
+    "width": 768,
+    "file": "admin-staff-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add team member",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit Alex Morgan",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Deactivate Alex Morgan",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit Sam Taylor",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Deactivate Sam Taylor",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/analytics",
+    "width": 768,
+    "file": "admin-analytics-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Analytics date range",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/predictions",
+    "width": 768,
+    "file": "admin-predictions-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/qr-codes",
+    "width": 768,
+    "file": "admin-qr-codes-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/settings",
+    "width": 768,
+    "file": "admin-settings-768.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "name",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Asia/KolkataUTCEurope/LondonAmerica/New_York",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Save changes",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin",
+    "width": 390,
+    "file": "admin-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Export records",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Explore model insights",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Manage",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/queues",
+    "width": 390,
+    "file": "admin-queues-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "Search tokens",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Next",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "route": "/admin/services",
+    "width": 390,
+    "file": "admin-services-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit service",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Archive service",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/counters",
+    "width": 390,
+    "file": "admin-counters-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add counter",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/staff",
+    "width": 390,
+    "file": "admin-staff-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add team member",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit Alex Morgan",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Deactivate Alex Morgan",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Edit Sam Taylor",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Deactivate Sam Taylor",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/analytics",
+    "width": 390,
+    "file": "admin-analytics-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Analytics date range",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/predictions",
+    "width": 390,
+    "file": "admin-predictions-390.png",
+    "overflow": true,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/qr-codes",
+    "width": 390,
+    "file": "admin-qr-codes-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Open queue",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Copy link",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Print QR",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "route": "/admin/settings",
+    "width": 390,
+    "file": "admin-settings-390.png",
+    "overflow": false,
+    "controls": [
+      {
+        "tag": "A",
+        "name": "Skip to content",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QueueFlow home",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Live queues",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Services",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Counters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Team members",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Analytics",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "ML insightsAI",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "QR codes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Help & support",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open profile menu for Alex Morgan, Administrator",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Quick navigation, Ctrl K",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "name",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "Asia/KolkataUTCEurope/LondonAmerica/New_York",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Save changes",
+        "disabled": false
+      }
+    ]
+  }
+]

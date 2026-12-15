@@ -1,5 +1,7 @@
 # Deployment and local containers
 
+The [production readiness review](../production-readiness.md) records refinement findings, provider references, cost categories and remaining release gates. Runtime Flask installs `requirements-runtime.lock.txt`; training, charts and QA use the full development lockfile. `/api/v1/ready` returns HTTP 503 when PostgreSQL is unavailable, while liveness remains separate. Private API responses explicitly prohibit caching. The [architecture diagram](../architecture/overview.md) explains same-origin REST session cookies and separate public WSS invalidation across Vercel/Render domains.
+
 The complete local stack is `docker compose up --build -d` after automated `npm run setup`. It serves http://localhost:8080 with Nginx proxying REST and Socket.IO to a persistent Express process; PostgreSQL and ML are not exposed publicly. PostgreSQL has a named data volume, and ML artifacts have a named volume. Root .env supplies local secrets. The local HTTP container intentionally uses COOKIE_SECURE=false; production requires HTTPS and secure cookies. COMPOSE_WEB_ORIGIN selects the browser origin independently from the Vite development origin.
 
 API and ML run as non-root users. All images provide health checks. API startup applies committed migrations before listening. Production never runs development seed automatically. Docker is the verified reference deployment. `docker compose down` retains volumes; do not remove volumes containing operational data.
