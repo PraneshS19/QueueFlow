@@ -67,3 +67,7 @@ These are cost categories, not a binding quote. Current Render pricing details w
 - Real operational data validation before any trained-model promotion.
 
 Scaling remains one API process and one organisation. Distributed Socket.IO fanout, distributed limiting and larger-volume load testing are required before horizontal scaling; this review does not invent a throughput guarantee. Final local evidence is recorded in [acceptance.md](acceptance.md), [testing.md](testing.md), the [visual walkthrough](design/walkthrough.md) and [ML comparison](machine-learning/model-comparison.md).
+
+## Independent review follow-up
+
+The [review-fixes report](reviews/review-fixes.md) supersedes the earlier local test counts: 26 TypeScript tests under each UTC/Kolkata database default, 15 Python, seven real-API desktop Chrome and six preview Chrome scenarios. The supplied compatible patch was independently reviewed; remaining local findings were addressed, including cohort labels, occupied estimates, recall/audio, unfinished-day forecasts, full-name data tables and lower connected polling overhead. A real disposable backup/restore drill passed and [operating procedures](deployment/operations.md) are prepared. Original services were rebuilt and health verified without removing volumes. Public rollout remains on hold for the existing hosted/device/campus gates.

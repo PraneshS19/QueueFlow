@@ -1,0 +1,51 @@
+{
+  "baseRevision": "64eb6c638084b5c187f38bfa258e993a5ad91e7c",
+  "branch": "codex/review-fixes",
+  "typescriptUTC": {
+    "passed": 26,
+    "files": 6,
+    "durationSeconds": 9.6
+  },
+  "typescriptAsiaKolkata": {
+    "passed": 26,
+    "files": 6,
+    "durationSeconds": 10.14
+  },
+  "python": {
+    "passed": 15,
+    "durationSeconds": 21.96
+  },
+  "browser": "Google Chrome for Testing 159.0.8154.59, Windows, headed",
+  "browserResults": {
+    "real": {
+      "stats": {
+        "total": 7,
+        "expected": 7,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": true
+      },
+      "durationMs": 101573.743,
+      "startTime": 1797349288051
+    },
+    "mock": {
+      "stats": {
+        "total": 6,
+        "expected": 6,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": true
+      },
+      "durationMs": 30136.891,
+      "startTime": 1797349391866
+    }
+  },
+  "freshRealDatabase": "queueflow_acceptance_verified; all three migrations, seed and inactive model registration before the full run",
+  "dockerBuild": "Original and isolated API/web/ML images built; PostgreSQL 17 image reused",
+  "restart": "Actual API/PostgreSQL restart persistence and stopped-ML deadline fallback passed on isolated final stack",
+  "localRestore": "All 11 application table counts and row-content digests matched; see backup-restore.json",
+  "hostedChecks": "Not performed: no public deployment, purchase or model activation",
+  "evidencePrivacy": "No raw browser report or trace committed; reports can contain generated credential step values."
+}

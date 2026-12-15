@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-15T15:26:07.650Z",
+  "scope": "Local HTTP request-mix measurement, not 100 real browser/device clients or a campus throughput guarantee. Private ticket reads are anonymous/null; inference-heavy active tickets need separate campus load acceptance.",
+  "base": "http://localhost:8081",
+  "clients": 100,
+  "eventRefreshRounds": 10,
+  "snapshotPollMs": 60000,
+  "ticketPollMs": 60000,
+  "elapsedMs": 59565,
+  "requests": 2200,
+  "statuses": {
+    "200": 2200
+  },
+  "medianMs": 420.7215000000001,
+  "p95Ms": 731.6498999999994,
+  "maxMs": 825.8471000000009,
+  "globalLimitPerMinute": 3000,
+  "timingLimitation": "The model schedules polling and event refreshes independently; actual query timer resets/coalescing can reduce overlap. These are real HTTP counts for a modeled workload, not measured browser/campus capacity."
+}

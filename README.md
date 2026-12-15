@@ -1,5 +1,7 @@
 # QueueFlow
 
+Latest engineering review: [fix decisions, exact test results and remaining release gates](docs/reviews/review-fixes.md). The candidate patch was checked and applied on `codex/review-fixes`; PostgreSQL reporting passes under UTC and Asia/Kolkata, and all seven real-backend scenarios pass in headed Windows Google Chrome. See the [operations and recovery runbook](docs/deployment/operations.md).
+
 **Your time, back in your hands.** A digital queue management application for a college service centre, with guest tickets, secure staff workspaces, transactional FIFO queues, live updates and measured ML experiments.
 
 The current workspace is assembled and running. Review the local app at **http://localhost:5173** or the complete Docker deployment at **http://localhost:8080**. Local review credentials are generated in the ignored [LOCAL_ACCESS.md](LOCAL_ACCESS.md). No production account or paid service has been provisioned.

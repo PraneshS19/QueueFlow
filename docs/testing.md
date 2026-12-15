@@ -23,3 +23,15 @@ Pytest verifies feature validation, numerical bounds, zero counters, internal au
 `node scripts/verify-restart.mjs` exercises the actual Docker deployment: create a private ticket, restart API, verify session/ticket, restart PostgreSQL, verify again, stop ML, confirm deadline-bounded baseline, restore ML and cancel the verification ticket. This test changes only the local development stack.
 
 GitHub Actions defines the same verification against disposable PostgreSQL plus container builds. The workflow has been prepared locally; a hosted Actions run is unverified until a repository is published to an authorised GitHub account. Actual external-domain cookie/WebSocket behaviour, TLS, paid-plan uptime and real separate physical devices require the eventual provisioned deployment.
+
+## Independent engineering review verification
+
+The final suite has 26 TypeScript tests, executed with PostgreSQL database defaults UTC and Asia/Kolkata; 15 Python tests; seven real-API Chrome tests and six labelled preview tests. See [exact results](reviews/review-fixes.md) and [structured evidence](testing/review-results.json).
+
+For the Windows desktop run, `E2E_EXECUTABLE_PATH` selects official Google Chrome for Testing and `E2E_HEADED=true` selects a visible browser. The original CSV disk assertion is retained; the test also saves a file and checks byte equality and SHA-256. Native print-dialog invocation is captured in the headed harness, then the real authenticated page is rendered to PDF using the same Chrome headlessly. Physical printing is not claimed.
+
+The new real-backend scenarios verify non-Admissions service IDs, stale QR keyboard entry, 200% text, recall counts, real Web Audio starts, mute/interruption/refresh and real WebSocket transport loss while HTTP recovery remains available. A completely fresh acceptance database received all migrations, seed and inactive synthetic metadata before the seven-scenario run.
+
+`node scripts/verify-shared-address.mjs` measures a local HTTP request mix with 100 virtual readers and ten event-refresh rounds. Only loopback hosts are accepted. `LOAD_SNAPSHOT_MS`, `LOAD_TICKET_MS` and `LOAD_OUTPUT` select the modeled policy and output. Baseline 15/10-second versus connected 60/60-second schedules recorded 3,000 versus 2,200 HTTP 200 responses in 59.6 seconds each, without raising rate limits. These are actual HTTP counts for a model, not 100 live browsers; private-ticket reads are anonymous/null, and independent poll/event scheduling may overestimate overlap. Latencies vary with local contention and are not evidence of a latency improvement or campus capacity. The disconnected application still polls at 15/10 seconds.
+
+`VERIFY_BASE_URL`, `VERIFY_COMPOSE_PROJECT` and `VERIFY_COMPOSE_FILE` allow the existing restart verifier to target an isolated Docker stack. Defaults still target localhost:8080. The local [backup evidence](testing/backup-restore.json) and [operations runbook](deployment/operations.md) distinguish the completed disposable restore from pending provider recovery acceptance.

@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "scope": "Disposable local review database only; not a hosted recovery guarantee",
+  "recordedAt": "2026-12-15T15:24:20Z",
+  "durationSeconds": 5.156,
+  "tables": {
+    "Organisation": {
+      "rows": 1,
+      "digest": "c69a3347e2de7fcc1f2eb684194fb73b"
+    },
+    "User": {
+      "rows": 5,
+      "digest": "86e53282e7538fb1464f8c12085e146a"
+    },
+    "Service": {
+      "rows": 9,
+      "digest": "10fcb1d82a745928b1748f9eb92e51e1"
+    },
+    "Counter": {
+      "rows": 9,
+      "digest": "67cc2272105dfc1a72ce3b0b089e78a0"
+    },
+    "Queue": {
+      "rows": 2,
+      "digest": "169445b681d82708d2e280b74e5d32c1"
+    },
+    "Token": {
+      "rows": 7,
+      "digest": "fe58b816e2b04dd822fe5adf251d9787"
+    },
+    "TokenEvent": {
+      "rows": 29,
+      "digest": "9762310d5d26fd9a9612c64605cb2345"
+    },
+    "CounterSession": {
+      "rows": 5,
+      "digest": "3e875c4633fd03053201cf8891449d71"
+    },
+    "Prediction": {
+      "rows": 7,
+      "digest": "f243ab4b7d872b58ea9b917742f3a0d9"
+    },
+    "ModelVersion": {
+      "rows": 1,
+      "digest": "ff83ba8b7e2ab970a21ecaee33cd4cd2"
+    },
+    "Session": {
+      "rows": 19,
+      "digest": "f917d5635ccec6cd2d4f1ea6f5bb0a95"
+    }
+  },
+  "allRowDigestsMatch": true,
+  "dumpRetained": false,
+  "restoredDatabaseRetained": false
+}
