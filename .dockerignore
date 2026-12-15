@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+**/dist
+**/.venv
+.git
+.env
+.env.*.local
+LOCAL_ACCESS.md
+.verification
+*.log
+test-results
+playwright-report
+docs/design/screenshots
+.dependency-backup
+**/__pycache__

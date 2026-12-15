@@ -1,0 +1,2 @@
+-- Documentation copy. Constraints are appended to migration.sql so deploy is authoritative.
+-- One active ticket per anonymous session and one active customer per counter.

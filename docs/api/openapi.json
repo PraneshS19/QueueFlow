@@ -1,0 +1,1813 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "QueueFlow API",
+    "version": "1.0.0",
+    "description": "Single-organisation modular queue API. PostgreSQL is authoritative. Public Socket.IO events carry only revision and serviceId; clients resynchronise through REST. No customer PII is collected."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Liveness",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "PostgreSQL readiness",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "This API contract",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/settings": {
+      "get": {
+        "summary": "Public organisation name and timezone",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/services": {
+      "get": {
+        "summary": "Available services",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/services/{id}/status": {
+      "get": {
+        "summary": "Service availability and queue capacity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/snapshot": {
+      "get": {
+        "summary": "Public display state, or authorised staff snapshot when signed in",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/auth/csrf": {
+      "get": {
+        "summary": "Establish anonymous session and CSRF token",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Current signed-in user or null",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Rotate session and sign in",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Destroy privileged session and preserve guest ticket",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/queues/join": {
+      "post": {
+        "summary": "Atomic idempotent guest join",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Join"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "201": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/tickets/current": {
+      "get": {
+        "summary": "Private guest ticket recovered using HTTP-only session",
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/tickets/cancel": {
+      "post": {
+        "summary": "Cancel current waiting ticket",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/history": {
+      "get": {
+        "summary": "Paginated historical tickets (page, limit, search), including archived services",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/counters": {
+      "get": {
+        "summary": "Staff counters",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/counters/{id}/open": {
+      "post": {
+        "summary": "open counter (ownership enforced; call-next accepts optional UUID Idempotency-Key header)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/counters/{id}/close": {
+      "post": {
+        "summary": "close counter (ownership enforced; call-next accepts optional UUID Idempotency-Key header)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/counters/{id}/call-next": {
+      "post": {
+        "summary": "call-next counter (ownership enforced; call-next accepts optional UUID Idempotency-Key header)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/tokens/{id}/recall": {
+      "post": {
+        "summary": "recall token",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/tokens/{id}/start": {
+      "post": {
+        "summary": "start token",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/tokens/{id}/complete": {
+      "post": {
+        "summary": "complete token",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/staff/tokens/{id}/no-show": {
+      "post": {
+        "summary": "no-show token",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/overview": {
+      "get": {
+        "summary": "Administrator overview",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/analytics": {
+      "get": {
+        "summary": "Administrator analytics (days=1..90)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/predictions": {
+      "get": {
+        "summary": "Administrator predictions",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/model-performance": {
+      "get": {
+        "summary": "Administrator model-performance",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/tokens": {
+      "get": {
+        "summary": "Administrator tokens (page, limit<=100, status, serviceId filters)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/staff": {
+      "get": {
+        "summary": "Administrator staff",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create staff or administrator (12+ character password)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/services": {
+      "get": {
+        "summary": "Administrator services",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/counters": {
+      "get": {
+        "summary": "Administrator counters",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/services/{id}": {
+      "put": {
+        "summary": "Create or update service",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Archive inactive service; preserve history",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/counters/{id}": {
+      "put": {
+        "summary": "Create or edit a closed counter",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove unused counter",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/staff/{id}": {
+      "patch": {
+        "summary": "Edit name/role or deactivate access; self-demotion blocked",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    },
+    "/admin/settings": {
+      "put": {
+        "summary": "Update organisation name and IANA timezone",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtain from GET /auth/csrf; rotated after login/logout."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Resource endpoints return the entity directly; mutations return {ok:true}; paginated endpoints return {data,page,limit,total,pages}.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Role, ownership, origin or CSRF denied"
+          },
+          "409": {
+            "description": "State conflict or duplicate record"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error; no internal details exposed"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "qf.sid"
+      }
+    },
+    "schemas": {
+      "Join": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "serviceId",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
+      },
+      "Login": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "additionalProperties": false
+      },
+      "ServiceInput": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "prefix": {
+            "type": "string",
+            "pattern": "^[A-Z]{1,3}$"
+          },
+          "averageMinutes": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "paused": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "prefix",
+          "averageMinutes",
+          "paused"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

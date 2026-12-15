@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: queueflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-queueflow}
+      POSTGRES_DB: queueflow
+    ports: ['127.0.0.1:5432:5432']
+    volumes: ['postgres-data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U queueflow -d queueflow']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  ml:
+    build: ./services/ml
+    expose: ['5000']
+    environment:
+      ML_INTERNAL_KEY: ${ML_INTERNAL_KEY:-local-development-internal-key}
+    volumes: ['ml-models:/app/models']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://queueflow:${POSTGRES_PASSWORD:-queueflow}@postgres:5432/queueflow
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      WEB_ORIGIN: ${COMPOSE_WEB_ORIGIN:-http://localhost:8080}
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY: '1'
+      ML_URL: http://ml:5000
+      ML_INTERNAL_KEY: ${ML_INTERNAL_KEY:-local-development-internal-key}
+    expose: ['4000']
+    depends_on:
+      postgres: { condition: service_healthy }
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports: ['127.0.0.1:8080:80']
+    depends_on: [api]
+volumes:
+  postgres-data:
+  ml-models:

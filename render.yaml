@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: queueflow-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    healthCheckPath: /api/v1/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ML_INTERNAL_KEY
+        sync: false
+      - key: ML_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: TRUST_PROXY
+        value: 1
+  - type: pserv
+    name: queueflow-ml
+    runtime: docker
+    rootDir: services/ml
+    dockerfilePath: ./Dockerfile
+    # Persistent storage requires an approved paid Render service; do not apply
+    # this blueprint until the product owner authorises provisioning and cost.
+    disk:
+      name: queueflow-models
+      mountPath: /app/models
+      sizeGB: 1
+    envVars:
+      - key: ML_INTERNAL_KEY
+        sync: false

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*.local
+.venv/
+__pycache__/
+.pytest_cache/
+services/ml/models/*.joblib
+services/ml/data/**/*.csv
+playwright-report/
+test-results/
+coverage/
+.dependency-backup/
+LOCAL_ACCESS.md
+.verification/
+*.log

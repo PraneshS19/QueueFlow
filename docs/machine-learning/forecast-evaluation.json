@@ -1,0 +1,10 @@
+{
+  "source": "synthetic",
+  "method": "weekday_hour_historical_average",
+  "split": "chronological 80/20 by date",
+  "test_start": "2026-03-12",
+  "test_intervals": 96,
+  "mae": 24.689351851851853,
+  "rmse": 32.308416683276924,
+  "note": "Synthetic future-count evaluation, not real operational accuracy."
+}

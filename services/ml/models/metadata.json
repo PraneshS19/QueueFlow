@@ -1,0 +1,79 @@
+{
+  "version": "queueflow-1f7122d90381",
+  "source": "synthetic",
+  "selected": "random_forest",
+  "eligible": true,
+  "operationally_validated": false,
+  "features": [
+    "ahead",
+    "active_counters",
+    "busy_counters",
+    "average_minutes",
+    "recent_minutes",
+    "service",
+    "hour",
+    "weekday",
+    "arrival_rate",
+    "workload"
+  ],
+  "rows": {
+    "train": 33247,
+    "validation": 7067,
+    "test": 7145
+  },
+  "boundaries": {
+    "validation_start": "2026-03-04 13:36:16.779980166+00:00",
+    "test_start": "2026-03-17 11:15:39.216493541+00:00"
+  },
+  "metrics": {
+    "capacity_baseline": {
+      "validation": {
+        "mae": 8.537290242581385,
+        "rmse": 20.944125532453914,
+        "r2": 0.8539746575683944
+      },
+      "test": {
+        "mae": 8.813829442200936,
+        "rmse": 20.150341229192755,
+        "r2": 0.8454697473468835
+      }
+    },
+    "linear_regression": {
+      "validation": {
+        "mae": 11.670086084086693,
+        "rmse": 19.598240132413288,
+        "r2": 0.8721390525598763
+      },
+      "test": {
+        "mae": 10.515009891149614,
+        "rmse": 14.767115791042084,
+        "r2": 0.9170072672156376
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "mae": 5.716989253998965,
+        "rmse": 10.457471413896219,
+        "r2": 0.9635953264450852
+      },
+      "test": {
+        "mae": 4.716334848480525,
+        "rmse": 8.119641123342264,
+        "r2": 0.9749087456048594
+      }
+    },
+    "gradient_boosting": {
+      "validation": {
+        "mae": 6.524839760237866,
+        "rmse": 11.271978984877153,
+        "r2": 0.9577035313267374
+      },
+      "test": {
+        "mae": 5.911945813729361,
+        "rmse": 9.383633935208392,
+        "r2": 0.9664887352307132
+      }
+    }
+  },
+  "note": "Synthetic experiment only. Never an operational accuracy claim."
+}

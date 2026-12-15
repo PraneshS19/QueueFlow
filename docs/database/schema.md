@@ -1,0 +1,17 @@
+# Persistence and queue invariants
+
+Prisma schema is authoritative for entities; migrations add PostgreSQL partial unique indexes and check constraints. Sessions are stored by connect-pg-simple in Session(sid,sess,expire). No in-memory session or queue store is used.
+
+Organisation has services and users. Service has counters and daily Queue records. Queue has Token records with immutable sequence, public display number, unpredictable hashed access credential, anonymous guest identity and idempotency key. TokenEvent records every lifecycle change and recall. CounterSession records open/close intervals. Prediction stores join-time feature captures, estimates and model version where applicable. ModelVersion records source, evaluation metrics and active state.
+
+Unique (serviceId,day) queues and (queueId,sequence) tokens prevent duplicate issuance. A service-row lock serialises issuance and calling; a guest advisory transaction lock prevents two simultaneous active joins across services. Token partial indexes independently enforce one active token per guest and one called/serving token per counter. Call-next uses row locks and SKIP LOCKED. Transitions read current state under lock. Idempotent joins reuse the request key; customer credentials derive from a private server HMAC and remain in HTTP-only server sessions. Idempotent counter calls accept an Idempotency-Key header. Repeat start/complete/no-show is accepted only at the matching resulting state. Counter ownership and organisation access are enforced on the server.
+
+Public numbers increase continuously per service so an overnight active token cannot collide with a new day's token. Daily Queue records still follow the organisation timezone. Public identifiers are never authentication credentials. UTC timestamptz fields record joining, calling, starting, completion, cancellation and no-show. Actual wait is calledAt−joinedAt; actual service is completedAt−startedAt. Reports use local day/hour boundaries. Existing records survive service archival and user deactivation.
+
+Development seed creates organisation, services, closed counters and users only. Passwords come from generated ignored local environment values. It does not insert fabricated activity. Integration tests use an isolated disposable organisation and clean up only their own fixtures. Browser verification records real test actions in the development organisation.
+
+The overview reports the current daily queue cohort and its outcomes; the waiting count includes active carryover tickets. Historical charts group arrivals and their outcomes by arrival date in the organisation timezone. These are cohort reports rather than a ledger of completion events grouped independently by completion date.
+
+Retention policy: sessions expire after seven days and the session store prunes them. Retain operational events and predictions for 365 days by default; production removal must be separately approved and preceded by backup/export. No automatic irreversible token purge is enabled. Do not collect names, phone numbers or emails for guest tickets. PostgreSQL backups, encryption and restore drills must be configured when a production provider is provisioned.
+
+Migrations: `npm run db:migrate` deploys committed migrations. For a developer-authored schema change, create a new migration; never edit an applied migration. Use a direct Neon URL for migration connections and a pooled URL for runtime, keeping provider TLS parameters intact.

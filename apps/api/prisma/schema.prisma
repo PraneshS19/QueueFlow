@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+enum Role {
+  STAFF
+  ADMIN
+}
+enum TokenStatus {
+  WAITING
+  CALLED
+  SERVING
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+model Organisation {
+  id String @id @default(uuid())
+  name String
+  timezone String @default("Asia/Kolkata")
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  users User[]
+  services Service[]
+}
+model User {
+  id String @id @default(uuid())
+  organisationId String
+  organisation Organisation @relation(fields:[organisationId],references:[id])
+  name String
+  email String @unique
+  passwordHash String
+  role Role @default(STAFF)
+  active Boolean @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  counterSessions CounterSession[]
+  @@index([organisationId,active])
+}
+model Service {
+  id String @id @default(uuid())
+  organisationId String
+  organisation Organisation @relation(fields:[organisationId],references:[id])
+  name String
+  description String
+  prefix String
+  averageMinutes Float @default(5)
+  paused Boolean @default(false)
+  archived Boolean @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  counters Counter[]
+  queues Queue[]
+  @@unique([organisationId,prefix])
+}
+model Counter {
+  id String @id @default(uuid())
+  name String
+  serviceId String
+  service Service @relation(fields:[serviceId],references:[id])
+  open Boolean @default(false)
+  ownerId String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  tokens Token[]
+  sessions CounterSession[]
+  @@unique([serviceId,name])
+}
+model Queue {
+  id String @id @default(uuid())
+  serviceId String
+  service Service @relation(fields:[serviceId],references:[id])
+  day String
+  sequence Int @default(0)
+  tokens Token[]
+  @@unique([serviceId,day])
+}
+model Token {
+  id String @id @default(uuid())
+  queueId String
+  queue Queue @relation(fields:[queueId],references:[id])
+  sequence Int
+  number String
+  accessHash String @unique
+  guestId String
+  idempotencyKey String @unique
+  status TokenStatus @default(WAITING)
+  counterId String?
+  counter Counter? @relation(fields:[counterId],references:[id])
+  joinedAt DateTime @default(now()) @db.Timestamptz(3)
+  calledAt DateTime? @db.Timestamptz(3)
+  startedAt DateTime? @db.Timestamptz(3)
+  completedAt DateTime? @db.Timestamptz(3)
+  cancelledAt DateTime? @db.Timestamptz(3)
+  noShowAt DateTime? @db.Timestamptz(3)
+  events TokenEvent[]
+  predictions Prediction[]
+  @@unique([queueId,sequence])
+  @@index([queueId,status,sequence])
+  @@index([counterId,status])
+  @@index([joinedAt])
+  @@index([guestId,status])
+}
+model TokenEvent {
+  id String @id @default(uuid())
+  tokenId String
+  token Token @relation(fields:[tokenId],references:[id],onDelete:Cascade)
+  kind String
+  actorId String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([tokenId,createdAt])
+}
+model CounterSession {
+  id String @id @default(uuid())
+  counterId String
+  counter Counter @relation(fields:[counterId],references:[id])
+  userId String
+  user User @relation(fields:[userId],references:[id])
+  openedAt DateTime @default(now()) @db.Timestamptz(3)
+  closedAt DateTime? @db.Timestamptz(3)
+  @@index([counterId,closedAt])
+}
+model ModelVersion {
+  id String @id @default(uuid())
+  name String
+  version String @unique
+  source String
+  metrics Json
+  active Boolean @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  predictions Prediction[]
+}
+model Prediction {
+  id String @id @default(uuid())
+  tokenId String
+  token Token @relation(fields:[tokenId],references:[id],onDelete:Cascade)
+  modelVersionId String?
+  modelVersion ModelVersion? @relation(fields:[modelVersionId],references:[id])
+  source String
+  minutes Float?
+  features Json
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([tokenId,createdAt])
+}
+model Session {
+  sid String @id @db.VarChar
+  sess Json
+  expire DateTime @db.Timestamp(6)
+  @@index([expire])
+}
