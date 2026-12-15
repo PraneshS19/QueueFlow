@@ -108,7 +108,7 @@ export function StaffPage() {
           <div>
             <div className="next-panel">
               <span className="eyebrow">UP NEXT</span>
-              <h2>A friendly face, soon.</h2>
+              <h2>Next in line.</h2>
               <div className="upcoming-list">
                 {data.tickets
                   .filter((t) => t.serviceId === counter.serviceId && t.status === 'WAITING')

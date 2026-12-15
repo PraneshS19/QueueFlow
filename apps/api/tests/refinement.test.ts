@@ -8,7 +8,7 @@ import { reportingWindow } from '../src/lib/reporting.js';
 import { analytics } from '../src/modules/analytics/service.js';
 import { snapshot, currentTicket } from '../src/modules/queues/read.js';
 import { counterAction, joinQueue, tokenAction } from '../src/modules/queues/service.js';
-import { predictTicket } from '../src/modules/predictions/service.js';
+import { forecast, predictTicket } from '../src/modules/predictions/service.js';
 import { apiSchemas } from '../src/lib/api-schemas.js';
 
 const orgId = `audit-${randomUUID()}`;
@@ -97,6 +97,14 @@ describe('independent refinement audit', () => {
     expect((spring.end.getTime() - spring.start.getTime()) / 3600000).toBe(23);
     const autumn = await reportingWindow('America/New_York', 1, new Date('2026-11-01T16:00:00Z'));
     expect((autumn.end.getTime() - autumn.start.getTime()) / 3600000).toBe(25);
+    expect(
+      (await reportingWindow('UTC', 1, new Date('2026-12-15T08:00:00Z'))).start.toISOString(),
+    ).toBe('2026-12-15T00:00:00.000Z');
+    expect(
+      (
+        await reportingWindow('Asia/Kolkata', 1, new Date('2026-12-15T08:00:00Z'))
+      ).start.toISOString(),
+    ).toBe('2026-12-14T18:30:00.000Z');
   });
   it('reconciles analytics with DB records and clips long-running sessions at the date boundary', async () => {
     const now = new Date('2026-03-09T16:00:00Z');
@@ -148,6 +156,31 @@ describe('independent refinement audit', () => {
     expect(result.daily).toHaveLength(1);
     expect(result.distribution[0]?.count).toBe(count);
     expect(result.utilisation[0]).toMatchObject({ openMinutes: 60, busyMinutes: 30, percent: 50 });
+    // The carried-over completion belongs to today's events, but yesterday's arrival cohort.
+    expect(result.daily[0]?.completed).toBe(0);
+    const overview = (await snapshot(true, orgId, now)).overview;
+    expect(overview.total).toBe(1);
+    expect(overview.completed).toBe(1);
+  });
+  it('excludes unfinished local days from forecast observations', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ status: 'insufficient_data', forecast: [] }), {
+        status: 200,
+      }),
+    );
+    try {
+      await forecast(orgId, new Date('2026-03-09T16:00:00Z'));
+      const observations = JSON.parse(fetchMock.mock.calls[0]![1]!.body as string).observations as {
+        date: string;
+        hour: number;
+        arrivals: number;
+      }[];
+      expect(observations).toHaveLength(24);
+      expect(new Set(observations.map((row) => row.date))).toEqual(new Set(['2026-03-08']));
+      expect(observations.reduce((sum, row) => sum + row.arrivals, 0)).toBe(1);
+    } finally {
+      fetchMock.mockRestore();
+    }
   });
   it('preserves numbering and FIFO with simultaneous customers and two distinct staff owners', async () => {
     await Promise.all(actors.map((actor, index) => counterAction(counters[index]!, 'open', actor)));
@@ -172,6 +205,18 @@ describe('independent refinement audit', () => {
       orderBy: { sequence: 'asc' },
     });
     expect(called.map((token) => token.sequence)).toEqual([101, 102]);
+    const first = called[0]!;
+    const owner = actors[counters.indexOf(first.counterId!)]!;
+    const privateCredentials = joined.find((value) => value.id === first.id)!;
+    await tokenAction(first.id, 'recall', owner);
+    await tokenAction(first.id, 'recall', owner);
+    expect(await currentTicket(first.id, privateCredentials.credential)).toMatchObject({
+      status: 'CALLED',
+      recallCount: 2,
+    });
+    expect(
+      (await snapshot(false, orgId)).tickets.find((value) => value.id === first.id)?.recallCount,
+    ).toBeUndefined();
     await expect(counterAction(counters[0]!, 'close', actors[0]!)).rejects.toThrow('Finish');
     await expect(
       tokenAction(called[0]!.id, 'start', actors[called[0]!.counterId === counters[0] ? 1 : 0]!),

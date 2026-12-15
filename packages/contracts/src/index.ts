@@ -31,6 +31,7 @@ export interface Ticket {
   counterId: string | null;
   position: number;
   estimateMinutes: number | null;
+  recallCount?: number;
   estimateSource?: 'baseline' | 'ml';
 }
 export interface Counter {

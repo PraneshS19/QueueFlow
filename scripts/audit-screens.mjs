@@ -10,7 +10,7 @@ const baseURL = process.env.E2E_BASE_URL || 'http://localhost:5173';
 const stage = process.env.AUDIT_STAGE || 'after';
 const directory = `docs/design/audit/${stage}`;
 mkdirSync(directory, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.E2E_EXECUTABLE_PATH });
 const manifest = [];
 async function csrf(context) {
   return (await (await context.request.get('/api/v1/auth/csrf')).json()).token;

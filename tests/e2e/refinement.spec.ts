@@ -1,6 +1,6 @@
 import { test, expect, type BrowserContext } from '@playwright/test';
-import { readFileSync, mkdirSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { randomUUID, createHash } from 'node:crypto';
 const env = Object.fromEntries(
   readFileSync('.env', 'utf8')
     .split(/\r?\n/)
@@ -203,6 +203,14 @@ test('navigation, history pagination, settings, CSV and QR controls remain usabl
   });
   await login(context, 'admin@queueflow.local', env.SEED_ADMIN_PASSWORD!);
   const page = await context.newPage();
+  // Headed Chrome opens a blocking OS print dialog. Verify the print request separately
+  // and render the real authenticated print page to PDF in the same Chrome headlessly.
+  if (process.env.E2E_HEADED === 'true')
+    await page.addInitScript(() => {
+      window.print = () => {
+        (window as typeof window & { printRequested: boolean }).printRequested = true;
+      };
+    });
   const settings = (await (await context.request.get('/api/v1/settings')).json()) as {
     name: string;
     timezone: string;
@@ -214,6 +222,28 @@ test('navigation, history pagination, settings, CSV and QR controls remain usabl
     const exported = await download;
     expect(exported.suggestedFilename()).toBe('queueflow-current-records.csv');
     expect(readFileSync((await exported.path())!, 'utf8').startsWith('\ufeff"token"')).toBe(true);
+    mkdirSync('.verification', { recursive: true });
+    await exported.saveAs('.verification/chrome-current-records.csv');
+    const savedCsv = readFileSync('.verification/chrome-current-records.csv');
+    expect(savedCsv.equals(readFileSync((await exported.path())!))).toBe(true);
+    mkdirSync('docs/testing', { recursive: true });
+    writeFileSync(
+      'docs/testing/chrome-csv.json',
+      JSON.stringify(
+        {
+          verifiedAt: new Date().toISOString(),
+          browserVersion: browser.version(),
+          headed: process.env.E2E_HEADED === 'true',
+          filename: exported.suggestedFilename(),
+          bytes: savedCsv.length,
+          sha256: createHash('sha256').update(savedCsv).digest('hex'),
+          utf8BomAndHeader: true,
+          savedFileMatchesBrowserDownload: true,
+        },
+        null,
+        2,
+      ) + '\n',
+    );
     await page.getByRole('button', { name: 'Help & support' }).click();
     await expect(page.getByRole('dialog', { name: "We're here to help" })).toBeVisible();
     await page.getByRole('button', { name: 'Got it', exact: true }).click();
@@ -244,10 +274,36 @@ test('navigation, history pagination, settings, CSV and QR controls remain usabl
     await page.getByRole('button', { name: 'Copy link', exact: true }).first().click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/join/');
     await page.getByRole('button', { name: 'Print QR', exact: true }).first().click();
-    await page.emulateMedia({ media: 'print' });
     mkdirSync('.verification', { recursive: true });
-    await page.pdf({ path: '.verification/qr-print-audit.pdf', printBackground: true });
-    await page.emulateMedia({ media: 'screen' });
+    if (process.env.E2E_HEADED === 'true') {
+      expect(
+        await page.evaluate(
+          () => (window as typeof window & { printRequested: boolean }).printRequested,
+        ),
+      ).toBe(true);
+      const printBrowser = await browser
+        .browserType()
+        .launch({ headless: true, executablePath: process.env.E2E_EXECUTABLE_PATH });
+      try {
+        const printContext = await printBrowser.newContext({
+          baseURL,
+          storageState: await context.storageState(),
+        });
+        const printPage = await printContext.newPage();
+        await printPage.goto('/admin/qr-codes');
+        await expect(
+          printPage.getByRole('button', { name: 'Print QR', exact: true }).first(),
+        ).toBeVisible();
+        await printPage.emulateMedia({ media: 'print' });
+        await printPage.pdf({ path: '.verification/qr-print-audit.pdf', printBackground: true });
+      } finally {
+        await printBrowser.close();
+      }
+    } else {
+      await page.emulateMedia({ media: 'print' });
+      await page.pdf({ path: '.verification/qr-print-audit.pdf', printBackground: true });
+      await page.emulateMedia({ media: 'screen' });
+    }
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/admin/predictions');
     await expect(

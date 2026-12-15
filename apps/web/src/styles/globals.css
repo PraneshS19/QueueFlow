@@ -6,6 +6,20 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
+.selected-service-caption {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .service-grid.service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .customer-intro.customer-intro h1 {
+    font-size: 34px;
+  }
+  .customer-intro.customer-intro {
+    margin-bottom: 24px;
+  }
+}
 :root {
   --background: #eef1f8;
   --surface: #f5f7fc;
@@ -974,19 +988,6 @@ form .error-message {
   margin-left: 7px;
   color: #535e77;
   letter-spacing: 0;
-}
-.estimate-track {
-  height: 4px;
-  background: #d8d0e9;
-  border-radius: 10px;
-  margin-top: 15px;
-}
-.estimate-track i {
-  display: block;
-  width: 43%;
-  height: 4px;
-  border-radius: 10px;
-  background: #a68ccc;
 }
 .summary-row {
   display: flex;

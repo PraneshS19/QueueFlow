@@ -280,6 +280,7 @@ export const mockGateway: Gateway = {
         if (c) c.tokenId = null;
       }
     } else if (t.status !== 'CALLED') throw Error('Only called tickets can be recalled.');
+    else t.recallCount = (t.recallCount ?? 0) + 1;
     write(s);
   },
   saveService: async (service) => {

@@ -31,6 +31,7 @@ const ticket = z.object({
   counterId: z.string().nullable(),
   position: count,
   estimateMinutes: z.number().nonnegative().nullable(),
+  recallCount: count.optional(),
   estimateSource: z.enum(['baseline', 'ml']).optional(),
 });
 const overview = z.object({

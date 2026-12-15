@@ -4,7 +4,13 @@ export default defineConfig({
   testMatch:
     process.env.E2E_MODE === 'mock'
       ? ['frontend.spec.ts', 'design-system.spec.ts']
-      : ['fullstack.spec.ts', 'accessibility.spec.ts', 'management.spec.ts', 'refinement.spec.ts'],
+      : [
+          'fullstack.spec.ts',
+          'accessibility.spec.ts',
+          'management.spec.ts',
+          'refinement.spec.ts',
+          'review.spec.ts',
+        ],
   timeout: 45000,
   expect: { timeout: 10000 },
   fullyParallel: false,
@@ -18,6 +24,10 @@ export default defineConfig({
     baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:5173',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    headless: process.env.E2E_HEADED !== 'true',
+    launchOptions: process.env.E2E_EXECUTABLE_PATH
+      ? { executablePath: process.env.E2E_EXECUTABLE_PATH }
+      : {},
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
 });

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 const values = Object.fromEntries(
   readFileSync('.env', 'utf-8')
     .split(/\r?\n/)
@@ -21,6 +21,7 @@ async function login(page: Page, role: 'staff' | 'admin') {
 test('real customer and staff lifecycle updates over Socket.IO, persists and appears in admin analytics', async ({
   browser,
 }) => {
+  test.setTimeout(90000);
   const staffContext = await browser.newContext({
     baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:5173',
   });
@@ -30,6 +31,27 @@ test('real customer and staff lifecycle updates over Socket.IO, persists and app
   const adminContext = await browser.newContext({
     baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:5173',
   });
+  await guestContext.addInitScript(() => {
+    const probe = window as typeof window & {
+      queueflowAudio: { state: string; frequency: number }[];
+    };
+    probe.queueflowAudio = [];
+    const original = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      (window as typeof window & { reviewAudioContext: AudioContext }).reviewAudioContext = this;
+      const oscillator = original.call(this);
+      const start = oscillator.start.bind(oscillator);
+      oscillator.start = (when?: number) => {
+        probe.queueflowAudio.push({ state: this.state, frequency: oscillator.frequency.value });
+        start(when);
+      };
+      return oscillator;
+    };
+  });
+  const audioCount = () =>
+    guest.evaluate(
+      () => (window as typeof window & { queueflowAudio: unknown[] }).queueflowAudio.length,
+    );
   const staff = await staffContext.newPage();
   const guest = await guestContext.newPage();
   const admin = await adminContext.newPage();
@@ -44,26 +66,88 @@ test('real customer and staff lifecycle updates over Socket.IO, persists and app
     );
     await login(staff, 'staff');
     const open = staff.getByRole('button', { name: 'Open counter', exact: true });
+    const call = staff.getByRole('button', { name: 'Call next customer' });
+    await expect(open.or(call)).toBeVisible();
     if (await open.isVisible()) await open.click();
+    await expect(call).toBeVisible();
     await guest.goto('/services');
     await guest.getByRole('button', { name: 'Join this queue', exact: true }).click();
     await expect(guest).toHaveURL(/ticket$/);
     const number = await guest.locator('.ticket-number').innerText();
+    await guest.goto('/services');
+    // A visitor already holding first place must not be counted ahead of themselves.
+    await expect(guest.locator('.summary-estimate strong')).toContainText('0 min');
+    await guest.goto('/ticket');
     await guest.reload();
     await expect(guest.locator('.ticket-number')).toHaveText(number);
     await guest.setViewportSize({ width: 390, height: 844 });
+    await expect(guest.locator('.digital-ticket')).toHaveCSS('opacity', '1');
     await guest.screenshot({ path: 'docs/design/screenshots/ticket-live-390.png', fullPage: true });
     await staff.screenshot({ path: 'docs/design/screenshots/staff-live.png', fullPage: true });
     await expect(staff.getByText(number, { exact: true })).toBeVisible({ timeout: 5000 });
+    await guest.getByRole('button', { name: 'Enable sound notification' }).click();
     await staff.getByRole('button', { name: 'Call next customer' }).click();
     await expect(guest.getByRole('heading', { name: 'It’s your turn!' })).toBeVisible({
       timeout: 5000,
     });
     await expect(guest.getByText('Counter 01', { exact: true })).toBeVisible();
+    await expect.poll(audioCount).toBe(1);
     await guest.screenshot({
       path: 'docs/design/screenshots/ticket-called-live.png',
       fullPage: true,
     });
+    const visitor = await browser.newPage({
+      baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:5173',
+    });
+    try {
+      await visitor.goto('/join/admissions');
+      // One open desk is occupied with a six-minute service. Nobody else is waiting.
+      await expect(visitor.locator('.summary-estimate strong')).toContainText('3 min');
+    } finally {
+      await visitor.close();
+    }
+    await staff.getByRole('button', { name: 'Recall token' }).click();
+    await expect(guest.getByText(/Called again \(1\)/)).toBeVisible({ timeout: 5000 });
+    await expect.poll(audioCount).toBe(2);
+    await guest.getByRole('button', { name: 'Sound notification on' }).click();
+    await staff.getByRole('button', { name: 'Recall token' }).click();
+    await expect(guest.getByText(/Called again \(2\)/)).toBeVisible();
+    expect(await audioCount()).toBe(2);
+    await guest.getByRole('button', { name: 'Enable sound notification' }).click();
+    expect(await audioCount()).toBe(2);
+    await staff.getByRole('button', { name: 'Recall token' }).click();
+    await expect(guest.getByText(/Called again \(3\)/)).toBeVisible();
+    await expect.poll(audioCount).toBe(3);
+    expect(
+      await guest.evaluate(() =>
+        (
+          window as typeof window & { queueflowAudio: { state: string; frequency: number }[] }
+        ).queueflowAudio.every((event) => event.state === 'running' && event.frequency === 660),
+      ),
+    ).toBe(true);
+    await guest.evaluate(() =>
+      (window as typeof window & { reviewAudioContext: AudioContext }).reviewAudioContext.suspend(),
+    );
+    await staff.getByRole('button', { name: 'Recall token' }).click();
+    await expect(guest.getByText(/Called again \(4\)/)).toBeVisible();
+    await expect(guest.getByText(/Sound was interrupted by the browser/)).toBeVisible();
+    expect(await audioCount()).toBe(3);
+    await guest.getByRole('button', { name: 'Enable sound notification' }).click();
+    await staff.getByRole('button', { name: 'Recall token' }).click();
+    await expect(guest.getByText(/Called again \(5\)/)).toBeVisible();
+    await expect.poll(audioCount).toBe(4);
+    mkdirSync('docs/design/review-fixes', { recursive: true });
+    for (const width of [1440, 390]) {
+      await guest.setViewportSize({ width, height: 900 });
+      await guest.screenshot({
+        path: `docs/design/review-fixes/ticket-recall-${width}.png`,
+        fullPage: true,
+      });
+    }
+    await guest.reload();
+    await expect(guest.getByText(/Called again \(5\)/)).toBeVisible();
+    await expect(guest.getByRole('button', { name: 'Enable sound notification' })).toBeVisible();
+    expect(await audioCount()).toBe(0);
     await staff.getByRole('button', { name: 'Start service' }).click();
     await expect(guest.getByRole('heading', { name: 'You’re in good hands.' })).toBeVisible({
       timeout: 5000,

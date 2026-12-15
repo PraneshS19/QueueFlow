@@ -46,7 +46,8 @@ export function TicketPage() {
   const [sound, setSound] = useState(false);
   const [soundError, setSoundError] = useState('');
   const audioRef = useRef<AudioContext | null>(null);
-  const previous = useRef(ticket?.status);
+  const callKey = ticket?.status === 'CALLED' ? ticket.id + ':' + (ticket.recallCount ?? 0) : null;
+  const previous = useRef(callKey);
   const client = useQueryClient();
   const cancel = useMutation({
     mutationFn: api.cancel,
@@ -56,20 +57,28 @@ export function TicketPage() {
     },
   });
   useEffect(() => {
-    if (sound && ticket?.status === 'CALLED' && previous.current !== 'CALLED') {
+    const changed = previous.current !== callKey;
+    previous.current = callKey;
+    if (sound && callKey && changed) {
       const audio = audioRef.current;
-      if (!audio) return;
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-      gain.gain.value = 0.08;
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-      oscillator.frequency.value = 660;
-      oscillator.start();
-      oscillator.stop(audio.currentTime + 0.25);
+      try {
+        if (!audio || audio.state !== 'running') throw new Error('Audio suspended');
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        gain.gain.value = 0.08;
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+        oscillator.frequency.value = 660;
+        oscillator.start();
+        oscillator.stop(audio.currentTime + 0.25);
+      } catch {
+        setSound(false);
+        setSoundError(
+          'Sound was interrupted by the browser. Enable sound again to resume alerts. Your call remains visible.',
+        );
+      }
     }
-    previous.current = ticket?.status;
-  }, [ticket?.status, sound]);
+  }, [callKey, sound]);
   useEffect(
     () => () => {
       void audioRef.current?.close();
@@ -148,7 +157,10 @@ export function TicketPage() {
             <div className="assigned-counter">
               <MapPin size={28} />
               <span>
-                Please proceed to<strong>{counter?.name || 'Your assigned counter'}</strong>
+                {ticket.status === 'CALLED' && !!ticket.recallCount
+                  ? 'Called again (' + ticket.recallCount + '). Please proceed to'
+                  : 'Please proceed to'}
+                <strong>{counter?.name || 'Your assigned counter'}</strong>
               </span>
             </div>
           ) : (
@@ -156,7 +168,7 @@ export function TicketPage() {
               <div>
                 <Clock3 size={18} />
                 <span>Estimated wait</span>
-                <strong>{ended ? '—' : minutes(ticket.estimateMinutes)}</strong>
+                <strong>{ended ? '—' : paused ? 'Paused' : minutes(ticket.estimateMinutes)}</strong>
               </div>
               <div>
                 <Users size={18} />
@@ -237,6 +249,8 @@ export function TicketPage() {
                     try {
                       audioRef.current ||= new AudioContext();
                       await audioRef.current.resume();
+                      if (audioRef.current.state !== 'running') throw new Error('Audio suspended');
+                      setSoundError('');
                     } catch {
                       setSoundError(
                         'Sound is unavailable in this browser. Your ticket will still update on screen.',

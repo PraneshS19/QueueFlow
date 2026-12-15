@@ -2,12 +2,16 @@ import { estimateWait, type Snapshot, type Ticket, type Overview } from '@queuef
 import { db } from '../../lib/db.js';
 import { hashCredential } from './service.js';
 import { reportingWindow } from '../../lib/reporting.js';
-export async function snapshot(privileged = false, organisationId?: string): Promise<Snapshot> {
+export async function snapshot(
+  privileged = false,
+  organisationId?: string,
+  now = new Date(),
+): Promise<Snapshot> {
   const org = organisationId
     ? await db.organisation.findUnique({ where: { id: organisationId } })
     : await db.organisation.findFirst();
   if (!org) return { services: [], counters: [], tickets: [], overview: emptyOverview() };
-  const window = privileged ? await reportingWindow(org.timezone) : null;
+  const window = privileged ? await reportingWindow(org.timezone, 1, now) : null;
   const todayActivity = window
     ? [
         { joinedAt: { gte: window.start, lt: window.end } },
@@ -193,7 +197,10 @@ export async function currentTicket(id?: string, credential?: string): Promise<T
   if (!id || !credential) return null;
   const token = await db.token.findUnique({
     where: { id },
-    include: { queue: { include: { service: { include: { counters: true } } } } },
+    include: {
+      queue: { include: { service: { include: { counters: true } } } },
+      _count: { select: { events: { where: { kind: 'RECALLED' } } } },
+    },
   });
   if (!token || token.accessHash !== hashCredential(credential)) return null;
   const position =
@@ -217,6 +224,7 @@ export async function currentTicket(id?: string, credential?: string): Promise<T
   });
   return {
     id: token.id,
+    recallCount: token._count.events,
     number: token.number,
     serviceId: service.id,
     status: token.status,

@@ -2423,6 +2423,11 @@
               }
             ]
           },
+          "recallCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
           "estimateSource": {
             "type": "string",
             "enum": [
@@ -2534,6 +2539,11 @@
                     "type": "null"
                   }
                 ]
+              },
+              "recallCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               },
               "estimateSource": {
                 "type": "string",
@@ -2928,6 +2938,11 @@
                     }
                   ]
                 },
+                "recallCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
                 "estimateSource": {
                   "type": "string",
                   "enum": [
@@ -3132,6 +3147,11 @@
                       "type": "null"
                     }
                   ]
+                },
+                "recallCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
                 },
                 "estimateSource": {
                   "type": "string",
@@ -3684,6 +3704,11 @@
                     "string",
                     "null"
                   ]
+                },
+                "recallCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
                 },
                 "queue": {
                   "type": "object",

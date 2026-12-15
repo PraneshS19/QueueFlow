@@ -21,7 +21,7 @@ import {
   Award,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { estimateWait } from '@queueflow/contracts';
+import { estimateWait, type Service } from '@queueflow/contracts';
 import { useSnapshot, useTicket } from '@/app/providers/data';
 import { Badge, HelpPanel, QRPanel } from '@/components/common';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,21 @@ import { minutes } from '@/lib/utils';
 const icons = [GraduationCap, Wallet, FileCheck2, Award, MessageCircle];
 export function ServicesPage() {
   const { serviceId } = useParams();
-  const [selected, setSelected] = useState(serviceId || 'admissions');
+  const [choice, setSelected] = useState(serviceId);
   useEffect(() => {
-    if (serviceId) setSelected(serviceId);
+    setSelected(serviceId);
   }, [serviceId]);
   const { data, error, isLoading } = useSnapshot();
   const { data: ticket } = useTicket();
+  const selected =
+    choice ??
+    data?.services.find((s) => !s.paused && s.activeCounters > 0)?.id ??
+    data?.services[0]?.id ??
+    '';
+  // Keep the displayed choice stable across live counter changes.
+  useEffect(() => {
+    if (!choice && !serviceId && selected) setSelected(selected);
+  }, [choice, serviceId, selected]);
   const navigate = useNavigate();
   const client = useQueryClient();
   const [joinKey] = useState(() => crypto.randomUUID());
@@ -50,6 +59,21 @@ export function ServicesPage() {
   if (isLoading) return <Loading />;
   if (error || !data) return <ErrorMessage error={error || Error('Unable to load services.')} />;
   const service = data.services.find((s) => s.id === selected);
+  const activeTicket =
+    ticket && ['WAITING', 'CALLED', 'SERVING'].includes(ticket.status) ? ticket : null;
+  const preview = (s: Service) => {
+    const busy = data.counters.filter((c) => c.serviceId === s.id && c.open && c.tokenId).length;
+    if (activeTicket?.serviceId === s.id && !s.paused) {
+      return activeTicket.status === 'WAITING'
+        ? minutes(activeTicket.estimateMinutes)
+        : activeTicket.status === 'CALLED'
+          ? 'Your turn'
+          : 'In service';
+    }
+    return s.paused
+      ? 'Paused'
+      : minutes(estimateWait(s.waiting, s.activeCounters, busy, s.averageMinutes));
+  };
   const unavailable = !service || service.paused || !service.activeCounters;
   return (
     <>
@@ -150,7 +174,7 @@ export function ServicesPage() {
                   whileTap={{ scale: 0.985 }}
                   key={s.id}
                   role="radio"
-                  tabIndex={active ? 0 : -1}
+                  tabIndex={active || (!service && i === 0) ? 0 : -1}
                   aria-checked={active}
                   aria-disabled={disabled}
                   className={`service-card ${active ? 'selected' : ''} ${disabled ? 'unavailable' : ''}`}
@@ -177,7 +201,7 @@ export function ServicesPage() {
                     </span>
                     <span>
                       <Clock3 size={14} />
-                      {minutes(estimateWait(s.waiting, s.activeCounters, 0, s.averageMinutes))}
+                      {preview(s)}
                     </span>
                   </div>
                   <div className="counter-caption">
@@ -214,31 +238,28 @@ export function ServicesPage() {
             <div className="summary-estimate">
               <span>Estimated wait</span>
               <strong>
-                {service
-                  ? minutes(
-                      estimateWait(
-                        service.waiting,
-                        service.activeCounters,
-                        0,
-                        service.averageMinutes,
-                      ),
-                    )
-                  : '—'}
-                <span>approximately</span>
+                {service ? preview(service) : '—'}
+                {!unavailable && <span>approximately</span>}
               </strong>
-              <div className="estimate-track">
-                <i />
-              </div>
             </div>
             <div className="summary-row">
               <span>People ahead of you</span>
-              <strong>{service?.waiting ?? '—'}</strong>
+              <strong>
+                {activeTicket && activeTicket.serviceId === service?.id
+                  ? Math.max(0, (activeTicket?.position ?? 1) - 1)
+                  : (service?.waiting ?? '—')}
+              </strong>
             </div>
             <div className="summary-row">
-              <span>Available counters</span>
+              <span>Open counters</span>
               <strong>{service?.activeCounters ?? '—'}</strong>
             </div>
             <ErrorMessage error={join.error} />
+            {service && (
+              <p className="selected-service-caption">
+                Selected: <strong>{service.name}</strong>
+              </p>
+            )}
             {ticket && ['WAITING', 'CALLED', 'SERVING'].includes(ticket.status) ? (
               <Button asChild>
                 <Link to="/ticket">

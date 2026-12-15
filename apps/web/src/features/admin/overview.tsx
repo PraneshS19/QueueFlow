@@ -57,7 +57,7 @@ export function AdminOverview() {
     <>
       <PageHeading
         eyebrow="YOUR CENTRE, RIGHT NOW"
-        title="A calmer campus, at a glance."
+        title="Today’s queue, at a glance."
         description={
           isDemo
             ? 'Preview analytics · Deterministic sample activity, not operational records.'

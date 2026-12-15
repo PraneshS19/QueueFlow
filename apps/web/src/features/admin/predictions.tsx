@@ -147,7 +147,7 @@ export function PredictionsPage() {
               description={
                 insights.data?.status === 'unavailable'
                   ? 'The inference service is temporarily unavailable. Queue operations continue normally.'
-                  : `${insights.data?.observations || 0} recorded arrivals. Multiple weeks of history are needed for a seasonal forecast.`
+                  : `${insights.data?.observations || 0} recorded arrivals. Forecasts use completed local activity days; the current day is excluded. Multiple weeks are needed.`
               }
             />
           )}

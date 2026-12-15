@@ -8,7 +8,8 @@ const env = Object.fromEntries(
     .filter((x) => x.includes('='))
     .map((x) => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]),
 );
-const origin = 'http://localhost:8080';
+const origin = process.env.VERIFY_BASE_URL || 'http://localhost:8080';
+assert.ok(['localhost', '127.0.0.1'].includes(new URL(origin).hostname), 'Local verification only');
 function client() {
   let cookie = '',
     csrf = '';
@@ -33,7 +34,14 @@ function client() {
   };
 }
 function docker(...args) {
-  const result = spawnSync('docker', ['compose', ...args], { stdio: 'inherit', windowsHide: true });
+  const compose = ['compose'];
+  if (process.env.VERIFY_COMPOSE_PROJECT) compose.push('-p', process.env.VERIFY_COMPOSE_PROJECT);
+  if (process.env.VERIFY_COMPOSE_FILE)
+    compose.push('-f', 'compose.yaml', '-f', process.env.VERIFY_COMPOSE_FILE);
+  const result = spawnSync('docker', [...compose, ...args], {
+    stdio: 'inherit',
+    windowsHide: true,
+  });
   assert.equal(result.status, 0);
 }
 async function ready() {

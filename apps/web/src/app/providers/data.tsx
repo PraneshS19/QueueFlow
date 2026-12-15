@@ -5,10 +5,22 @@ import type { ServerEvents } from '@queueflow/contracts';
 import { api, isDemo } from '@/services/api';
 const Connection = createContext(true);
 export const useConnection = () => useContext(Connection);
-export const useSnapshot = () =>
-  useQuery({ queryKey: ['snapshot'], queryFn: api.snapshot, refetchInterval: 15000 });
-export const useTicket = () =>
-  useQuery({ queryKey: ['ticket'], queryFn: api.currentTicket, refetchInterval: 10000 });
+export const useSnapshot = () => {
+  const connected = useConnection();
+  return useQuery({
+    queryKey: ['snapshot'],
+    queryFn: api.snapshot,
+    refetchInterval: connected ? 60000 : 15000,
+  });
+};
+export const useTicket = () => {
+  const connected = useConnection();
+  return useQuery({
+    queryKey: ['ticket'],
+    queryFn: api.currentTicket,
+    refetchInterval: connected ? 60000 : 10000,
+  });
+};
 export const useUser = () => useQuery({ queryKey: ['me'], queryFn: api.me, retry: false });
 export function DataSync({ children }: { children: ReactNode }) {
   const client = useQueryClient();

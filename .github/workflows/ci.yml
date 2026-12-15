@@ -38,6 +38,11 @@ jobs:
       - run: python -m pip install -r services/ml/requirements.lock.txt
       - run: npm run db:migrate && npm run db:seed
       - run: npm run typecheck && npm run lint && npm test && npm run build
+      - name: Verify reporting with a non-UTC database session default
+        run: |
+          psql "$DATABASE_URL" -c "ALTER DATABASE queueflow SET timezone TO 'Asia/Kolkata';"
+          npm test
+          psql "$DATABASE_URL" -c "ALTER DATABASE queueflow SET timezone TO 'UTC';"
       - run: python -m pytest services/ml/tests -q
       - run: python -m ruff format --check services/ml
       - run: python services/ml/training/simulate.py --days 60 && python services/ml/training/train.py

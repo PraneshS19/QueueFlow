@@ -80,7 +80,11 @@ export function AnalyticsPage() {
         <>
           <div className="dashboard-lower">
             <section className="panel">
-              <h2>Arrivals & completions</h2>
+              <h2>Arrival cohorts & outcomes</h2>
+              <p className="small-note">
+                Completions belong to the date the ticket joined. The overview counts completion
+                events on the day they occur.
+              </p>
               <div className="chart-container">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={data.daily}>
@@ -175,6 +179,46 @@ export function AnalyticsPage() {
               </div>
             </section>
           </div>
+          <section className="panel">
+            <h2>Recorded service data</h2>
+            <p className="small-note">
+              Full names and recorded counts, available without hovering over a chart.
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Service</th>
+                    <th scope="col">Arrivals</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.distribution.map((row, index) => (
+                    <tr key={`${row.service}-${index}`}>
+                      <th scope="row">{row.service}</th>
+                      <td>{row.count}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Counter</th>
+                    <th scope="col">Utilisation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.utilisation.map((row, index) => (
+                    <tr key={`${row.counter}-${index}`}>
+                      <th scope="row">{row.counter}</th>
+                      <td>{row.percent.toFixed(1)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
           <section className="panel">
             <h2>Weekly peak-hour pattern</h2>
             <p>Recorded arrivals by weekday and local hour.</p>

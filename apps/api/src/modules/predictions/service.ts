@@ -111,10 +111,17 @@ export async function predictTicket(ticket: Ticket, persist = false): Promise<Ti
     estimateSource: source === 'observed' ? 'ml' : 'baseline',
   };
 }
-export async function forecast(organisationId: string) {
+export async function forecast(organisationId: string, now = new Date()) {
   const rows = await db.$queryRaw<
     { date: string; hour: number; arrivals: number }[]
-  >`SELECT (t."joinedAt" AT TIME ZONE o.timezone)::date::text AS date,EXTRACT(HOUR FROM t."joinedAt" AT TIME ZONE o.timezone)::int AS hour,COUNT(*)::int AS arrivals FROM "Token" t JOIN "Queue" q ON q.id=t."queueId" JOIN "Service" s ON s.id=q."serviceId" JOIN "Organisation" o ON o.id=s."organisationId" WHERE s."organisationId"=${organisationId} AND t."joinedAt">NOW()-INTERVAL '90 days' GROUP BY 1,2 ORDER BY 1,2`;
+  >`SELECT (t."joinedAt" AT TIME ZONE o.timezone)::date::text AS date,
+      EXTRACT(HOUR FROM t."joinedAt" AT TIME ZONE o.timezone)::int AS hour, COUNT(*)::int AS arrivals
+    FROM "Token" t JOIN "Queue" q ON q.id=t."queueId"
+    JOIN "Service" s ON s.id=q."serviceId" JOIN "Organisation" o ON o.id=s."organisationId"
+    WHERE s."organisationId"=${organisationId}
+      AND t."joinedAt" >= ((((${now.toISOString()}::timestamptz AT TIME ZONE o.timezone)::date - 90)::timestamp) AT TIME ZONE o.timezone)
+      AND t."joinedAt" < (((${now.toISOString()}::timestamptz AT TIME ZONE o.timezone)::date::timestamp) AT TIME ZONE o.timezone)
+    GROUP BY 1,2 ORDER BY 1,2`;
   if (!rows.length) return { status: 'insufficient_data', forecast: [] };
   const observedDates = [...new Set(rows.map((r) => r.date))];
   const observations = observedDates.flatMap((date) =>

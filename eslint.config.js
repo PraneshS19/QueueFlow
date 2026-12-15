@@ -9,6 +9,7 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       '**/.venv/**',
+      '.verification/**',
     ],
   },
   js.configs.recommended,

@@ -36,9 +36,7 @@ export function CounterControl({ counter, data }: { counter: Counter; data: Snap
         : api.token(current!.id, value as 'recall' | 'start' | 'complete' | 'no-show'),
     onSuccess: async (_, variables) => {
       setConfirm(false);
-      setNotice(
-        variables.value === 'recall' ? `${current?.number} recalled. Customer notified.` : '',
-      );
+      setNotice(variables.value === 'recall' ? `${current?.number} recalled. Reminder sent.` : '');
       await client.invalidateQueries();
     },
   });
