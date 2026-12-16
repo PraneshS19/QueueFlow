@@ -1,84 +1,140 @@
-# QueueFlow
+![QueueFlow wordmark and the real service-selection interface](docs/assets/queueflow-banner.png)
+
+# QueueFlow — ML-Powered Digital Queue Management System
 
 **Your time, back in your hands.**
 
-A digital queue for college service centres: customers join without an account, staff operate owned counters, and administrators inspect recorded service activity. PostgreSQL transactions protect FIFO order; live notifications and recoverable sessions keep each visitor informed.
+[![Verify QueueFlow](https://github.com/PraneshS19/QueueFlow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PraneshS19/QueueFlow/actions/workflows/ci.yml) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6) ![Node.js](https://img.shields.io/badge/Node.js-24-43853D) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791)
 
-![Actual QueueFlow customer service selection](docs/design/audit/release-demo/services-1440.png)
+[Product](#see-queueflow-in-use) · [Architecture](#system-architecture) · [ML evaluation](#synthetic-model-evaluation) · [Performance](#performance-benchmarks) · [Run locally](#local-installation) · [Documentation](docs/README.md)
 
-Physical lines give visitors little visibility and staff little reliable history. QueueFlow provides configurable services, private digital tickets, occupied-counter waiting estimates, controlled service transitions and database-backed reporting. Its original perforated-ticket identity, lavender surfaces and restrained blue, lime and peach accents remain intact.
+QueueFlow gives visitors a digital place in line. Customers join a service, track their turn and see an estimated wait. Staff call the next customer from an assigned counter. Administrators configure services and use recorded events to understand demand, throughput and counter utilisation.
 
-Local demonstration and engineering evidence are available; public deployment is **not authorised or performed**. See the [final report](FINAL_REPORT.md), [acceptance checklist](RELEASE_CHECKLIST.md) and [requirements traceability](REQUIREMENTS_TRACEABILITY.md). The final client-matched load matrix passed at 10/50/100/250 clients with zero unexpected errors. At 250, API P95 was about 10 seconds; prior amplified stress failures are retained. This repository makes no unconditional campus-capacity claim.
+## The problem
 
-## Product capabilities
+A physical line gives customers little information about their wait and leaves service teams with limited activity records. QueueFlow makes the queue visible and records each transition while preserving first-in, first-out order within a service.
 
-- Customer QR/direct entry, configurable service selection, private tickets, cancellation, explicit sound consent, call/recall reminders and refresh/reconnect recovery.
-- Staff-owned counters, atomic call-next, recall, start, completion and no-show, live waiting lists and paginated history.
-- Administrator service/counter/team management, settings, QR codes, safe CSV downloads, arrival-cohort analytics and clipped counter utilisation.
-- Public waiting-room display without customer identities or private ticket credentials.
-- PostgreSQL sessions, bcrypt, CSRF, role checks, rate limits and typed REST/Socket.IO contracts.
-- Internal Flask inference with bounded deadlines and a mathematical fallback; chronological baseline/linear/random-forest/gradient-boosting experiments. **Synthetic models remain inactive for customers.**
+## How it works
 
-## Technology
+1. **Join a service.** A customer opens a service link or scans its QR code, sees current availability and receives a private digital ticket.
+2. **Wait for the call.** Live updates show position and estimated wait. The same browser can recover its ticket after a refresh or reconnect.
+3. **Serve and review.** Staff call, recall, serve and complete tickets at their counters. Administrators review the resulting history and analytics.
 
-React 19, TypeScript 5.9, Vite 8, Tailwind 4, Radix/shadcn-style components, TanStack Query, React Router, React Hook Form, Zod, Recharts, Motion and Socket.IO Client. Express 5, Prisma 7/PostgreSQL 17 and PostgreSQL-backed Express sessions. Python 3.11, Flask 3.1, pandas 2.3, NumPy 2.3 and scikit-learn 1.7. Exact dependency versions are committed in lockfiles. Vitest/Supertest, Playwright/Axe and Pytest verify separate application layers.
+### Key features
 
-## Screens from the real fictional demonstration
+- Recoverable guest tickets, cancellation, optional call audio, and pause/closed-counter states.
+- Counter ownership, transactional FIFO call-next, idempotent joins and explicit no-show handling.
+- Role-gated service, counter and team management, time-zone-aware reporting and CSV export.
+- Public queue display, scoped live updates and a mathematical wait estimate that runs without Flask.
 
-| Customer ticket                                                  | Staff workspace                                         |
-| ---------------------------------------------------------------- | ------------------------------------------------------- |
-| ![Private ticket](docs/design/audit/release-demo/ticket-390.png) | ![Staff](docs/design/audit/release-demo/staff-1440.png) |
+## See QueueFlow in use
 
-![Administrator recorded analytics](docs/design/audit/release-demo/admin-analytics-1440.png)
+The screenshots show the local application with fictional data. [Full responsive walkthrough](docs/design/audit/release-demo/README.md).
 
-[Desktop/tablet/mobile matrix](docs/design/audit/release-demo/README.md), [design walkthrough](docs/design/walkthrough.md), and [actual 200% browser zoom](docs/design/release/services-browser-zoom-200.png). All new demonstration history is explicitly fictional, stored in a separate database, and used by the real API.
+![Customer service selection with the sticky service cards and wait summary](docs/assets/screenshots/customer-home.png)
+
+| Customer ticket                                                                                        | Called to a counter                                                                             |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| ![Customer waiting ticket with live queue information](docs/design/audit/release-demo/ticket-1440.png) | ![Customer ticket showing the assigned counter](docs/design/screenshots/ticket-called-live.png) |
+| [Mobile service selection](docs/assets/screenshots/mobile-experience.png)                              | [Public queue display](docs/design/audit/release-demo/display-1440.png)                         |
+
+| Staff                                                                        | Administrator                                                                 |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Staff workspace](docs/design/audit/release-demo/staff-1440.png)             | [Admin overview](docs/design/audit/release-demo/admin-1440.png)               |
+| [Counter management](docs/design/audit/release-demo/staff-counters-1440.png) | [Recorded analytics](docs/design/audit/release-demo/admin-analytics-1440.png) |
+| [Waiting queue](docs/design/audit/release-demo/staff-queue-1440.png)         | [ML insights](docs/design/audit/release-demo/admin-predictions-1440.png)      |
+
+## User roles
+
+| Role           | Access                                                                  |
+| -------------- | ----------------------------------------------------------------------- |
+| Customer       | Choose a service, join, view or cancel a private ticket                 |
+| Staff          | Operate assigned counters, transition tickets, review permitted history |
+| Administrator  | Manage the service centre and review analytics, exports and ML evidence |
+| Public display | See public call and counter information                                 |
+
+## Technology stack
+
+| Layer                    | Technology                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| Web                      | React, Vite, TypeScript, Tailwind, Radix/shadcn-style components, TanStack Query, Recharts |
+| API and data             | Node.js, Express, Prisma, PostgreSQL, PostgreSQL-backed sessions, Socket.IO                |
+| ML and research          | Python, Flask, pandas, NumPy, scikit-learn, Jupyter                                        |
+| Verification and runtime | Vitest, Supertest, Pytest, Playwright, Axe, Docker Compose, GitHub Actions                 |
 
 ## System architecture
 
 ```mermaid
 flowchart LR
-  Visitor[Customer / staff / administrator] --> SPA[React SPA]
-  SPA -->|REST and session cookie| API[Express modular monolith]
+  User[Customer, staff, admin, public display] --> Web[React SPA]
+  Web -->|REST and session cookie| API[Express API]
+  API -->|Versioned public updates| Web
   API -->|Prisma and transactions| PG[(PostgreSQL)]
-  API -->|Private keyed HTTP, deadline| ML[Flask inference]
-  API -->|Public Socket.IO invalidation| SPA
-  Trainer[Trusted offline training/evaluation] --> Artifacts[Versioned model artifacts]
-  Artifacts --> ML
+  API -->|Bounded internal inference| ML[Flask]
+  Offline[Offline simulation and evaluation] --> Registry[Reviewed model artifacts]
+  Registry --> ML
 ```
 
-PostgreSQL owns queue order. API transitions commit before notifications; REST restores authoritative state after reconnect. Queue workflow is `WAITING → CALLED → SERVING → COMPLETED`, with cancellation from waiting and no-show from called. Counter ownership and service locks prevent competing operators from serving the same ticket.
+The API owns authentication and queue transitions. Only committed changes produce notifications. Reconnection triggers an authoritative REST refresh. See the [system and sequence diagrams](docs/architecture/overview.md) and [academic diagrams](docs/academic/diagrams.md).
 
-## Database relationships
+### Database design
 
-```mermaid
-erDiagram
-  Organisation ||--o{ User : employs
-  Organisation ||--o{ Service : offers
-  Service ||--o{ Counter : operates
-  Service ||--o{ Queue : groups_by_day
-  Queue ||--o{ Token : contains
-  Token ||--o{ TokenEvent : records
-  Token ||--o{ Prediction : estimates
-  Counter ||--o{ CounterSession : records
-  Counter o|--o{ Token : serves
-  User ||--o{ CounterSession : operates
-```
+Services own counters and dated queues. Tickets reference their queue and counter, lifecycle events preserve history, and counter sessions support utilisation reporting. See the [ER diagram](docs/database/er-diagram.md) and [schema and invariants](docs/database/schema.md).
 
-[Complete ER diagram](docs/database/er-diagram.md), [schema/invariants](docs/database/schema.md), [architecture and sequences](docs/architecture/overview.md), [nine academic diagrams](docs/academic/diagrams.md), and [OpenAPI](docs/api/openapi.json).
+### Queue engine
 
-## Repeatable fictional college demonstration
+Transactions validate staff ownership and lock the service and relevant rows before changing queue state. Ticket issuance and call-next use idempotency keys. Same-service joins wait before pool checkout, and PostgreSQL remains authoritative across operations. Public reads share an anonymous projection, while private ticket details require the browser session. See the [API contract](docs/api/README.md) and [optimisation design](docs/performance/optimisation-report.md).
 
-```sh
-npm ci
-npm run demo:setup
-npm run demo:start
-```
+## Machine learning methodology
 
-Open http://127.0.0.1:8082. Generated credentials stay in ignored `.demo/ACCESS.md`. Five services, fictional colleagues and 35 days of recorded history are isolated from operational data. `npm run demo:reset` restores the presentation. The [demonstration guide](DEMO_GUIDE.md) walks through joining, opening a desk, calling/recalling, completion, analytics and research results. A physical QR scan requires a reachable authorised hostname; loopback is for same-computer review.
+The offline pipeline generates labelled synthetic visits, derives features known at arrival, and predicts elapsed minutes from join to call. It trains on chronological partitions with boundary purging and selects a model on validation MAE. The operational baseline estimates from queue position, open/occupied counters and service duration. Operational tickets currently use that baseline. The API skips remote inference without an active observed model and bounds the inference deadline when applicable.
 
-## Fresh-clone setup
+### Synthetic model evaluation
 
-Requirements: Node 24 LTS (24.11+), Python 3.11 and Docker Desktop/Engine. npm workspaces use one committed root lockfile. Docker must be running before setup.
+| Model                 | Test MAE (min) | Test RMSE (min) |     Test R² |
+| --------------------- | -------------: | --------------: | ----------: |
+| Mathematical baseline |         8.8138 |         20.1503 |     0.84547 |
+| Linear regression     |        10.5150 |         14.7671 |     0.91701 |
+| Random forest         |     **4.7163** |      **8.1196** | **0.97491** |
+| Gradient boosting     |         5.9119 |          9.3836 |     0.96649 |
+
+Random forest reduced held-out MAE by **46.5% on the synthetic experiment**. The values measure prediction error on simulated visits. Synthetic models stay inactive, and operational activation requires independently validated observed data. [Exact metrics](docs/machine-learning/evaluation.json) · [Methodology and figures](docs/machine-learning/final-report.md) · [Executed notebook](services/ml/notebooks/queueflow-workflow.ipynb).
+
+<details>
+<summary>Selected evaluation figures</summary>
+
+[MAE](docs/machine-learning/final-figures/model-mae.png) · [RMSE](docs/machine-learning/final-figures/model-rmse.png) · [R²](docs/machine-learning/final-figures/model-r2.png) · [Actual versus predicted](docs/machine-learning/final-figures/actual-versus-predicted.png) · [Feature importance](docs/machine-learning/final-figures/feature-importance.png)
+
+![Held-out MAE by model on synthetic data](docs/machine-learning/final-figures/model-mae.png)
+
+</details>
+
+## Performance benchmarks
+
+| Local workload            |     API P95 | Passive Socket.IO P95 | Result                                     |
+| ------------------------- | ----------: | --------------------: | ------------------------------------------ |
+| 50 customers, 15 minutes  |      159 ms |                913 ms | 2,919 checks passed across 15,207 requests |
+| 100 customers, two bursts |  741–899 ms |           1.03–1.09 s | Both passed                                |
+| 250 customers, two bursts | 2.16–2.25 s |           1.54–1.61 s | API and error gates remain open            |
+
+In the paired 250-customer case, API P95 fell **79.3%**, from 10.87 s to 2.25 s. The two final runs returned 939 and 946 HTTP 429s, and private ticket refresh P95 exceeded 6.8 s. SQL checks across 28 isolated databases found zero FIFO violations and duplicate counter assignments. [Benchmark method, environment and results](docs/performance/optimisation-report.md).
+
+![QueueFlow paired local latency measurements](docs/performance/optimisation-latency.svg)
+
+## Repository structure
+
+| Path                 | Contents                                                  |
+| -------------------- | --------------------------------------------------------- |
+| `apps/web`           | React client and public display                           |
+| `apps/api`           | Express API, Prisma schema and migrations                 |
+| `packages/contracts` | Shared request, response and event contracts              |
+| `services/ml`        | Flask inference, evaluation, training and notebook        |
+| `tests` / `scripts`  | Browser tests, load harness, local setup and verification |
+| `docs`               | Architecture, product evidence, research and operations   |
+
+## Local installation
+
+Install Node.js 24.11+, Git and Docker with Compose. Python 3.11 is needed for local ML development. Run from the repository root with Docker running.
 
 ```sh
 npm ci
@@ -86,77 +142,55 @@ npm run setup
 npm run dev
 ```
 
-Setup creates local secrets, starts PostgreSQL, applies committed migrations, creates development users/services/closed counters, and writes local access details. It is repeatable and does not overwrite existing users' passwords or fabricate operational history. Sign in as staff and open a counter before joining its service. A plain `npm ci` also generates Prisma automatically.
+Open `http://localhost:5173`. Setup generates local secrets, starts PostgreSQL, migrates the schema and seeds development accounts. The generated credentials are listed in ignored `LOCAL_ACCESS.md`. Open a staff counter before joining that service. Optional Flask development commands are in the [installation guide](docs/installation.md).
 
-The full application can alternatively run in containers:
+### Docker setup
 
-```sh
-docker compose up --build -d
-```
-
-Nginx serves the SPA on port 8080 and proxies REST/WebSockets. API and ML ports stay internal. Database and model volumes persist independently of container restarts. Do not delete volumes containing operational data.
-
-## Commands
-
-| Command                              | Purpose                                                                 |
-| ------------------------------------ | ----------------------------------------------------------------------- |
-| `npm ci`                             | Install locked workspaces and generate Prisma                           |
-| `npm run setup`                      | Generate local environment, start database, migrate and seed            |
-| `npm run dev`                        | Start Vite and Express together                                         |
-| `npm run dev:web`                    | Vite at localhost:5173                                                  |
-| `npm run dev:api`                    | Express/Socket.IO at localhost:4000                                     |
-| `npm run build`                      | Strict TypeScript + production builds                                   |
-| `npm run lint` / `npm run typecheck` | Static verification                                                     |
-| `npm run test`                       | Contracts, HTTP client regression and real PostgreSQL integration tests |
-| `npm run test:e2e`                   | Real lifecycle, realtime/reconnect/no-show and accessibility checks     |
-| `npm run db:migrate`                 | Apply committed migrations                                              |
-| `npm run db:seed`                    | Repeatable development provisioning                                     |
-| `node scripts/verify-restart.mjs`    | Verify Docker API/database persistence and ML-outage fallback           |
-| `npm run format`                     | Format repository code and documentation                                |
-
-Database tests need the local PostgreSQL container. Browser tests need the app running, seeded users and the evaluation registered. Playwright Chromium is installed with `npx playwright install chromium`. Tests read generated review passwords from .env and never print them. `E2E_BASE_URL` targets another local deployment. `E2E_MODE=mock` selects the separate historical frontend prototype suite; the default suite uses the real API.
-
-## Python development, training and evaluation
-
-On Windows, the prepared isolated interpreter is `services/ml/.venv/Scripts/python.exe`; on Unix use `services/ml/.venv/bin/python`. Fresh environments use Python 3.11 and `services/ml/requirements.lock.txt` (Gunicorn is Linux-only).
+After `npm run setup` generates the local environment and seeds the database:
 
 ```sh
-npm run setup:ml
-npm run dev:ml
-npm run ml:prepare
-npm run ml:test
+docker compose up --build -d --wait
 ```
 
-The helpers create/use the isolated interpreter, install the Python lockfile, serve Flask, or generate/train/evaluate/register the synthetic experiment. Training and registration are trusted CLI operations, never public endpoints. Export deidentified real observations with `apps/api/src/jobs/export-training.ts`. Docker installs the Python environment automatically. No local ML setup is required for the full Docker stack or its supported baseline-only mode.
+Open `http://localhost:8080`. Nginx serves the web build and proxies the API and Socket.IO. The database and model volumes persist across restarts.
 
-The recorded synthetic experiment selected random forest: test MAE **4.72 minutes** versus baseline **8.81 minutes**. These are synthetic test results, not operational accuracy. Synthetic artifacts remain inactive for real tickets. [Methodology](docs/machine-learning/methodology.md) and [comparison report and charts](docs/machine-learning/model-comparison.md), and [evaluation data](docs/machine-learning/evaluation.json) document the data, chronological split and limitations.
+### Demonstration environment
 
-## Organisation
-
-```text
-apps/web/              React application, feature UI, gateways and mock adapter
-apps/api/              Express modules, queue services, Prisma and integration tests
-packages/contracts/    Shared Zod schemas, API types, events and queue invariants
-services/ml/           Flask, simulation, training, evaluation and Pytest
-tests/e2e/             Playwright workflows, accessibility and viewport evidence
-docs/                  Architecture, database, design, API, ML and deployment guides
-scripts/               Automated setup, OpenAPI export and restart verification
+```sh
+npm run demo:setup
+npm run demo:start
 ```
 
-Mock mode is isolated behind a gateway and always labelled. Root setup defaults to `VITE_DATA_MODE=api`. Production refuses accidental mock builds unless explicitly opted in for a prototype preview. The final application uses PostgreSQL and actual recorded analytics.
+Open `http://127.0.0.1:8082` on the same machine. The isolated demo uses fictional services, staff and historical records. See the [demo guide](DEMO_GUIDE.md).
 
-## Verification and research evidence
+### Environment variables
 
-[Release test evidence](docs/testing/release-results.json), [testing guide](docs/testing.md), [source-only clean installation](docs/testing/clean-install.md), [performance optimisation and capacity gates](docs/performance/optimisation-report.md), [ML final report and ten figures](docs/machine-learning/final-report.md), [executed notebook](services/ml/notebooks/queueflow-workflow.ipynb), [model card](docs/machine-learning/model-card.md), and [offline retraining/shadow evaluation](docs/machine-learning/retraining-guide.md).
+Use [.env.example](.env.example) for development and [.env.production.example](.env.production.example) for production. The [configuration matrix](docs/installation.md#environment-configuration) describes database connections, session and inference secrets, proxy/cookie settings, Vite, seeding and provisioning.
 
-The synthetic random forest held-out MAE is 4.7163 minutes, compared with 8.8138 for the baseline. It was selected on validation MAE, with a purged chronological split. Synthetic data cannot establish real-world accuracy; deployment starts with the mathematical baseline. Future observed evaluation remains offline until independently validated and explicitly promoted.
+### API documentation
 
-## Deployment and operational boundaries
+The [REST and Socket.IO contract](docs/api/README.md) describes endpoints, cookies, access control and event payloads. The [OpenAPI specification](docs/api/openapi.json) covers REST.
 
-Docker Compose is the verified local reference. Prepared hosting uses Vercel SPA → Render persistent Express/Socket.IO → Neon PostgreSQL, with private Render Flask. Use [.env.production.example](.env.production.example), [deployment instructions](docs/deployment/guide.md), [current cost options](docs/deployment/cost-options.md), [operations/recovery](docs/deployment/operations.md), `render.yaml` and the Vercel hostname configuration script. Never copy development accounts or filled secrets to production.
+### Automated testing
 
-Single organisation and single API replica are the supported scope. Hosted HTTPS/session/WSS, provider backup restoration, monitoring, physical devices and a formal assistive-technology audit remain external release gates. The 250-client tail latency and sustained campus NAT headroom must be resolved or an approved lower pilot envelope established before broad campus rollout. GitHub Actions is prepared; no hosted run or public push is claimed.
+The performance-source record includes 26 TypeScript, 19 Python, 7 real-stack Chrome and 6 isolated preview Chrome tests. The final UI adds a preview regression for the sticky service cards. See [testing commands](docs/testing.md), [historical evidence](docs/testing/optimisation-regression.json), and the [GitHub workflow](.github/workflows/ci.yml) for the current suite.
 
-Future work is measured campus load validation, real-data ML calibration, distributed fanout/limits if needed, and separately scoped appointments/multi-organisation support. No payment, SMS or priority-queue feature is implied.
+## Deployment architecture
 
-[Academic report](docs/academic/README.md) · [Changelog](CHANGELOG.md) · [Engineering decisions](DECISIONS.md) · [Roadmap](ROADMAP.md) · [Continuation status](PROJECT_STATUS.md)
+Docker Compose is the local reference. The [prepared hosting design](docs/deployment/guide.md) uses a Vercel SPA, persistent Express/Socket.IO on Render, Neon PostgreSQL and private Flask inference. The application has no public deployment.
+
+### Known limitations
+
+The supported scope is one organisation and one persistent API process. The 250-customer latency and error targets remain open. A campus pilot still needs hosted infrastructure, real network and physical-device validation. The 50-customer sustained local result is the initial pilot planning envelope.
+
+### Future validation
+
+Repeat the workload on the intended hosting and campus network. Collect governed real observations for offline model validation and test recovery, accessibility and physical devices before rollout.
+
+## Documentation index
+
+[Installation, design, architecture, database, testing, benchmark, deployment and research guides](docs/README.md).
+
+## Author
+
+Maintained by [PraneshS19](https://github.com/PraneshS19). See the commit history for engineering attribution. A project licence has yet to be selected.

@@ -1,0 +1,9 @@
+# Publication verification
+
+The local source-only check used a new tracked-file copy with separate PostgreSQL and web ports, fresh secrets, and a dedicated Docker Compose project. It passed `npm ci` with Prisma generation, setup and migrations, TypeScript checks, all 26 TypeScript tests, both production builds, four-service Docker startup and HTTP readiness. The original environment and development history were preserved.
+
+The fresh application passed seven real-stack desktop Chrome tests and seven isolated preview Chrome tests. The additional preview test covers sticky service-card positioning, hover feedback, pointer selection, keyboard selection and reduced motion. The [prior verification record](optimisation-regression.json) used six preview tests and is kept with its original source revision. [Time-zone, restart and outage evidence](release-results.json) remains linked to its original runs.
+
+The publication audit used Gitleaks against Git history and compared historical blobs with generated local secret values without printing them. The tool’s historical generic-key alerts were the transient key configured and then supplied within Flask’s training endpoint tests. The current source excludes private environments and raw browser traces. One historic handover referenced a local Windows workspace. The current documentation uses relative links and the original commit history is preserved.
+
+The demonstration gallery uses actual product screens and fictional records. The archived matrix contains 66 views across 22 routes. The current service-picker images and banner were captured from the frozen UI. The [performance evidence](../performance/optimisation-report.md) and [synthetic research](../machine-learning/final-report.md) retain their original workloads and limitations.

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0 publication candidate
+
+- Preserved the performance improvements and completed the responsive navigation and sticky service-card refinements.
+- Published release evidence for the 50-customer sustained and 100-customer burst workloads and retained the failed 250-customer gate.
+- Prepared the project showcase, configuration guide, contribution and security policies, and versioned release notes.
+- Updated verification tooling for repeatable isolated installs and limited uploaded CI artifacts to synthetic evaluation evidence.
+
 ## Release preparation — 16 December 2026
 
 - Coalesced live-event refreshes and restricted private-ticket invalidation to the relevant service; retained disconnected polling and immediate reconnect recovery.

@@ -1,6 +1,6 @@
 # Production readiness review
 
-Latest assessment: [final release report](../FINAL_REPORT.md), [measured operational load](performance/performance-report.md), [current hosting budgets](deployment/cost-options.md), and [release checklist](../RELEASE_CHECKLIST.md). These supersede earlier test counts and the earlier unmeasured-capacity sign-off below. The final client-matched 250-client workload passes functional checks but has about 10-second API P95; earlier amplified-CSRF failures remain archived. Broad campus rollout remains gated. This document retains the dated refinement findings as historical evidence.
+This is the historical refinement assessment. Follow the [final release report](../FINAL_REPORT.md), [paired performance results](performance/optimisation-report.md), [hosting budgets](deployment/cost-options.md) and [release checklist](../RELEASE_CHECKLIST.md) for current evidence and capacity gates.
 
 Review date: 15 December 2026. Scope: the existing single-organisation college MVP. The initial Git commit and working data are preserved. No public infrastructure, account, purchase or remote Git push is authorised by this review.
 

@@ -7,7 +7,7 @@ The application is a modular monolith. Express owns all permissions and persiste
 ```mermaid
 flowchart LR
   Browser[React / Vite] -->|REST + session cookie| API[Express modular monolith]
-  Browser <-->|Socket.IO invalidation| API
+  Browser <-->|Socket.IO public views and change notifications| API
   API --> Prisma --> DB[(PostgreSQL)]
   API -->|internal HTTP, deadline| ML[Flask inference]
   ML --> Model[Versioned joblib pipeline]
@@ -75,10 +75,13 @@ sequenceDiagram
   Staff->>API: Queue action
   API->>DB: Transaction + row lock + event log
   DB-->>API: Commit
-  API-->>Socket: queue:updated (public service ID + revision)
-  Socket-->>Browser: Invalidate cached state
-  Browser->>API: Fetch authorised current state
+  API-->>Socket: Coalesce changes by service and compute public projection
+  Socket-->>Browser: queue:view (public snapshot and affected services)
+  Browser->>Browser: Update public cache
+  Browser->>API: Refresh affected private ticket or authorised staff state
 ```
+
+The API invalidates its short-lived public snapshot after a queue change. Negotiated clients receive grouped public projections. Legacy clients receive revision-based notifications and re-fetch. Socket reconnection triggers an authoritative REST refresh. Same-service joins wait before checking out a database connection and still acquire PostgreSQL locks inside the allocation transaction.
 
 ```mermaid
 flowchart LR
@@ -114,9 +117,9 @@ sequenceDiagram
   API->>DB: Persist CSRF/session before replying
   API-->>Proxy: Host-only HttpOnly Secure SameSite=Lax cookie
   Proxy-->>UI: Cookie belongs to app domain
-  UI->>API: WSS public invalidation connection (explicit socket origin)
-  API-->>UI: serviceId + revision only
+  UI->>API: WSS public updates connection (explicit socket origin)
+  API-->>UI: Public projection and affected service IDs
   UI->>Proxy: Fetch private ticket or role-authorised state
 ```
 
-Direct cross-origin WSS does not assume the app-domain cookie is available at the API hostname. It carries public invalidations; private data always comes through the authenticated REST path. Same-origin Docker verifies the full cookie/room path. Actual provider domains and proxy headers remain a hosted acceptance check, not a claimed completed deployment.
+Direct cross-origin WSS can receive public projections without an app-domain cookie. Private data comes through authenticated REST. Same-origin Docker verifies the cookie and room path. Actual provider domains and proxy headers remain hosted acceptance checks.
