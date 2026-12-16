@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -7,7 +7,6 @@ import {
   Building2,
   CircleHelp,
   ClipboardList,
-  GraduationCap,
   LayoutDashboard,
   ListOrdered,
   ChevronDown,
@@ -19,13 +18,13 @@ import {
   Sparkles,
   Ticket,
   Users,
-  X,
 } from 'lucide-react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useConnection, useUser, useSnapshot } from './providers/data';
+import { useQueryClient } from '@tanstack/react-query';
+import { useConnection, useUser } from './providers/data';
 import { LiveBadge } from '@/components/common';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/dialog';
+import { Sidebar } from '@/components/ui/sidebar';
 import { DropdownMenu } from '@/components/ui/overlays';
 import { Toast } from '@/components/ui/data';
 import { CommandMenu } from '@/components/navigation/command-menu';
@@ -52,9 +51,9 @@ const customerLinks = [
   ['/ticket', 'My ticket', Ticket],
   ['/display', 'Live queue board', Activity],
 ] as const;
-export function Logo() {
+export function Logo({ onClick }: { onClick?: () => void }) {
   return (
-    <Link to="/" className="brand" aria-label="QueueFlow home">
+    <Link to="/" className="brand" aria-label="QueueFlow home" onClick={onClick}>
       <img src="/favicon.svg" alt="" />
       <span>
         Queue<span className="brand-light">Flow</span>
@@ -64,31 +63,22 @@ export function Logo() {
   );
 }
 export function Layout() {
-  const { data: queueState } = useSnapshot();
   const location = useLocation();
   const navigate = useNavigate();
   const client = useQueryClient();
   const { data: user } = useUser();
-  const { data: settings } = useQuery({ queryKey: ['settings'], queryFn: api.settings });
   const connected = useConnection();
   const [accessError, setAccessError] = useState('');
   const [menu, setMenu] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [help, setHelp] = useState(false);
   const admin = location.pathname.startsWith('/admin'),
     staff = location.pathname.startsWith('/staff');
   const links = admin ? adminLinks : staff ? staffLinks : customerLinks;
+  const serviceRoute = location.pathname === '/' || location.pathname.startsWith('/join/');
   const navigation = (
     <>
-      <Logo />
-      <div className="organisation">
-        <span className="org-icon">
-          <GraduationCap size={20} />
-        </span>
-        <div>
-          <strong>{settings?.name || 'College service centre'}</strong>
-          <span>Student service centre</span>
-        </div>
-      </div>
+      <Logo onClick={() => setMenu(false)} />
       <span className="nav-caption">
         {admin ? 'MANAGE YOUR CENTRE' : staff ? 'YOUR WORKSPACE' : 'YOUR CAMPUS, CONNECTED'}
       </span>
@@ -99,15 +89,13 @@ export function Layout() {
             end
             to={url}
             onClick={() => setMenu(false)}
-            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+            aria-current={url === '/services' && serviceRoute ? 'page' : undefined}
+            className={({ isActive }) =>
+              isActive || (url === '/services' && serviceRoute) ? 'nav-link active' : 'nav-link'
+            }
           >
             <Icon size={19} />
             <span>{label}</span>
-            {url === '/services' && (
-              <span className="nav-count">
-                {String(queueState?.services.length || 0).padStart(2, '0')}
-              </span>
-            )}
             {url === '/admin/predictions' && <span className="tiny-label">AI</span>}
           </NavLink>
         ))}
@@ -127,9 +115,15 @@ export function Layout() {
             You make the most of your day.
           </p>
         </div>
-        <button className="nav-link" onClick={() => setHelp(true)}>
+        <button
+          className="nav-link"
+          onClick={() => {
+            setMenu(false);
+            setHelp(true);
+          }}
+        >
           <CircleHelp size={19} />
-          Help & support
+          <span>Help &amp; support</span>
           <ArrowUpRight size={15} />
         </button>
         {user ? (
@@ -153,10 +147,21 @@ export function Layout() {
             items={[
               {
                 label: 'My workspace',
-                onSelect: () => navigate(user.role === 'ADMIN' ? '/admin' : '/staff'),
+                onSelect: () => {
+                  setMenu(false);
+                  navigate(user.role === 'ADMIN' ? '/admin' : '/staff');
+                },
               },
               ...(user.role === 'ADMIN'
-                ? [{ label: 'Staff workspace', onSelect: () => navigate('/staff') }]
+                ? [
+                    {
+                      label: 'Staff workspace',
+                      onSelect: () => {
+                        setMenu(false);
+                        navigate('/staff');
+                      },
+                    },
+                  ]
                 : []),
               {
                 label: 'Sign out',
@@ -165,6 +170,7 @@ export function Layout() {
                     .logout()
                     .then(() => {
                       client.clear();
+                      setMenu(false);
                       navigate('/login');
                     })
                     .catch(() => setAccessError('Reconnect to sign out securely.'));
@@ -173,9 +179,9 @@ export function Layout() {
             ]}
           />
         ) : (
-          <Link to="/login" className="staff-login">
+          <Link to="/login" className="staff-login" onClick={() => setMenu(false)}>
             <ShieldCheck size={17} />
-            Staff & admin sign in
+            <span>Staff &amp; admin sign in</span>
             <ArrowUpRight size={15} />
           </Link>
         )}
@@ -187,28 +193,33 @@ export function Layout() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <aside className="sidebar">{navigation}</aside>
+      <Sidebar
+        open={menu}
+        onOpenChange={setMenu}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          if (!help) menuButton.current?.focus();
+        }}
+      >
+        {navigation}
+      </Sidebar>
       <div className="app-body">
         <header className="topbar">
           <div className="topbar-left">
             <Button
+              ref={menuButton}
               className="mobile-menu"
               variant="ghost"
               size="icon"
               aria-label="Open navigation"
+              aria-expanded={menu}
               onClick={() => setMenu(true)}
             >
               <Menu />
             </Button>
             <Building2 size={17} />
-            <span>Student service centre</span>
-            <span className="topbar-divider">/</span>
-            <span>
-              {admin
-                ? 'Administration'
-                : staff
-                  ? 'Staff workspace'
-                  : settings?.name || 'Welcome to QueueFlow'}
+            <span className="topbar-context">
+              {admin ? 'Administration' : staff ? 'Staff workspace' : 'Student service centre'}
             </span>
           </div>
           <div className="topbar-actions">
@@ -233,21 +244,6 @@ export function Layout() {
           </span>
         </footer>
       </div>
-      <Modal
-        variant="drawer"
-        open={menu}
-        onOpenChange={setMenu}
-        title="Navigation"
-        description="Find your way around QueueFlow."
-      >
-        <div className="mobile-navigation">
-          {navigation}
-          <Button variant="ghost" onClick={() => setMenu(false)}>
-            <X size={16} />
-            Close navigation
-          </Button>
-        </div>
-      </Modal>
       <Toast open={!!accessError} onDismiss={() => setAccessError('')}>
         {accessError}
       </Toast>

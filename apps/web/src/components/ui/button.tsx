@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from 'react';
+import type { ComponentPropsWithRef } from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
@@ -20,8 +20,7 @@ export function Button({
   size,
   asChild = false,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> &
-  VariantProps<typeof variants> & { asChild?: boolean }) {
+}: ComponentPropsWithRef<'button'> & VariantProps<typeof variants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : 'button';
   return <Comp className={cn(variants({ variant, size }), className)} {...props} />;
 }

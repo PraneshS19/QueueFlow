@@ -1,5 +1,9 @@
 # QueueFlow project status
 
+## Customer demo navigation and service picker
+
+The desktop navigation opens on hover or keyboard focus, and the mobile drawer slides in and restores focus when dismissed. Live service cards now pin in a staggered stack as the page scrolls, with pointer hover feedback and a static list for reduced motion. The duplicate college labels, sidebar counter, service count and two customer-page callouts were removed.
+
 ## Performance follow-up
 
 On `codex/performance-optimisation`, the same local burst workload passes the proposed API and Socket.IO P95 targets at up to 100 customers across two runs. A 15-minute run with 50 customers also passed all latency and error gates. The application changes at `44c93fd` passed TypeScript, Python, both Chrome suites, static checks and the production build. The 250-client case still fails its API latency and zero-error gates. [Benchmarks, pilot recommendation and regression results](docs/performance/optimisation-report.md).

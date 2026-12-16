@@ -8,6 +8,8 @@ export function Modal({
   description,
   children,
   variant = 'dialog',
+  closeLabel = 'Close dialog',
+  onCloseAutoFocus,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -15,15 +17,17 @@ export function Modal({
   description?: string;
   children: ReactNode;
   variant?: 'dialog' | 'drawer' | 'sheet';
+  closeLabel?: string;
+  onCloseAutoFocus?: (event: Event) => void;
 }) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="modal-overlay" />
-        <Dialog.Content className={`modal modal-${variant}`}>
+        <Dialog.Content className={`modal modal-${variant}`} onCloseAutoFocus={onCloseAutoFocus}>
           <Dialog.Title>{title}</Dialog.Title>
           <Dialog.Description>{description || 'Review the details below.'}</Dialog.Description>
-          <Dialog.Close className="modal-close" aria-label="Close dialog">
+          <Dialog.Close className="modal-close" aria-label={closeLabel}>
             <X size={20} />
           </Dialog.Close>
           {children}

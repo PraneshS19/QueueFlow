@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -8,7 +8,6 @@ import {
   Clock3,
   FileCheck2,
   GraduationCap,
-  Heart,
   Info,
   Leaf,
   MessageCircle,
@@ -20,10 +19,9 @@ import {
   Wallet,
   Award,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { estimateWait, type Service } from '@queueflow/contracts';
 import { useSnapshot, useTicket } from '@/app/providers/data';
-import { Badge, HelpPanel, QRPanel } from '@/components/common';
+import { Badge, QRPanel } from '@/components/common';
 import { Button } from '@/components/ui/button';
 import { ErrorMessage, Loading } from '@/components/feedback';
 import { api } from '@/services/api';
@@ -135,13 +133,9 @@ export function ServicesPage() {
         </div>
       </div>
       <div className="service-workspace" id="service-list">
-        <section>
+        <section aria-labelledby="service-heading">
           <div className="section-heading">
-            <div>
-              <span className="eyebrow">LET’S GET YOU SORTED</span>
-              <h2>What brings you here?</h2>
-            </div>
-            <span className="service-total">{data.services.length} services</span>
+            <h2 id="service-heading">What brings you here?</h2>
           </div>
           <div
             className="service-grid"
@@ -167,9 +161,10 @@ export function ServicesPage() {
               const active = selected === s.id;
               const disabled = s.paused || s.activeCounters === 0;
               return (
-                <motion.button
-                  whileTap={{ scale: 0.985 }}
+                <button
+                  type="button"
                   key={s.id}
+                  style={{ '--stack-index': i } as CSSProperties}
                   role="radio"
                   tabIndex={active || (!service && i === 0) ? 0 : -1}
                   aria-checked={active}
@@ -207,19 +202,9 @@ export function ServicesPage() {
                       ? 'We’ll be back shortly'
                       : `${s.activeCounters} ${s.activeCounters === 1 ? 'counter' : 'counters'} open`}
                   </div>
-                </motion.button>
+                </button>
               );
             })}
-            <div className="service-tip">
-              <span className="tip-heart">
-                <Heart size={24} />
-              </span>
-              <h3>A little time, reclaimed.</h3>
-              <p>Grab a coffee. Catch up with a friend. Your place in line stays right here.</p>
-              <span>
-                That’s the QueueFlow way <Leaf size={15} />
-              </span>
-            </div>
           </div>
         </section>
         <aside className="join-column">
@@ -283,7 +268,6 @@ export function ServicesPage() {
             </div>
           </div>
           <QRPanel />
-          <HelpPanel />
         </aside>
       </div>
       <section className="how-it-works">
