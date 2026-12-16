@@ -15,3 +15,7 @@ coverage/
 LOCAL_ACCESS.md
 .verification/
 *.log
+
+.demo/
+
+.performance/

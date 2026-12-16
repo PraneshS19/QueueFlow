@@ -27,7 +27,12 @@
     "setup": "node scripts/setup.mjs",
     "dev:ml": "node scripts/ml.mjs serve",
     "setup:ml": "node scripts/ml.mjs setup",
-    "ml:prepare": "node scripts/ml.mjs prepare"
+    "ml:prepare": "node scripts/ml.mjs prepare",
+    "demo:setup": "node scripts/demo.mjs setup",
+    "demo:start": "node scripts/demo.mjs start",
+    "demo:reset": "node scripts/demo.mjs reset",
+    "performance:setup": "node scripts/performance.mjs setup",
+    "test:load": "node scripts/performance.mjs run"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -73,7 +73,12 @@ export function PredictionsPage() {
               ? `Version ${model.version} · ${model.source} observations · Held-out test metrics`
               : 'Evaluation metrics appear after a trusted offline training run is registered.'}
           </p>
-          <div className="table-scroll">
+          <div
+            className="table-scroll"
+            role="region"
+            aria-label="Model comparison data"
+            tabIndex={0}
+          >
             <table>
               <thead>
                 <tr>
@@ -125,20 +130,35 @@ export function PredictionsPage() {
                 Seasonal historical-average arrivals · weekdays and hours with at least four
                 observed dates.
               </p>
-              <div className="forecast-grid">
-                {insights.data.forecast.map((row) => (
-                  <div
-                    key={`${row.weekday}-${row.hour}`}
-                    style={{
-                      background: `rgba(114,86,216,${Math.min(0.35, 0.05 + row.arrivals / 100)})`,
-                    }}
-                  >
-                    <strong>
-                      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][row.weekday]} {row.hour}:00
-                    </strong>
-                    <span>{row.arrivals} arrivals</span>
-                  </div>
-                ))}
+              <p className="small-note">
+                Highest expected arrivals first. Scroll to review all hourly estimates.
+              </p>
+              <div
+                className="forecast-scroll"
+                role="region"
+                aria-label="Hourly arrival forecasts"
+                tabIndex={0}
+              >
+                <div className="forecast-grid">
+                  {[...insights.data.forecast]
+                    .sort(
+                      (a, b) => b.arrivals - a.arrivals || a.weekday - b.weekday || a.hour - b.hour,
+                    )
+                    .map((row) => (
+                      <div
+                        key={`${row.weekday}-${row.hour}`}
+                        style={{
+                          background: `rgba(114,86,216,${Math.min(0.35, 0.05 + row.arrivals / 100)})`,
+                        }}
+                      >
+                        <strong>
+                          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][row.weekday]}{' '}
+                          {row.hour}:00
+                        </strong>
+                        <span>{row.arrivals} arrivals</span>
+                      </div>
+                    ))}
+                </div>
               </div>
             </>
           ) : (

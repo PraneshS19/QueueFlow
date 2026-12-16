@@ -1,13 +1,14 @@
 import { chromium } from '@playwright/test';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const environment = Object.fromEntries(
-  readFileSync('.env', 'utf8')
+  readFileSync(process.env.AUDIT_ENV_FILE || '.env', 'utf8')
     .split(/\r?\n/)
     .filter((line) => line.includes('='))
     .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]),
 );
 const baseURL = process.env.E2E_BASE_URL || 'http://localhost:5173';
 const stage = process.env.AUDIT_STAGE || 'after';
+const auditService = process.env.AUDIT_SERVICE_ID || 'admissions';
 const directory = `docs/design/audit/${stage}`;
 mkdirSync(directory, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.E2E_EXECUTABLE_PATH });
@@ -33,7 +34,7 @@ try {
   await login(admin, 'admin');
   const response = await guest.request.post('/api/v1/queues/join', {
     headers: { 'X-CSRF-Token': await csrf(guest) },
-    data: { serviceId: 'admissions', idempotencyKey: crypto.randomUUID() },
+    data: { serviceId: auditService, idempotencyKey: crypto.randomUUID() },
   });
   if (!response.ok()) throw Error(`Open Admissions for screenshot audit (${response.status()}).`);
   const groups = [
@@ -42,7 +43,7 @@ try {
       [
         '/',
         '/services',
-        '/join/admissions',
+        `/join/${auditService}`,
         '/ticket',
         '/login',
         '/display',

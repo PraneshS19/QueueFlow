@@ -68,7 +68,12 @@ export function QueueTable({
         />
       ) : (
         <>
-          <div className="table-scroll">
+          <div
+            className="table-scroll"
+            role="region"
+            aria-label={history ? 'Service history records' : 'Active queue records'}
+            tabIndex={0}
+          >
             <table>
               <thead>
                 <tr>

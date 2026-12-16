@@ -54,7 +54,7 @@ io.on('connection', async (socket) => {
   }
 });
 app.set('publish', (serviceId: string, event: QueueSocketEvent) => {
-  const message = { serviceId, revision: makeRevision() };
+  const message = { serviceId, revision: makeRevision(), publishedAt: Date.now() };
   io.to('public-queues').emit('queue:updated', message);
   if (event !== 'queue:updated') io.to('public-queues').emit(event, message);
 });

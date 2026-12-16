@@ -58,17 +58,29 @@ export function DataSync({ children }: { children: ReactNode }) {
     window.addEventListener('offline', offline);
     window.addEventListener('online', online);
     const revisions = new Set<string>();
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    let refreshPrivate = false;
     socket.on('queue:updated', (event) => {
       if (revisions.has(event.revision)) return;
       revisions.add(event.revision);
       if (revisions.size > 500) revisions.delete(revisions.values().next().value!);
-      invalidate();
+      refreshPrivate ||= event.serviceId === ticket?.serviceId;
+      // Bound burst amplification while keeping reconnect recovery immediate.
+      if (refreshTimer) return;
+      refreshTimer = setTimeout(() => {
+        refreshTimer = undefined;
+        void client.invalidateQueries({ queryKey: ['snapshot'] });
+        if (refreshPrivate) void client.invalidateQueries({ queryKey: ['ticket'] });
+        if (user?.id) void client.invalidateQueries({ queryKey: ['history'] });
+        refreshPrivate = false;
+      }, 200);
     });
     return () => {
+      clearTimeout(refreshTimer);
       window.removeEventListener('offline', offline);
       window.removeEventListener('online', online);
       socket.disconnect();
     };
-  }, [client, ticket?.id, user?.id]);
+  }, [client, ticket?.id, ticket?.serviceId, user?.id]);
   return <Connection.Provider value={connected}>{children}</Connection.Provider>;
 }

@@ -112,7 +112,7 @@ export function DataTable<T>({
   rowKey: (row: T) => string;
 }) {
   return (
-    <div className="table-scroll">
+    <div className="table-scroll" role="region" aria-label={`${label} table`} tabIndex={0}>
       <table>
         <caption className="sr-only">{label}</caption>
         <thead>

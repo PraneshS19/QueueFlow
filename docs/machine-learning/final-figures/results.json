@@ -1,0 +1,17 @@
+{
+  "source": "synthetic",
+  "version": "queueflow-d002d93ac503",
+  "heldOutRows": 7145,
+  "selected_model": {
+    "mae": 4.716334848480525,
+    "rmse": 8.119641123342266,
+    "r2": 0.9749087456048594
+  },
+  "full24HourForecast": {
+    "mae": 8.229783950617284,
+    "rmse": 18.65327306918053,
+    "r2": 0.8998373411099578
+  },
+  "forecastTestStart": "2026-03-12",
+  "note": "Full 24-hour activity-day grid differs from the legacy nonzero-cell forecast report. No real operational accuracy or staffing guarantee."
+}

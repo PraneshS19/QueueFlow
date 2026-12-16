@@ -523,6 +523,13 @@ form .error-message {
 .skip-link:focus {
   top: 10px;
 }
+.forecast-scroll {
+  max-height: 480px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+  padding: 3px;
+}
 .customer-intro {
   display: grid;
   grid-template-columns: 1.12fr 1fr;
@@ -3681,7 +3688,7 @@ td {
 }
 .forecast-grid span {
   font-size: 12px;
-  color: #535e77;
+  color: var(--ink);
 }
 
 .customer-intro h1 span,
@@ -4163,6 +4170,17 @@ kbd {
   textarea {
     font-size: 16px;
   }
+  .customer-intro h1 {
+    font-size: clamp(30px, 8.5vw, 37px);
+    line-height: 1.16;
+    margin-bottom: 14px;
+  }
+  .customer-intro {
+    margin-bottom: 20px;
+  }
+  .customer-intro .text-link {
+    display: none;
+  }
   .service-grid {
     gap: 12px;
   }
@@ -4218,5 +4236,62 @@ kbd {
   }
   .sidebar-bottom {
     padding-top: 16px;
+  }
+}
+@media (min-width: 1280px) and (max-height: 1200px) {
+  .public-display {
+    padding: 20px 32px;
+  }
+  .public-display > header {
+    padding-bottom: 14px;
+  }
+  .display-title {
+    margin: 12px 0;
+  }
+  .display-title h1 {
+    font-size: 46px;
+    margin: 6px 0;
+  }
+  .display-title p {
+    margin: 6px 0;
+  }
+  .serving-grid {
+    gap: 14px;
+  }
+  .display-token {
+    padding: 12px 22px;
+  }
+  .display-token > strong {
+    font-size: 64px;
+    line-height: 1.15;
+    letter-spacing: -3px;
+  }
+  .display-token > div {
+    padding-top: 8px;
+    font-size: 18px;
+  }
+  .display-recent {
+    margin-top: 16px;
+  }
+  .display-bottom {
+    margin-top: 16px;
+    gap: 20px;
+  }
+  .display-bottom .panel {
+    padding: 20px;
+  }
+  .display-bottom .qr-panel {
+    padding: 12px;
+  }
+  .upcoming-tokens {
+    margin-top: 12px;
+    gap: 10px;
+  }
+  .upcoming-tokens strong {
+    font-size: 24px;
+  }
+  .public-display > footer {
+    margin-top: 16px;
+    padding-top: 12px;
   }
 }

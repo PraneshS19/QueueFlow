@@ -66,6 +66,8 @@ export interface Snapshot {
 }
 export interface QueueEvent {
   revision: string;
+  /** Epoch milliseconds at server publication, for delivery-latency instrumentation. */
+  publishedAt?: number;
   serviceId: string;
 }
 export type QueueSocketEvent =

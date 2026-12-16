@@ -1,0 +1,11 @@
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: queueflow_demo
+    ports: !override ['127.0.0.1:55433:5432']
+  api:
+    environment:
+      DATABASE_URL: postgresql://queueflow:${POSTGRES_PASSWORD}@postgres:5432/queueflow_demo
+      WEB_ORIGIN: http://127.0.0.1:8082
+  web:
+    ports: !override ['127.0.0.1:8082:80']

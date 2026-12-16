@@ -203,14 +203,13 @@ test('navigation, history pagination, settings, CSV and QR controls remain usabl
   });
   await login(context, 'admin@queueflow.local', env.SEED_ADMIN_PASSWORD!);
   const page = await context.newPage();
-  // Headed Chrome opens a blocking OS print dialog. Verify the print request separately
-  // and render the real authenticated print page to PDF in the same Chrome headlessly.
-  if (process.env.E2E_HEADED === 'true')
-    await page.addInitScript(() => {
-      window.print = () => {
-        (window as typeof window & { printRequested: boolean }).printRequested = true;
-      };
-    });
+  // Capture the print request without an OS dialog or a printToPDF collision;
+  // render the actual authenticated print page in a separate Chrome process.
+  await page.addInitScript(() => {
+    window.print = () => {
+      (window as typeof window & { printRequested: boolean }).printRequested = true;
+    };
+  });
   const settings = (await (await context.request.get('/api/v1/settings')).json()) as {
     name: string;
     timezone: string;
@@ -271,11 +270,15 @@ test('navigation, history pagination, settings, CSV and QR controls remain usabl
       'Asia/Dubai',
     );
     await page.goto('/admin/qr-codes');
+    await page.bringToFront();
     await page.getByRole('button', { name: 'Copy link', exact: true }).first().click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/join/');
+    await expect(page.getByText(/^Link copied for /)).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toContain('/join/');
     await page.getByRole('button', { name: 'Print QR', exact: true }).first().click();
     mkdirSync('.verification', { recursive: true });
-    if (process.env.E2E_HEADED === 'true') {
+    {
       expect(
         await page.evaluate(
           () => (window as typeof window & { printRequested: boolean }).printRequested,
@@ -299,10 +302,6 @@ test('navigation, history pagination, settings, CSV and QR controls remain usabl
       } finally {
         await printBrowser.close();
       }
-    } else {
-      await page.emulateMedia({ media: 'print' });
-      await page.pdf({ path: '.verification/qr-print-audit.pdf', printBackground: true });
-      await page.emulateMedia({ media: 'screen' });
     }
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/admin/predictions');

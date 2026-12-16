@@ -90,10 +90,7 @@ export function ServicesPage() {
               <path d="M3 8Q85-2 177 5" />
             </svg>
           </h1>
-          <p>
-            Skip the line, keep your place. Pick a service and
-            <br className="desktop-break" /> we’ll take care of the waiting.
-          </p>
+          <p>Choose a service to see your estimated wait and join the queue.</p>
           <a className="text-link" href="#service-list">
             Find your service <ArrowDown size={16} />
           </a>

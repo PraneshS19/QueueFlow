@@ -15,3 +15,7 @@ docs/design/audit
 **/.ruff_cache
 .dependency-backup
 **/__pycache__
+
+.demo
+
+.performance/

@@ -70,7 +70,7 @@ export function TeamPage() {
         <Loading />
       ) : (
         <section className="panel">
-          <div className="table-scroll">
+          <div className="table-scroll" role="region" aria-label="Team member records" tabIndex={0}>
             <table>
               <thead>
                 <tr>
