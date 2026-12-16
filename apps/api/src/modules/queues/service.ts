@@ -14,12 +14,44 @@ export function dayKey(timezone: string, date = new Date()) {
   }).format(date);
 }
 async function lockService(tx: Prisma.TransactionClient, id: string) {
-  await tx.$queryRaw`SELECT id FROM "Service" WHERE id=${id} FOR UPDATE`;
-  const service = await tx.service.findUnique({ where: { id }, include: { organisation: true } });
+  const [service] = await tx.$queryRaw<
+    {
+      id: string;
+      organisationId: string;
+      timezone: string;
+      prefix: string;
+      archived: boolean;
+      paused: boolean;
+    }[]
+  >`SELECT s.id, s."organisationId", o.timezone, s.prefix, s.archived, s.paused
+      FROM "Service" s JOIN "Organisation" o ON o.id=s."organisationId"
+      WHERE s.id=${id} FOR UPDATE OF s`;
   if (!service || service.archived) throw new AppError(404, 'Service not found.');
   return service;
 }
+// Requests for the same service would otherwise hold pool slots while all
+// waiting for one row lock. PostgreSQL still locks and validates each join.
+const pendingJoins = new Map<string, Promise<void>>();
 export async function joinQueue(serviceId: string, idempotencyKey: string, guestId: string) {
+  const queuedAt = performance.now();
+  const previous = pendingJoins.get(serviceId) ?? Promise.resolve();
+  const result = previous.then(() => {
+    if (performance.now() - queuedAt > 10000)
+      throw new AppError(503, 'The queue is busy. Please try again.');
+    return allocateTicket(serviceId, idempotencyKey, guestId);
+  });
+  const tail = result.then(
+    () => undefined,
+    () => undefined,
+  );
+  pendingJoins.set(serviceId, tail);
+  void tail.then(() => {
+    if (pendingJoins.get(serviceId) === tail) pendingJoins.delete(serviceId);
+  });
+  return result;
+}
+
+async function allocateTicket(serviceId: string, idempotencyKey: string, guestId: string) {
   const credential = createHmac('sha256', env.SESSION_SECRET)
     .update(`${guestId}:${idempotencyKey}`)
     .digest('base64url');
@@ -35,20 +67,19 @@ export async function joinQueue(serviceId: string, idempotencyKey: string, guest
           throw new AppError(409, 'Request key belongs to another service.');
         return { id: existing.id, credential };
       }
-      const active = await tx.token.findFirst({
-        where: { guestId, status: { in: ['WAITING', 'CALLED', 'SERVING'] } },
-      });
-      if (active) throw new AppError(409, 'You already have an active ticket.');
+      const [availability] = await tx.$queryRaw<
+        { active: boolean; open: boolean; sequence: number }[]
+      >`SELECT
+        EXISTS(SELECT 1 FROM "Token" WHERE "guestId"=${guestId}
+          AND status IN ('WAITING', 'CALLED', 'SERVING')) AS active,
+        EXISTS(SELECT 1 FROM "Counter" WHERE "serviceId"=${serviceId} AND open) AS open,
+        COALESCE((SELECT max(sequence) FROM "Queue" WHERE "serviceId"=${serviceId}), 0) AS sequence`;
+      if (availability!.active) throw new AppError(409, 'You already have an active ticket.');
       if (service.paused)
         throw new AppError(409, 'This service is paused. Your existing place is preserved.');
-      const open = await tx.counter.count({ where: { serviceId, open: true } });
-      if (!open) throw new AppError(409, 'No counters are open for this service.');
-      const day = dayKey(service.organisation.timezone);
-      const lastQueue = await tx.queue.aggregate({
-        where: { serviceId },
-        _max: { sequence: true },
-      });
-      const nextSequence = (lastQueue._max.sequence || 0) + 1;
+      if (!availability!.open) throw new AppError(409, 'No counters are open for this service.');
+      const day = dayKey(service.timezone);
+      const nextSequence = availability!.sequence + 1;
       const queue = await tx.queue.upsert({
         where: { serviceId_day: { serviceId, day } },
         create: { serviceId, day, sequence: nextSequence },

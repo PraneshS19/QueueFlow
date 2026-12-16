@@ -4,6 +4,13 @@ import { env } from '../../config/env.js';
 import { db } from '../../lib/db.js';
 export async function predictTicket(ticket: Ticket, persist = false): Promise<Ticket> {
   if (ticket.status !== 'WAITING') return ticket;
+  const operationalModel = await db.modelVersion.findFirst({
+    where: { active: true, source: 'observed' },
+    select: { id: true },
+  });
+  // Repeated reads already have the capacity estimate. Always capture the
+  // original training features on join, even when the local baseline is used.
+  if (!operationalModel && !persist) return { ...ticket, estimateSource: 'baseline' };
   const now = new Date();
   const token = await db.token.findUnique({
     where: { id: ticket.id },
@@ -72,29 +79,31 @@ export async function predictTicket(ticket: Ticket, persist = false): Promise<Ti
   let source = 'baseline';
   let modelVersionId: string | undefined;
   try {
-    const response = await fetch(`${env.ML_URL}/predict`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Internal-Key': env.ML_INTERNAL_KEY },
-      body: JSON.stringify(features),
-      signal: AbortSignal.timeout(800),
-    });
-    if (response.ok) {
-      const value = z
-        .object({
-          minutes: z.number().min(0).max(1440).nullable(),
-          source: z.string(),
-          version: z.string().nullable().optional(),
-        })
-        .parse(await response.json());
-      if (['baseline', 'unavailable'].includes(value.source)) {
-        minutes = value.minutes;
-        source = value.source;
-      } else if (value.source === 'observed' && value.version && value.minutes !== null) {
-        const version = await db.modelVersion.findUnique({ where: { version: value.version } });
-        if (version?.active && version.source === 'observed') {
-          modelVersionId = version.id;
+    if (operationalModel) {
+      const response = await fetch(`${env.ML_URL}/predict`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Internal-Key': env.ML_INTERNAL_KEY },
+        body: JSON.stringify(features),
+        signal: AbortSignal.timeout(800),
+      });
+      if (response.ok) {
+        const value = z
+          .object({
+            minutes: z.number().min(0).max(1440).nullable(),
+            source: z.string(),
+            version: z.string().nullable().optional(),
+          })
+          .parse(await response.json());
+        if (['baseline', 'unavailable'].includes(value.source)) {
           minutes = value.minutes;
-          source = 'observed';
+          source = value.source;
+        } else if (value.source === 'observed' && value.version && value.minutes !== null) {
+          const version = await db.modelVersion.findUnique({ where: { version: value.version } });
+          if (version?.active && version.source === 'observed') {
+            modelVersionId = version.id;
+            minutes = value.minutes;
+            source = 'observed';
+          }
         }
       }
     }

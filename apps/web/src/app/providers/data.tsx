@@ -26,6 +26,10 @@ export function DataSync({ children }: { children: ReactNode }) {
   const client = useQueryClient();
   const { data: ticket } = useTicket();
   const { data: user } = useUser();
+  const guest = user === null;
+  const userId = user?.id;
+  const ticketId = ticket?.id;
+  const ticketServiceId = ticket?.serviceId;
   const [connected, setConnected] = useState(isDemo);
   useEffect(() => {
     const invalidate = () => {
@@ -43,6 +47,7 @@ export function DataSync({ children }: { children: ReactNode }) {
     }
     const socket: Socket<ServerEvents> = io(import.meta.env.VITE_SOCKET_URL || undefined, {
       withCredentials: true,
+      auth: { queueView: true },
     });
     socket.on('connect', () => {
       setConnected(true);
@@ -64,16 +69,27 @@ export function DataSync({ children }: { children: ReactNode }) {
       if (revisions.has(event.revision)) return;
       revisions.add(event.revision);
       if (revisions.size > 500) revisions.delete(revisions.values().next().value!);
-      refreshPrivate ||= event.serviceId === ticket?.serviceId;
+      refreshPrivate ||= event.serviceId === ticketServiceId;
       // Bound burst amplification while keeping reconnect recovery immediate.
       if (refreshTimer) return;
       refreshTimer = setTimeout(() => {
         refreshTimer = undefined;
         void client.invalidateQueries({ queryKey: ['snapshot'] });
         if (refreshPrivate) void client.invalidateQueries({ queryKey: ['ticket'] });
-        if (user?.id) void client.invalidateQueries({ queryKey: ['history'] });
+        if (userId) void client.invalidateQueries({ queryKey: ['history'] });
         refreshPrivate = false;
       }, 200);
+    });
+    socket.on('queue:view', (event) => {
+      if (guest && event.snapshot) {
+        void client.cancelQueries({ queryKey: ['snapshot'] });
+        client.setQueryData(['snapshot'], event.snapshot);
+      } else {
+        void client.invalidateQueries({ queryKey: ['snapshot'] });
+      }
+      if (ticketServiceId && event.serviceIds.includes(ticketServiceId))
+        void client.invalidateQueries({ queryKey: ['ticket'] });
+      if (userId) void client.invalidateQueries({ queryKey: ['history'] });
     });
     return () => {
       clearTimeout(refreshTimer);
@@ -81,6 +97,6 @@ export function DataSync({ children }: { children: ReactNode }) {
       window.removeEventListener('online', online);
       socket.disconnect();
     };
-  }, [client, ticket?.id, ticket?.serviceId, user?.id]);
+  }, [client, guest, ticketId, ticketServiceId, userId]);
   return <Connection.Provider value={connected}>{children}</Connection.Provider>;
 }

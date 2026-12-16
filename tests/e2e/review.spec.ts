@@ -73,12 +73,44 @@ test('fresh service IDs, stale QR links and 200% mobile text retain keyboard acc
     await mutate(admin.request, '/staff/counters/' + desk + '/open', {});
     opened = true;
     const page = await visitor.newPage();
+    const views: { serviceIds: string[]; snapshot?: { counters: Record<string, unknown>[] } }[] =
+      [];
+    page.on('websocket', (socket) => {
+      socket.on('framereceived', ({ payload }) => {
+        if (typeof payload !== 'string' || !payload.startsWith('42')) return;
+        const [event, value] = JSON.parse(payload.slice(2));
+        if (event === 'queue:view') views.push(value);
+      });
+    });
     await page.goto('/services');
     await expect(page.getByRole('radio', { name: new RegExp(name) })).toHaveAttribute(
       'aria-checked',
       'true',
     );
     await expect(page.locator('.selected-service-caption')).toContainText(name);
+    await expect(page.getByText('Live updates', { exact: true }).first()).toBeVisible();
+    const updatedDescription = 'Updated queue contact details';
+    await mutate(
+      admin.request,
+      '/admin/services/' + id,
+      {
+        name,
+        description: updatedDescription,
+        prefix,
+        averageMinutes: 6,
+        paused: false,
+      },
+      'PUT',
+    );
+    await expect(page.getByText(updatedDescription)).toBeVisible();
+    expect(
+      views.some(
+        (view) =>
+          view.serviceIds.includes(id) &&
+          view.snapshot?.counters.some((counter) => counter.id === desk) &&
+          view.snapshot.counters.every((counter) => !Object.hasOwn(counter, 'ownerId')),
+      ),
+    ).toBe(true);
     await page.goto('/join/no-longer-existing-service');
     const first = page.getByRole('radio').first();
     await expect(first).toHaveAttribute('tabindex', '0');

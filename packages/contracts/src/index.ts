@@ -83,7 +83,14 @@ export type QueueSocketEvent =
   | 'token:missed'
   | 'counter:updated'
   | 'prediction:updated';
-export type ServerEvents = { [event in QueueSocketEvent]: (payload: QueueEvent) => void };
+export interface QueueViewEvent {
+  serviceIds: string[];
+  publishedAt: number;
+  snapshot?: Snapshot;
+}
+export type ServerEvents = { [event in QueueSocketEvent]: (payload: QueueEvent) => void } & {
+  'queue:view': (payload: QueueViewEvent) => void;
+};
 export interface HistoryPage {
   tickets: Ticket[];
   services: Pick<Service, 'id' | 'name'>[];

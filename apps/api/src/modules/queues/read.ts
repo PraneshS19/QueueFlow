@@ -2,6 +2,31 @@ import { estimateWait, type Snapshot, type Ticket, type Overview } from '@queuef
 import { db } from '../../lib/db.js';
 import { hashCredential } from './service.js';
 import { reportingWindow } from '../../lib/reporting.js';
+
+// The public projection is identical for all guests. Keep the private snapshot
+// and ticket off this cache, and discard the entry before publishing a mutation.
+let publicRead: { promise: Promise<Snapshot>; started: number; pending: boolean } | undefined;
+
+export function invalidatePublicSnapshot() {
+  publicRead = undefined;
+}
+
+export function publicSnapshot(): Promise<Snapshot> {
+  if (publicRead && (publicRead.pending || performance.now() - publicRead.started < 250))
+    return publicRead.promise;
+  const entry = { promise: snapshot(), started: performance.now(), pending: true };
+  publicRead = entry;
+  void entry.promise.then(
+    () => {
+      entry.pending = false;
+    },
+    () => {
+      if (publicRead === entry) publicRead = undefined;
+    },
+  );
+  return entry.promise;
+}
+
 export async function snapshot(
   privileged = false,
   organisationId?: string,
@@ -132,12 +157,14 @@ export async function snapshot(
       ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10
       : null;
   const hours = new Map<string, { hour: string; arrivals: number; completed: number }>();
-  const hour = (date: Date) =>
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: org.timezone,
-      hour: '2-digit',
-      hour12: false,
-    }).format(date) + ':00';
+  const formatter = window
+    ? new Intl.DateTimeFormat('en-GB', {
+        timeZone: org.timezone,
+        hour: '2-digit',
+        hour12: false,
+      })
+    : null;
+  const hour = (date: Date) => formatter!.format(date) + ':00';
   for (const t of todayTokens) {
     if (isToday(t.joinedAt)) {
       const key = hour(t.joinedAt);
@@ -195,48 +222,52 @@ function emptyOverview(): Overview {
 }
 export async function currentTicket(id?: string, credential?: string): Promise<Ticket | null> {
   if (!id || !credential) return null;
-  const token = await db.token.findUnique({
-    where: { id },
-    include: {
-      queue: { include: { service: { include: { counters: true } } } },
-      _count: { select: { events: { where: { kind: 'RECALLED' } } } },
-    },
-  });
-  if (!token || token.accessHash !== hashCredential(credential)) return null;
-  const position =
-    token.status === 'WAITING'
-      ? 1 +
-        (await db.token.count({
-          where: {
-            queue: { serviceId: token.queue.serviceId },
-            status: 'WAITING',
-            OR: [
-              { joinedAt: { lt: token.joinedAt } },
-              { joinedAt: token.joinedAt, sequence: { lt: token.sequence } },
-            ],
-          },
-        }))
-      : 0;
-  const service = token.queue.service;
-  const active = service.counters.filter((c) => c.open);
-  const busy = await db.token.count({
-    where: { counterId: { in: active.map((c) => c.id) }, status: { in: ['CALLED', 'SERVING'] } },
-  });
+  // Read the visible ticket and the inputs to its estimate in one statement.
+  // A concurrent queue transition cannot split those reads across snapshots.
+  const [token] = await db.$queryRaw<
+    (Pick<Ticket, 'id' | 'number' | 'serviceId' | 'status' | 'counterId' | 'position'> & {
+      joinedAt: Date;
+      calledAt: Date | null;
+      startedAt: Date | null;
+      completedAt: Date | null;
+      recallCount: number;
+      active: number;
+      busy: number;
+      averageMinutes: number;
+    })[]
+  >`SELECT t.id, t.number, t.status::text AS status, t."counterId",
+      t."joinedAt", t."calledAt", t."startedAt", t."completedAt",
+      q."serviceId", s."averageMinutes",
+      (SELECT count(*)::int FROM "TokenEvent" e
+        WHERE e."tokenId"=t.id AND e.kind='RECALLED') AS "recallCount",
+      CASE WHEN t.status='WAITING' THEN 1 + (
+        SELECT count(*)::int FROM "Token" prior
+        JOIN "Queue" previous ON previous.id=prior."queueId"
+        WHERE previous."serviceId"=q."serviceId" AND prior.status='WAITING'
+          AND (prior."joinedAt", prior.sequence) < (t."joinedAt", t.sequence)
+      ) ELSE 0 END AS position,
+      CASE WHEN t.status='WAITING' THEN (
+        SELECT count(*)::int FROM "Counter" c WHERE c."serviceId"=q."serviceId" AND c.open
+      ) ELSE 0 END AS active,
+      CASE WHEN t.status='WAITING' THEN (
+        SELECT count(*)::int FROM "Counter" c
+        JOIN "Token" busy ON busy."counterId"=c.id AND busy.status IN ('CALLED', 'SERVING')
+        WHERE c."serviceId"=q."serviceId" AND c.open
+      ) ELSE 0 END AS busy
+    FROM "Token" t JOIN "Queue" q ON q.id=t."queueId"
+    JOIN "Service" s ON s.id=q."serviceId"
+    WHERE t.id=${id} AND t."accessHash"=${hashCredential(credential)}`;
+  if (!token) return null;
+  const { active, busy, averageMinutes, ...view } = token;
   return {
-    id: token.id,
-    recallCount: token._count.events,
-    number: token.number,
-    serviceId: service.id,
-    status: token.status,
-    joinedAt: token.joinedAt.toISOString(),
-    calledAt: token.calledAt?.toISOString() || null,
-    startedAt: token.startedAt?.toISOString() || null,
-    completedAt: token.completedAt?.toISOString() || null,
-    counterId: token.counterId,
-    position,
+    ...view,
+    joinedAt: view.joinedAt.toISOString(),
+    calledAt: view.calledAt?.toISOString() || null,
+    startedAt: view.startedAt?.toISOString() || null,
+    completedAt: view.completedAt?.toISOString() || null,
     estimateMinutes:
-      token.status === 'WAITING'
-        ? estimateWait(Math.max(0, position - 1), active.length, busy, service.averageMinutes)
+      view.status === 'WAITING'
+        ? estimateWait(view.position - 1, active, busy, averageMinutes)
         : null,
   };
 }

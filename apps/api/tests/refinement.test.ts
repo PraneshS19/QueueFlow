@@ -250,26 +250,43 @@ describe('independent refinement audit', () => {
       position: 1,
       estimateMinutes: 3,
     };
-    const fetchMock = vi
-      .spyOn(globalThis, 'fetch')
-      .mockResolvedValue(
-        new Response(JSON.stringify({ minutes: 0.1, source: 'observed' }), { status: 200 }),
-      );
-    expect(await predictTicket(ticket)).toMatchObject({
-      estimateMinutes: 3,
-      estimateSource: 'baseline',
-    });
-    fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({ minutes: 0.1, source: 'observed', version: 'unregistered-audit-version' }),
-        { status: 200 },
-      ),
-    );
-    expect(await predictTicket(ticket)).toMatchObject({
-      estimateMinutes: 3,
-      estimateSource: 'baseline',
-    });
-    fetchMock.mockRestore();
+    const fetchMock = vi.spyOn(globalThis, 'fetch');
+    const version = `observed-test-${token.id}`;
+    try {
+      const inactive = await predictTicket(ticket);
+      expect(inactive).toMatchObject({ estimateMinutes: 3, estimateSource: 'baseline' });
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      await db.modelVersion.create({
+        data: {
+          version,
+          name: 'Observed test fixture',
+          source: 'observed',
+          active: true,
+          metrics: {},
+        },
+      });
+      for (const returnedVersion of [undefined, 'unregistered-audit-version', version]) {
+        fetchMock.mockResolvedValueOnce(
+          new Response(
+            JSON.stringify({
+              minutes: 0.1,
+              source: 'observed',
+              version: returnedVersion,
+            }),
+          ),
+        );
+        expect(await predictTicket(ticket)).toMatchObject(
+          returnedVersion === version
+            ? { estimateMinutes: 0.1, estimateSource: 'ml' }
+            : { estimateMinutes: 3, estimateSource: 'baseline' },
+        );
+      }
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    } finally {
+      fetchMock.mockRestore();
+      await db.modelVersion.deleteMany({ where: { version } });
+    }
   });
   it('prevents concurrent administrator deactivation from orphaning the organisation', async () => {
     await Promise.all(

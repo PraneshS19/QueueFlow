@@ -22,7 +22,12 @@ import {
 import { authRouter } from './modules/auth/routes.js';
 import { adminRouter } from './modules/admin/routes.js';
 import { predictTicket } from './modules/predictions/service.js';
-import { snapshot, currentTicket } from './modules/queues/read.js';
+import {
+  snapshot,
+  currentTicket,
+  publicSnapshot,
+  invalidatePublicSnapshot,
+} from './modules/queues/read.js';
 import { cancelTicket, counterAction, joinQueue, tokenAction } from './modules/queues/service.js';
 export const app = express();
 app.disable('x-powered-by');
@@ -96,15 +101,15 @@ app.use(
   }),
 );
 app.use(csrfProtection);
-app.set('publish', () => {});
+app.set('publish', invalidatePublicSnapshot);
 app.use('/api/v1/auth', authRouter);
 app.get('/api/v1/settings', async (_req, res) => {
   const settings = await db.organisation.findFirst({ select: { name: true, timezone: true } });
   res.json(settings || { name: 'Service centre', timezone: 'UTC' });
 });
-app.get('/api/v1/services', async (_req, res) => res.json((await snapshot()).services));
+app.get('/api/v1/services', async (_req, res) => res.json((await publicSnapshot()).services));
 app.get('/api/v1/services/:id/status', async (req, res) => {
-  const s = (await snapshot()).services.find((s) => s.id === req.params.id);
+  const s = (await publicSnapshot()).services.find((s) => s.id === req.params.id);
   if (!s) throw new AppError(404, 'Service not found.');
   res.json(s);
 });
@@ -112,7 +117,7 @@ app.get('/api/v1/snapshot', async (req, res) => {
   const user = req.session.userId
     ? await db.user.findUnique({ where: { id: req.session.userId } })
     : null;
-  res.json(await snapshot(!!user?.active, user?.active ? user.organisationId : undefined));
+  res.json(user?.active ? await snapshot(true, user.organisationId) : await publicSnapshot());
 });
 app.get('/api/v1/tickets/current', async (req, res) => {
   const ticket = await currentTicket(req.session.ticketId, req.session.ticketCredential);
