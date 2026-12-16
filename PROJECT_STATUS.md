@@ -1,4 +1,10 @@
-# QueueFlow — local release verified
+# QueueFlow project status
+
+## Performance follow-up
+
+On `codex/performance-optimisation`, the same local burst workload passes the proposed API and Socket.IO P95 targets at up to 100 customers across two runs. A 15-minute run with 50 customers also passed all latency and error gates. The application changes at `44c93fd` passed TypeScript, Python, both Chrome suites, static checks and the production build. The 250-client case still fails its API latency and zero-error gates. [Benchmarks, pilot recommendation and regression results](docs/performance/optimisation-report.md).
+
+## Original release milestone
 
 Finalised 16 December 2026 (Asia/Kolkata). Branch: `codex/final-release-preparation`. Verified application source: `6875ab57cf127d079337c1654b0726232a99677d`; handover documentation follows in a separate commit. Baseline `da67002` and all earlier implementation/review commits are preserved. The original Desktop review ZIP is unchanged and is not the latest release evidence.
 
@@ -49,7 +55,7 @@ Finalised 16 December 2026 (Asia/Kolkata). Branch: `codex/final-release-preparat
 
 ## Remaining external and capacity gates
 
-At 250 clients, API P95 is 9,998.99 ms and event-handler P95 9,433.75 ms. This bounded protocol pass is not acceptable evidence of universal campus responsiveness or a sustained-load SLA. Agree latency/error targets and a pilot envelope, then validate the chosen infrastructure and actual campus NAT behavior. The archived amplified-CSRF failure remains available; the corrected worker matches the application's cached session behavior.
+The original release recorded 9,998.99 ms API P95 and 9,433.75 ms event-handler P95 at 250 clients. Use the newer performance follow-up for capacity decisions. An approved pilot still needs verification with the chosen infrastructure and actual campus NAT behaviour. The archived amplified-CSRF failure remains available for comparison.
 
 Headed Windows Chrome reproduced empty clipboard reads on a focused blank page; headless Chrome passed the same assertion. Actual headed CSV saving passed before that check. The content assertion was retained. Print invocation and real authenticated PDF are tested separately; native printing is not claimed. Native computer-use window binding also failed after recovery, so native tab zoom was verified through a disposable Chrome profile and actual tab API instead.
 

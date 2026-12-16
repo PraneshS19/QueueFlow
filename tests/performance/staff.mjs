@@ -76,7 +76,7 @@ if (process.argv[2] === 'setup') {
         }),
       );
     }
-    await delay(1500);
+    await delay(Number(process.env.LOAD_WORKER_INTERVAL_MS || 1500));
   }
   writeFileSync(
     `.performance/staff-${process.env.CUSTOMERS || 'latest'}.json`,

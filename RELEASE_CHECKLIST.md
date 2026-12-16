@@ -2,6 +2,20 @@
 
 This is a local engineering release assessment, not authorisation to deploy. Final counts are in [structured results](docs/testing/release-results.json).
 
+## Performance follow-up
+
+Current evidence is in the [performance optimisation report](docs/performance/optimisation-report.md).
+
+- [x] Reproduce the original 10/50/100/250 workload, repeat all four matched burst levels and retain measured failures.
+- [x] Profile matched database copies with endpoint, pool, lock, session, inference and generator timings.
+- [x] Verify two 100-client bursts below both provisional P95 targets with zero unexpected and staff-worker errors.
+- [x] Sustain 50 customer VUs for 15 minutes with 2,919/2,919 checks, 158.9 ms API P95, 913 ms passive Socket.IO P95 and zero unexpected HTTP or staff-worker errors.
+- [x] Verify all 28 isolated database cases for FIFO, duplicate display numbers, duplicate guest and desk assignments, duplicate call events, overlapping desk sessions and inactive synthetic models.
+- [x] Pass 26 TypeScript, 19 Python and 13 desktop Chrome scenarios across the real and preview stacks. Verify the rebuilt local Docker services are healthy. [Follow-up regression results](docs/testing/optimisation-regression.json).
+- [ ] Meet both proposed latency targets with zero errors at 250 simultaneous customers. Both optimised runs exceeded 1,000 ms API P95 and produced shared-IP HTTP 429s.
+
+## Original release verification
+
 - [x] Preserve original Git history and operational data; work on `codex/final-release-preparation`.
 - [x] Recheck the independent-review fixes against a fresh disposable PostgreSQL database.
 - [x] All 26 TypeScript tests pass under database defaults UTC and Asia/Kolkata.
@@ -23,7 +37,7 @@ Final source verification, browser statistics, fresh Python-environment results,
 
 ## Gates before an operational campus release
 
-- [ ] Agree a campus latency/error budget and pilot envelope; resolve the measured ~10-second API P95 at 250 or validate an approved lower attendance limit. Retain the earlier amplified-CSRF stress failure separately.
+- [ ] Approve a pilot envelope, then verify the latency and error budget with actual hosting, campus NAT and a second-machine load generator. The 250-client gate remains open.
 - [ ] Authorise provider accounts, hosting costs, hostnames and public repository publication/deployment.
 - [ ] Verify actual hosted HTTPS, session cookie rotation, CSRF, proxy headers, WSS upgrades/reconnection and backups/restoration.
 - [ ] Configure monitoring, alerts, operating ownership, retention and recovery objectives.

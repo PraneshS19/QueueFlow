@@ -1,6 +1,8 @@
 # QueueFlow final engineering assessment
 
-Assessment date: 16 December 2026. Scope: the existing college MVP, one organisation and one persistent API process. Branch: `codex/final-release-preparation`; the independent-review baseline is `da67002`. Verified source commit: `6875ab57cf127d079337c1654b0726232a99677d`. This handover documentation is committed afterward; application source remains at that tested revision.
+Assessment date: 16 December 2026. Scope: the existing college MVP, one organisation and one persistent API process. The original release assessment below covers source `6875ab57cf127d079337c1654b0726232a99677d` and its handover `ab9c5f8` on `codex/final-release-preparation`. The independent-review baseline is `da67002`.
+
+The performance follow-up on `codex/performance-optimisation` verified **100 customers in two local bursts** within the provisional 1,000 ms API and 2,000 ms Socket.IO P95 targets with zero unexpected errors. The **50-customer 15-minute pilot workload** passed 2,919/2,919 checks at 158.9 ms API P95 and 913 ms passive delivery P95. At 250 customers the paired API P95 improved from 10,874.1 to 2,245.6 ms and passive delivery reached 1,609.0 ms. The 939 HTTP 429s and two staff-worker errors keep that test outside the release envelope. See the current [performance assessment and pilot gate](docs/performance/optimisation-report.md).
 
 **Readiness: local demonstration and deployment preparation, with explicit campus-release gates.** The application has transactional queues, recoverable private tickets, staff-owned counters, recorded administration/analytics, a public display and safe inference fallback. No public infrastructure has been created, no remote push or purchase has occurred, and synthetic ML remains inactive. The measured 250-client tail latency prevents an unconditional production-capacity sign-off.
 
@@ -14,7 +16,7 @@ Fresh PostgreSQL reporting/regression runs passed 26/26 TypeScript tests under e
 
 The source-only clean installation passed fresh `npm ci`, automatic Prisma generation, database startup/migrations/development provisioning, strict typechecking, all 26 tests, production builds, four-service Docker startup and real SPA/API/readiness/service requests. Its own random credentials, database, ports and volumes are separate from the original application. [Procedure](docs/testing/clean-install.md).
 
-## Performance and correctness
+## Historical release performance and correctness
 
 The final k6 matrix uses cached CSRF and login token rotation, matching the application's session client. All assertions pass at 10, 50, 100 and 250 clients with zero unexpected customer HTTP errors and zero staff-worker errors. At 250, API P95 is 9,998.99 ms and P99 10,483.19 ms; event-handler P95 is 9,433.75 ms. A functional pass does not meet an assumed latency or sustained-campus target.
 

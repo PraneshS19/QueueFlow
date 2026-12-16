@@ -1,0 +1,8 @@
+services:
+  api:
+    image: ${QF_PROFILE_IMAGE:-queueflow-performance-api:latest}
+    environment:
+      NODE_OPTIONS: --import=/app/queueflow-profile.mjs
+      DATABASE_URL: postgresql://queueflow:${POSTGRES_PASSWORD}@postgres:5432/${QF_PROFILE_DATABASE:-queueflow_performance}
+    volumes:
+      - ./tests/performance/profile.mjs:/app/queueflow-profile.mjs:ro

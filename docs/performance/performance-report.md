@@ -1,5 +1,7 @@
 # QueueFlow operational load report
 
+This report records the pre-optimisation release. See the [performance optimisation report](optimisation-report.md) for the paired measurements and current capacity gates.
+
 Final workload checked 16 December 2026. All traffic targeted the project-owned local `queueflow-performance` stack. This is bounded operational stress evidence, not a campus throughput certification or an availability SLA.
 
 ## Method and environment

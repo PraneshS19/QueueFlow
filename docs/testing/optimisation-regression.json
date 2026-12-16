@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "44c93fd",
+  "dateLocal": "2026-12-16",
+  "database": "Disposable PostgreSQL 17.12",
+  "browser": "Desktop Chrome 159.0.8154.59, headless",
+  "checks": [
+    { "name": "TypeScript strict typecheck", "exitCode": 0, "elapsedSeconds": 10.081 },
+    { "name": "ESLint", "exitCode": 0, "elapsedSeconds": 4.616 },
+    {
+      "name": "TypeScript and PostgreSQL regression",
+      "exitCode": 0,
+      "passed": 26,
+      "filesPassed": 6,
+      "elapsedSeconds": 14.81
+    },
+    { "name": "Production builds", "exitCode": 0, "elapsedSeconds": 13.892 },
+    { "name": "Python regression", "exitCode": 0, "passed": 19, "elapsedSeconds": 38.327 },
+    { "name": "Ruff format check", "exitCode": 0, "elapsedSeconds": 0.253 },
+    { "name": "Python dependency compatibility", "exitCode": 0, "elapsedSeconds": 3.804 },
+    {
+      "name": "Clean-stack Docker rebuild and health",
+      "exitCode": 0,
+      "servicesHealthy": 4,
+      "elapsedSeconds": 56.802
+    },
+    {
+      "name": "Real-stack Chrome",
+      "exitCode": 0,
+      "passed": 7,
+      "elapsedSeconds": 102.141
+    },
+    {
+      "name": "Preview Chrome",
+      "exitCode": 0,
+      "passed": 6,
+      "elapsedSeconds": 23.78
+    }
+  ]
+}

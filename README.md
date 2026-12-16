@@ -147,7 +147,7 @@ Mock mode is isolated behind a gateway and always labelled. Root setup defaults 
 
 ## Verification and research evidence
 
-[Current test evidence](docs/testing/release-results.json), [testing guide](docs/testing.md), [source-only clean installation](docs/testing/clean-install.md), [measured load results](docs/performance/performance-report.md), [ML final report and ten figures](docs/machine-learning/final-report.md), [executed notebook](services/ml/notebooks/queueflow-workflow.ipynb), [model card](docs/machine-learning/model-card.md), and [offline retraining/shadow evaluation](docs/machine-learning/retraining-guide.md).
+[Release test evidence](docs/testing/release-results.json), [testing guide](docs/testing.md), [source-only clean installation](docs/testing/clean-install.md), [performance optimisation and capacity gates](docs/performance/optimisation-report.md), [ML final report and ten figures](docs/machine-learning/final-report.md), [executed notebook](services/ml/notebooks/queueflow-workflow.ipynb), [model card](docs/machine-learning/model-card.md), and [offline retraining/shadow evaluation](docs/machine-learning/retraining-guide.md).
 
 The synthetic random forest held-out MAE is 4.7163 minutes, compared with 8.8138 for the baseline. It was selected on validation MAE, with a purged chronological split. Synthetic data cannot establish real-world accuracy; deployment starts with the mathematical baseline. Future observed evaluation remains offline until independently validated and explicitly promoted.
 
