@@ -1,5 +1,7 @@
 # Visual walkthrough
 
+Final release walkthrough: [the isolated fictional college matrix](audit/release-demo/README.md), with actual database-backed history, compact mobile selection and bounded keyboard-scrollable forecasts. [Actual 200% Chrome zoom](release/services-browser-zoom-200.png) is separate from the historical text-scaling evidence below.
+
 Latest independent-review evidence: [66 clean production captures](audit/review-fixes-clean/README.md), [recall reminder on mobile](review-fixes/ticket-recall-390.png) and [200% text](review-fixes/services-390-text-200.png). These supersede the older representative images below for the updated chooser, cohort labels and full-name analytics tables.
 
 The refinement review adds [69 responsive captures and a page-by-page audit](audit/README.md). Review the updated [administrator overview](audit/after/admin-1440.png), [staff workspace](audit/after/staff-1440.png), [mobile ML comparison](audit/after/admin-predictions-390.png) and [settings](audit/after/admin-settings-390.png). These captures use the real local backend; wide data tables retain internal horizontal scrolling on phones.

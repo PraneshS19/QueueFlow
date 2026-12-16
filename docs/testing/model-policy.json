@@ -1,0 +1,35 @@
+{
+  "syntheticActive": false,
+  "results": [
+    {
+      "environment": "original-local",
+      "registry": [
+        {
+          "source": "synthetic",
+          "active": false,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "environment": "fictional-demo",
+      "registry": [
+        {
+          "source": "synthetic",
+          "active": false,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "environment": "clean-install",
+      "registry": [
+        {
+          "source": "synthetic",
+          "active": false,
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

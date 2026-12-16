@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="810" viewBox="0 0 1540 810" role="img" aria-label="QueueFlow architecture — local reference deployment"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#6446c8"/></marker></defs><rect width="100%" height="100%" fill="#f5f7fc"/><style>text{font-family:Arial,sans-serif;fill:#20243b}.title{font-size:30px;font-weight:bold}.head{font-size:19px;font-weight:bold}.body{font-size:15px}.small{font-size:13px}</style>
+<text x="50" y="48" class="title">QueueFlow architecture — local reference deployment</text>
+<rect x="50" y="150" width="280" height="145" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="68" y="180" class="head">React / Vite</text>
+<text x="68" y="208" class="body">Customer, staff, administrator</text>
+<text x="68" y="231" class="body">Public queue display</text>
+<text x="68" y="254" class="body">Typed API gateway</text>
+<rect x="440" y="150" width="300" height="145" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="458" y="180" class="head">Express + Socket.IO</text>
+<text x="458" y="208" class="body">Sessions, CSRF, roles, ownership</text>
+<text x="458" y="231" class="body">Atomic FIFO + recorded analytics</text>
+<text x="458" y="254" class="body">Private REST / public invalidations</text>
+<rect x="850" y="150" width="250" height="145" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="868" y="180" class="head">Prisma / PostgreSQL</text>
+<text x="868" y="208" class="body">Transactions + row locks</text>
+<text x="868" y="231" class="body">Persistent queues and sessions</text>
+<text x="868" y="254" class="body">Events, predictions, registry</text>
+<rect x="440" y="420" width="300" height="145" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="458" y="450" class="head">Private Flask service</text>
+<text x="458" y="478" class="body">Bounded internal inference</text>
+<text x="458" y="501" class="body">Deadline + mathematical fallback</text>
+<text x="458" y="524" class="body">Observed-version trust gate</text>
+<rect x="850" y="420" width="250" height="145" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="868" y="450" class="head">Versioned pipeline</text>
+<text x="868" y="478" class="body">Trusted joblib artifacts</text>
+<text x="868" y="501" class="body">Registry-controlled activation</text>
+<text x="868" y="524" class="body">Synthetic models inactive</text>
+<rect x="1210" y="420" width="280" height="145" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="1228" y="450" class="head">Offline training</text>
+<text x="1228" y="478" class="body">Causal simulator / real export</text>
+<text x="1228" y="501" class="body">Chronological model comparison</text>
+<text x="1228" y="524" class="body">Evaluation reports and charts</text>
+<polyline points="330,200 440,200" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="335" y="125" class="small">REST + session cookie</text>
+<polyline points="440,250 330,250" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="335" y="325" class="small">Socket.IO invalidation</text>
+<polyline points="740,220 850,220" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="747" y="200" class="small">Database access</text>
+<polyline points="590,295 590,420" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="360" class="small">Internal HTTP + deadline</text>
+<polyline points="740,490 850,490" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="748" y="475" class="small">Load pipeline</text>
+<polyline points="1210,490 1100,490" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1105" y="475" class="small">Trusted artifact</text>
+<polyline points="1100,220 1350,220 1350,420" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1150" y="200" class="small">Deidentified export</text>
+<text x="50" y="650" class="body">Local reference: Nginx proxies same-origin REST and WebSockets; API and Flask ports are private.</text>
+<text x="50" y="685" class="body">Hosted target: Vercel SPA / REST rewrite, Render API + private ML, Neon PostgreSQL. No public deployment performed.</text>
+<text x="50" y="720" class="body">Operational mode: mathematical baseline. Synthetic evaluation is not real-world accuracy.</text>
+<text x="50" y="765" class="small">Supplementary rendered summary. Full architecture, sequences and release boundaries: docs/architecture/overview.md.</text>
+</svg>

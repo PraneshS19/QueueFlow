@@ -1,0 +1,8 @@
+{
+  "source": "isolated_load",
+  "tickets": 1179,
+  "fifoViolations": 0,
+  "duplicateActiveDesks": 0,
+  "duplicateDisplayNumbers": 0,
+  "overlappingDeskSessions": 0
+}

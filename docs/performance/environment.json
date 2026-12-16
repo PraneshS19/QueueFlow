@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-12-15T19:27:13Z",
+  "note": "Docker project isolation is not dedicated hardware; other local containers may contend. Host identifiers/network addresses are intentionally omitted.",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "architecture": "x64",
+    "logicalCPUs": 12,
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "totalMemoryBytes": 16858472448,
+    "node": "v24.11.0"
+  },
+  "docker": {
+    "cpus": 12,
+    "memoryBytes": 2057371648,
+    "serverVersion": "29.10.1",
+    "osType": "linux",
+    "architecture": "x86_64"
+  }
+}

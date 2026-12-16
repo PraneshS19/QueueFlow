@@ -1,5 +1,9 @@
 # Verification
 
+Final release evidence is in [release-results.json](testing/release-results.json), [sequential final checks](testing/final-checks.json), [clean installation](testing/clean-install.md), [operational load](performance/performance-report.md) and the [release checklist](../RELEASE_CHECKLIST.md). These supersede older suite counts below. The final cached-CSRF matrix passes functional/error checks at all four levels, but 250-client API P95 is about 10 seconds. The earlier amplified-CSRF failure is retained separately; expected 409 queue races are distinguished from 429/transport errors.
+
+The QR clipboard assertion now waits for asynchronous copy completion without changing its expected content. Headed Windows Chrome reproduced empty clipboard reads even on a focused blank page; headless Chrome round-tripped the same text. Retain the headed limitation separately from the final full-suite mode. Both modes verify the print request and generate a real authenticated PDF in a separate Chrome process to avoid printToPDF collisions. No API response is mocked by this harness adjustment.
+
 ## Refinement coverage
 
 The expanded TypeScript suite contains 25 tests, including calendar/DST reporting, clipped counter utilisation reconciled to database fixtures, high-water token sequences, twelve simultaneous guests with two distinct staff owners, administrator deactivation races, versioned ML trust, readiness failures, private cache policy and CSV formula neutralisation.

@@ -1,5 +1,7 @@
 # REST and realtime contract
 
+Public queue invalidations may include `publishedAt`, a Unix-epoch millisecond timestamp used for delivery measurements. It contains no private ticket or customer data. Clients continue to fetch authoritative REST state; publication time is not a replacement for queue revisions or transaction ordering.
+
 The machine-readable contract is [OpenAPI 3.1](openapi.json), served at `/api/v1/openapi.json`. It includes resource schemas, nullable private-ticket/user responses, the two pagination shapes, input schemas, cookie security, CSRF/idempotency headers and standard error statuses. `apps/api/src/lib/api-schemas.ts` provides the response definitions; integration tests validate real snapshot and analytics results against them.
 
 All routes below are relative to `/api/v1`. Session/queue responses use `Cache-Control: no-store`; entity tags are disabled. Dates are UTC ISO 8601 instants unless a field explicitly represents a local calendar date/hour.

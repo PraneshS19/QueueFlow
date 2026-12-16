@@ -1,5 +1,7 @@
 # Production readiness review
 
+Latest assessment: [final release report](../FINAL_REPORT.md), [measured operational load](performance/performance-report.md), [current hosting budgets](deployment/cost-options.md), and [release checklist](../RELEASE_CHECKLIST.md). These supersede earlier test counts and the earlier unmeasured-capacity sign-off below. The final client-matched 250-client workload passes functional checks but has about 10-second API P95; earlier amplified-CSRF failures remain archived. Broad campus rollout remains gated. This document retains the dated refinement findings as historical evidence.
+
 Review date: 15 December 2026. Scope: the existing single-organisation college MVP. The initial Git commit and working data are preserved. No public infrastructure, account, purchase or remote Git push is authorised by this review.
 
 **Local sign-off: refinement verified; prepared for an authorised hosted release.** Twenty-five TypeScript tests, fifteen Python tests, five real-API browser tests and six isolated preview tests pass. Typecheck, ESLint, Ruff, dependency checks and production builds pass. Actual API/PostgreSQL restart persistence and deadline-bounded ML outage fallback pass. The responsive matrix records 69 captures. This sign-off applies to the tested local single-instance application; the external release gates below remain open.

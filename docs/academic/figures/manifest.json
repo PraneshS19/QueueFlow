@@ -1,0 +1,60 @@
+{
+  "renderer": "Mermaid 12.4.1",
+  "applicationDependency": false,
+  "diagrams": [
+    {
+      "title": "Use cases",
+      "file": "use-cases",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "Domain class diagram",
+      "file": "domain-class-diagram",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "ER diagram",
+      "file": "er-diagram",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "Activity diagram",
+      "file": "activity-diagram",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "Sequence diagram",
+      "file": "sequence-diagram",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "Data flow level 0",
+      "file": "data-flow-level-0",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "Data flow level 1",
+      "file": "data-flow-level-1",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "Deployment diagram",
+      "file": "deployment-diagram",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "title": "ML pipeline diagram",
+      "file": "ml-pipeline-diagram",
+      "parsed": true,
+      "rendered": true
+    }
+  ]
+}

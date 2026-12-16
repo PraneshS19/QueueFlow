@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "frontendPort": 5175,
+  "apiPort": 4002,
+  "databasePort": 55435,
+  "apiProxyReady": true,
+  "servicesRead": true
+}

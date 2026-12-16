@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "service": "Fee payments",
+  "positionAtJoin": 1,
+  "estimateAtJoin": 1,
+  "calledNextOwnTicket": true,
+  "recallCount": 1,
+  "finalStatus": "COMPLETED",
+  "completedBefore": 1,
+  "completedAfter": 2,
+  "completionDelta": 1
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "environment": "queueflow",
+    "service": "postgres",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow",
+    "service": "api",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow",
+    "service": "web",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow",
+    "service": "ml",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-demo",
+    "service": "postgres",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-demo",
+    "service": "api",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-demo",
+    "service": "web",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-demo",
+    "service": "ml",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-clean-install",
+    "service": "postgres",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-clean-install",
+    "service": "api",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-clean-install",
+    "service": "web",
+    "health": "healthy"
+  },
+  {
+    "environment": "queueflow-clean-install",
+    "service": "ml",
+    "health": "healthy"
+  }
+]

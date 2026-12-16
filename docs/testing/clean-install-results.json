@@ -1,0 +1,37 @@
+[
+  {
+    "step": "npm-ci",
+    "exitCode": 0,
+    "durationSeconds": 277.891
+  },
+  {
+    "step": "setup",
+    "exitCode": 0,
+    "durationSeconds": 59.934
+  },
+  {
+    "step": "typecheck",
+    "exitCode": 0,
+    "durationSeconds": 114.168
+  },
+  {
+    "step": "tests",
+    "exitCode": 0,
+    "durationSeconds": 45.54
+  },
+  {
+    "step": "production-build",
+    "exitCode": 0,
+    "durationSeconds": 63.966
+  },
+  {
+    "step": "docker-services",
+    "exitCode": 0,
+    "durationSeconds": 29.39
+  },
+  {
+    "step": "readiness",
+    "exitCode": 0,
+    "durationSeconds": 0.399
+  }
+]

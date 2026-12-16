@@ -1,0 +1,7 @@
+{
+  "scannedTextFiles": 220,
+  "localSecretMatches": [],
+  "sensitiveFilenames": [],
+  "invalidUtf8Files": [],
+  "scope": "Git-visible source and documentation; ignored credentials, traces, raw datasets and caches excluded"
+}

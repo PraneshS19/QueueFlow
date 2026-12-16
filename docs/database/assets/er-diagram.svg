@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="1840" viewBox="0 0 1530 1840" role="img" aria-label="QueueFlow database — entity relationship diagram"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#6446c8"/></marker></defs><rect width="100%" height="100%" fill="#f5f7fc"/><style>text{font-family:Arial,sans-serif;fill:#20243b}.title{font-size:30px;font-weight:bold}.head{font-size:19px;font-weight:bold}.body{font-size:15px}.small{font-size:13px}</style>
+<text x="50" y="48" class="title">QueueFlow database — entity relationship diagram</text>
+<text x="50" y="85" class="body">Schema fields only: no customer records, password hashes, session data or credentials are included.</text>
+<polyline points="750,254 750,390" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="765" y="320" class="small">1 : many offers</text>
+<polyline points="550,200 250,200 250,390" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="280" y="183" class="small">1 : many employs</text>
+<polyline points="550,560 505,560 505,680 250,680 250,720" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="290" y="660" class="small">1 : many contains</text>
+<polyline points="750,593 750,720" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="765" y="675" class="small">1 : many partitions</text>
+<polyline points="750,877 750,1040" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="765" y="970" class="small">1 : many issues</text>
+<polyline points="450,790 505,790 505,1150 550,1150" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="280" y="1020" class="small">optional : many serves</text>
+<polyline points="250,900 250,1100" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="270" y="1060" class="small">1 : many records</text>
+<polyline points="50,500 20,500 20,1150 50,1150" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="35" y="985" class="small">1 : many operates</text>
+<polyline points="750,1450 750,1560" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="765" y="1520" class="small">1 : many audits</text>
+<polyline points="950,1200 1050,1200" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="955" y="1080" class="small">1 : many captures</text>
+<polyline points="1250,570 1250,610 1495,610 1495,1230 1450,1230" fill="none" stroke="#6446c8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1285" y="1010" class="small">optional : many explains</text>
+<rect x="550" y="120" width="400" height="134" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="568" y="150" class="head">Organisation</text>
+<text x="568" y="178" class="body">string id PK</text>
+<text x="568" y="201" class="body">string name</text>
+<text x="568" y="224" class="body">string timezone</text>
+<rect x="50" y="390" width="400" height="203" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="68" y="420" class="head">User</text>
+<text x="68" y="448" class="body">string id PK</text>
+<text x="68" y="471" class="body">string organisationId FK</text>
+<text x="68" y="494" class="body">string email UK</text>
+<text x="68" y="517" class="body">string passwordHash</text>
+<text x="68" y="540" class="body">Role role</text>
+<text x="68" y="563" class="body">boolean active</text>
+<rect x="550" y="390" width="400" height="203" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="568" y="420" class="head">Service</text>
+<text x="568" y="448" class="body">string id PK</text>
+<text x="568" y="471" class="body">string organisationId FK</text>
+<text x="568" y="494" class="body">string prefix</text>
+<text x="568" y="517" class="body">float averageMinutes</text>
+<text x="568" y="540" class="body">boolean paused</text>
+<text x="568" y="563" class="body">boolean archived</text>
+<rect x="1050" y="390" width="400" height="180" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="1068" y="420" class="head">ModelVersion</text>
+<text x="1068" y="448" class="body">string id PK</text>
+<text x="1068" y="471" class="body">string version UK</text>
+<text x="1068" y="494" class="body">string source</text>
+<text x="1068" y="517" class="body">json metrics</text>
+<text x="1068" y="540" class="body">boolean active</text>
+<rect x="50" y="720" width="400" height="180" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="68" y="750" class="head">Counter</text>
+<text x="68" y="778" class="body">string id PK</text>
+<text x="68" y="801" class="body">string serviceId FK</text>
+<text x="68" y="824" class="body">string name</text>
+<text x="68" y="847" class="body">boolean open</text>
+<text x="68" y="870" class="body">string ownerId</text>
+<rect x="550" y="720" width="400" height="157" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="568" y="750" class="head">Queue</text>
+<text x="568" y="778" class="body">string id PK</text>
+<text x="568" y="801" class="body">string serviceId FK</text>
+<text x="568" y="824" class="body">string day</text>
+<text x="568" y="847" class="body">int sequence</text>
+<rect x="1050" y="720" width="400" height="134" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="1068" y="750" class="head">Session</text>
+<text x="1068" y="778" class="body">varchar sid PK</text>
+<text x="1068" y="801" class="body">json sess</text>
+<text x="1068" y="824" class="body">timestamp expire</text>
+<rect x="50" y="1100" width="400" height="180" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="68" y="1130" class="head">CounterSession</text>
+<text x="68" y="1158" class="body">string id PK</text>
+<text x="68" y="1181" class="body">string counterId FK</text>
+<text x="68" y="1204" class="body">string userId FK</text>
+<text x="68" y="1227" class="body">timestamptz openedAt</text>
+<text x="68" y="1250" class="body">timestamptz closedAt</text>
+<rect x="550" y="1040" width="400" height="410" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="568" y="1070" class="head">Token</text>
+<text x="568" y="1098" class="body">string id PK</text>
+<text x="568" y="1121" class="body">string queueId FK</text>
+<text x="568" y="1144" class="body">string counterId FK</text>
+<text x="568" y="1167" class="body">int sequence</text>
+<text x="568" y="1190" class="body">string number</text>
+<text x="568" y="1213" class="body">string accessHash UK</text>
+<text x="568" y="1236" class="body">string guestId</text>
+<text x="568" y="1259" class="body">string idempotencyKey UK</text>
+<text x="568" y="1282" class="body">TokenStatus status</text>
+<text x="568" y="1305" class="body">timestamptz joinedAt</text>
+<text x="568" y="1328" class="body">timestamptz calledAt</text>
+<text x="568" y="1351" class="body">timestamptz startedAt</text>
+<text x="568" y="1374" class="body">timestamptz completedAt</text>
+<text x="568" y="1397" class="body">timestamptz cancelledAt</text>
+<text x="568" y="1420" class="body">timestamptz noShowAt</text>
+<rect x="1050" y="1100" width="400" height="226" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="1068" y="1130" class="head">Prediction</text>
+<text x="1068" y="1158" class="body">string id PK</text>
+<text x="1068" y="1181" class="body">string tokenId FK</text>
+<text x="1068" y="1204" class="body">string modelVersionId FK</text>
+<text x="1068" y="1227" class="body">string source</text>
+<text x="1068" y="1250" class="body">float minutes</text>
+<text x="1068" y="1273" class="body">json features</text>
+<text x="1068" y="1296" class="body">timestamptz createdAt</text>
+<rect x="550" y="1560" width="400" height="180" rx="12" fill="white" stroke="#c5bbeb" stroke-width="2"/>
+<text x="568" y="1590" class="head">TokenEvent</text>
+<text x="568" y="1618" class="body">string id PK</text>
+<text x="568" y="1641" class="body">string tokenId FK</text>
+<text x="568" y="1664" class="body">string kind</text>
+<text x="568" y="1687" class="body">string actorId</text>
+<text x="568" y="1710" class="body">timestamptz createdAt</text>
+<text x="50" y="1755" class="body">Counter.ownerId and TokenEvent.actorId are application-validated identity references, not declared Prisma relations.</text>
+<text x="50" y="1785" class="body">Session is independent; authentication revalidates the stored identity on protected requests.</text>
+<text x="50" y="1815" class="small">Exact cardinalities, constraints and annotations: docs/database/er-diagram.md and apps/api/prisma/schema.prisma.</text>
+</svg>

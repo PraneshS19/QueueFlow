@@ -1,36 +1,58 @@
-# QueueFlow — independent review fixes complete
+# QueueFlow — local release verified
 
-Finalised 16 December 2026 (Asia/Kolkata). Branch: codex/review-fixes; baseline: 64eb6c6. Original source history, data, design identity and Desktop review ZIP are preserved. See docs/reviews/review-fixes.md for the independent change decisions, exact results and limitations.
+Finalised 16 December 2026 (Asia/Kolkata). Branch: `codex/final-release-preparation`. Verified application source: `6875ab57cf127d079337c1654b0726232a99677d`; handover documentation follows in a separate commit. Baseline `da67002` and all earlier implementation/review commits are preserved. The original Desktop review ZIP is unchanged and is not the latest release evidence.
 
-## Verified work
+**Readiness:** demonstration-ready and deployment-prepared locally. Broad campus rollout requires agreed response-time/capacity targets and actual hosted/device acceptance. No public push/deployment, paid provisioning or synthetic-model activation occurred.
 
-Both supplied review files were read completely. git apply --check passed on the clean baseline; all eleven patch files were independently reviewed and applied without conflicts or migrations. Fixed session-timezone reporting, occupied-counter and existing-ticket previews, private recall counts/reminders/audio, fresh service selection and keyboard entry. Additional fixes include explicit cohort/event-day labels, full-name data tables, completed-day forecast inputs, compact mobile selection and lower connected polling overhead without raising limits.
+## Completed milestones
 
-## Final test results
+- Rechecked independent-review timezone, occupancy, FIFO, recall/audio, recovery, session, CSV and fallback behavior against disposable databases and actual Chrome.
+- Reduced event amplification with 200 ms coalescing and service-aware private-ticket refresh; retained immediate reconnect recovery and disconnected polling.
+- Preserved the visual identity; compacted mobile chooser guidance, bounded/sorted all 168 forecast cells, corrected populated contrast, enabled keyboard table scrolling and fitted nine active demo tokens on 1080p without hiding any.
+- Added guarded isolated demo setup/start/reset with five services, fifteen counters, distinct fictional staff, 35 historical days, continuous token numbers, ordered arrival/call times and nonoverlapping desk sessions.
+- Generated ten PNG/SVG research figures, executed the complete isolated notebook, documented baseline/three-model evaluation and implemented offline-only observed-data shadow comparison. Synthetic registry entries remain inactive in original, demo and clean-install environments.
+- Executed client-matched k6 cases at 10/50/100/250 clients with concurrent counter operations and actual CPU/RAM/database/event measurements. Preserved earlier failures and harness differences.
+- Verified a source-only copy with fresh npm/Python environments, Prisma/migrations/provisioning, production builds, development proxy, tests and four healthy Docker services. API port configuration now works in an isolated development checkout.
+- Completed actual API/PostgreSQL restart persistence and deadline-bounded stopped-ML fallback on the clean stack. Original, demo and clean stacks are healthy.
+- Prepared final README, academic report/nine diagrams, API/ER/architecture documentation, current provider budgets, production secret template, operations/recovery runbooks, checklist and traceability.
 
-Tests executed 15 December 2026 against isolated databases and actual Windows Google Chrome for Testing159.0.8154.59:
+## Exact verification
 
-- TypeScript/PostgreSQL UTC:26/26 (six files),9.60s.
-- TypeScript/PostgreSQL Asia/Kolkata:26/26 (six files),10.14s. Includes explicit UTC/Kolkata midnight, DST, carry-over cohort/event totals and private recall-count assertions.
-- Python:15/15,21.96s, including real simulation/training/artifact serving. Ruff and pip check passed.
-- Real backend, fresh queueflow_acceptance_verified DB:7/7,101.574s, zero flaky/skipped tests; all migrations/seed/inactive model metadata registered before the run.
-- Labelled preview:6/6,30.137s, zero flaky/skipped tests.
-- Real Web Audio running660Hz starts, repeated recall, mute, interruption/re-enable and no refresh replay verified. Actual desktop Chrome CSV saved/read:269bytes, BOM/header, byte equality and SHA-256 recorded in docs/testing/chrome-csv.json.
-- Strict typecheck, ESLint, production builds, Ruff, pip consistency and npm audit passed; zero npm vulnerabilities.
-- API/web/ML Docker images rebuilt in both stacks; PostgreSQL17 reused with volumes preserved. All four original services and all four isolated services healthy. Actual isolated API/PostgreSQL restart persistence and stopped-ML deadline fallback passed and restored healthy.
-- Real disposable PostgreSQL backup/restore:all11 application table counts/content digests match. Temporary dump/restore DB removed; operations/retention/rollback/monitoring runbook prepared.
-- Clean visual evidence:66 actual captures of22 routes at1440/768/390px, zero page overflow. Representative changed captures inspected; recalled-ticket and200% text evidence included. No production customer export or fabricated analytics.
+| Check                                      | Result                                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| TypeScript/PostgreSQL default UTC          | 26/26, 6 files, 38.63 s                                                                                            |
+| TypeScript/PostgreSQL default Asia/Kolkata | 26/26, 6 files, 44.69 s                                                                                            |
+| Final frozen-source TypeScript suite       | 26/26, 6 files, 15.67 s                                                                                            |
+| Final Python suite                         | 19/19, 40.04 s                                                                                                     |
+| Fresh Python checkout suite                | 19/19, 234.29 s; training/inactive registration and pip check passed                                               |
+| Real API Chrome                            | 7/7, 136.43 s; zero skips/flaky cases                                                                              |
+| Labelled preview Chrome                    | 6/6, 80.18 s; zero skips/flaky cases                                                                               |
+| Static/dependency/build checks             | Strict typecheck, ESLint, Ruff, production builds and pip compatibility passed; npm audit zero vulnerabilities     |
+| Populated forecast                         | All 168 cells retained, keyboard scroll and zero Axe violations at 1440/768/390                                    |
+| Visual evidence                            | 22 routes × 3 widths = 66 real captures; additional 320/375/1024/1280/1920 captures and actual Chrome zoom 2       |
+| Display                                    | Nine active demo tokens fit measured 1920×1080 viewport                                                            |
+| Docker                                     | All 12 original/demo/clean-install containers healthy after rebuild/recovery                                       |
+| Load                                       | 10/50/100/250 functional/error checks pass; zero unexpected customer HTTP and worker errors                        |
+| Queue invariants                           | 1179 retained benchmark records; zero FIFO, duplicate desk/number or session-overlap violations                    |
+| Demo invariants                            | 4126 fictional records at final check; all four invariant counts zero                                              |
+| Privacy                                    | Git-visible release text checked against generated local secrets, sensitive filenames and UTF-8; no matches/errors |
 
-## Runtime and privacy
+[Structured results](docs/testing/release-results.json), [load report](docs/performance/performance-report.md), [final assessment](FINAL_REPORT.md), [checklist](RELEASE_CHECKLIST.md) and [traceability](REQUIREMENTS_TRACEABILITY.md) are the authoritative handover evidence.
 
-Main app with preserved data:http://localhost:8080. Separate clean demo:http://127.0.0.1:8081 (different cookie host). Original PostgreSQL5432; isolated review PostgreSQL55432. Their volumes remain separate. Transient host development servers may also run; Docker is the reference. Review/acceptance databases are disposable verification data; original data was not cleared.
+## Review locations and private state
 
-Credentials remain ignored in .env/LOCAL_ACCESS.md. Raw browser reports/traces can contain credential step values; never commit or externally share them. Source, sanitised aggregate evidence and screenshots are recorded in the verified review-fixes commits; inspect git log/status for exact revisions. Original external report is retained verbatim in docs/reviews/independent-review-2026-12-15.md. The existing Desktop QueueFlow-Review.zip remains the earlier baseline snapshot and was not replaced.
+- Original full stack: http://localhost:8080. Existing data and local accounts are preserved; `LOCAL_ACCESS.md` remains ignored.
+- Fictional presentation: http://127.0.0.1:8082. Generated credentials: ignored `.demo/ACCESS.md`. Seed contains 4,121 records; subsequent real presentation/audit actions add explicitly fictional records. See DEMO_GUIDE.md.
+- Clean installation: http://127.0.0.1:8084, database loopback 55435; private source-only copy and logs remain under ignored `.verification/clean-install`.
+- Disposable rate/load project on 8083/55434 is stopped after measurement; its volumes/evidence are preserved. Review PostgreSQL on 55432 remains available for disposable tests; review API/web/ML remain paused.
+- Never publish `.env`, `.demo`, `.performance`, local access files, raw Playwright reports/traces, generated CSVs, datasets, model binaries, caches or database dumps. Raw browser reports can include password-fill values. Safe aggregates/screenshots only are committed.
 
-## Limits and continuation
+## Remaining external and capacity gates
 
-Public rollout remains on hold. No deployment, purchase, remote push or synthetic-model activation occurred. Actual HTTPS/cookies/CSRF/origins/WSS, separate-phone QR/lock/audio, intended TV, campus active-ticket/inference load, provider backup recovery/alerts and hosted CI require the real environment. Retention/recovery objectives are proposals, not guarantees. Historical partial operating-day coverage is unknown without opening-hours data.
+At 250 clients, API P95 is 9,998.99 ms and event-handler P95 9,433.75 ms. This bounded protocol pass is not acceptable evidence of universal campus responsiveness or a sustained-load SLA. Agree latency/error targets and a pilot envelope, then validate the chosen infrastructure and actual campus NAT behavior. The archived amplified-CSRF failure remains available; the corrected worker matches the application's cached session behavior.
 
-Connected safety refresh is60s; disconnected snapshot/ticket polling remains15/10s, with immediate reconnect fetch. Local modeled HTTP counts were3000 versus2200 with100 anonymous readers/ten refresh rounds; this is not campus capacity, and private null-ticket reads/independent timers limit inference. Physical audible delivery is not certified. Synthetic models remain inactive and the mathematical baseline operational.
+Headed Windows Chrome reproduced empty clipboard reads on a focused blank page; headless Chrome passed the same assertion. Actual headed CSV saving passed before that check. The content assertion was retained. Print invocation and real authenticated PDF are tested separately; native printing is not claimed. Native computer-use window binding also failed after recovery, so native tab zoom was verified through a disposable Chrome profile and actual tab API instead.
 
-Use npm.cmd on Windows. Loopback/Docker/Git writes require escalated execution in this sandbox. Do not spawn agents or provision public resources. Preserve secrets, existing data and Git history. The next phase is authorised hosted/device acceptance; no manual product assembly is required.
+Provider accounts/cost approval, allocated domains, hosted HTTPS/session/WSS, hosted CI, monitoring/alerts, backup restoration/recovery objectives, physical QR/phone/background-audio/TV and formal assistive-technology acceptance remain open. Always keep synthetic models inactive; only independently validated observed artifacts may be promoted. Multi-organisation signup and distributed API replicas remain outside the implemented MVP.
+
+No further source assembly or manual implementation is required for local review. Future work starts from this verified source and the explicit release gates, not from old temporary checkpoints.

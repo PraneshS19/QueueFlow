@@ -1,0 +1,171 @@
+{
+  "status": "local_release_verified_external_gates_open",
+  "date": "2026-12-16",
+  "branch": "codex/final-release-preparation",
+  "baselineCommit": "da67002",
+  "typescriptUTC": {
+    "passed": 26,
+    "files": 6,
+    "durationSeconds": 38.63
+  },
+  "typescriptAsiaKolkata": {
+    "passed": 26,
+    "files": 6,
+    "durationSeconds": 44.69
+  },
+  "finalTypescript": {
+    "passed": 26,
+    "files": 6,
+    "durationSeconds": 15.67
+  },
+  "python": {
+    "passed": 19,
+    "durationSeconds": 40.04
+  },
+  "cleanPython": {
+    "passed": 19,
+    "durationSeconds": 234.29
+  },
+  "staticChecks": [
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "durationSeconds": 15.441
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "durationSeconds": 9.863
+    },
+    {
+      "name": "typescript",
+      "exitCode": 0,
+      "durationSeconds": 17.705
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "durationSeconds": 17.444
+    },
+    {
+      "name": "python",
+      "exitCode": 0,
+      "durationSeconds": 42.099
+    },
+    {
+      "name": "ruff",
+      "exitCode": 0,
+      "durationSeconds": 1.695
+    },
+    {
+      "name": "pip",
+      "exitCode": 0,
+      "durationSeconds": 4.941
+    }
+  ],
+  "npmVulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "cleanInstallation": "passed; source-only, new npm/Python environments, isolated DB, Prisma/migrations/seed, 26 tests, build and all four Docker services, actual development proxy also verified",
+  "visualMatrix": {
+    "captures": 66,
+    "productionRoutes": 22,
+    "widths": [1440, 768, 390],
+    "documentOverflowCount": 0
+  },
+  "actualBrowserZoom": {
+    "zoom": 2,
+    "innerWidth": 713,
+    "innerHeight": 394,
+    "outerWidth": 1442,
+    "devicePixelRatio": 2.5,
+    "overflow": false
+  },
+  "notebook": "all research cells and ten figure displays executed successfully with isolated profile; process exit 0",
+  "demoWorkflow": {
+    "passed": true,
+    "service": "Fee payments",
+    "positionAtJoin": 1,
+    "estimateAtJoin": 1,
+    "calledNextOwnTicket": true,
+    "recallCount": 1,
+    "finalStatus": "COMPLETED",
+    "completedBefore": 1,
+    "completedAfter": 2,
+    "completionDelta": 1
+  },
+  "load": {
+    "cases": [10, 50, 100, 250],
+    "allBusinessChecksPassed": true,
+    "unexpectedCustomerHttpErrors": 0,
+    "staffWorkerErrors": 0,
+    "apiP95MsAt250": 9998.9927,
+    "eventHandlerP95MsAt250": 9433.75,
+    "limitations": "Bounded protocol workload, not 250 rendered React browsers or sustained campus capacity. Earlier amplified-CSRF failure retained separately."
+  },
+  "browser": {
+    "name": "Google Chrome for Testing 159.0.8154.59 Windows",
+    "mode": "headless desktop viewport",
+    "results": {
+      "real": {
+        "stats": {
+          "total": 7,
+          "expected": 7,
+          "unexpected": 0,
+          "flaky": 0,
+          "skipped": 0,
+          "ok": true
+        },
+        "durationMs": 136433.54900000003,
+        "startTime": 1797406824042
+      },
+      "mock": {
+        "stats": {
+          "total": 6,
+          "expected": 6,
+          "unexpected": 0,
+          "flaky": 0,
+          "skipped": 0,
+          "ok": true
+        },
+        "durationMs": 80181.784,
+        "startTime": 1797406964209
+      }
+    },
+    "headedLimitation": "Fresh headed run passed 6/7; clipboard writes read back empty even on a focused blank page. CSV saving/byte equality passed before that assertion. No native clipboard pass claimed.",
+    "harness": "Captures print invocation, renders the real authenticated print page to PDF in a separate Chrome process; content/byte and business assertions retained."
+  },
+  "externalGates": [
+    "approved hosting/accounts/domains",
+    "hosted HTTPS/session/WSS and restore",
+    "physical devices, QR/background audio/TV",
+    "formal assistive-technology review",
+    "hosted CI",
+    "observed model validation"
+  ],
+  "privacy": "No generated local secrets or invalid UTF-8 in Git-visible release text; raw traces, filled environments, datasets and credentials excluded",
+  "verifiedSourceCommit": "6875ab57cf127d079337c1654b0726232a99677d",
+  "restartAndOutage": {
+    "exitCode": 0,
+    "apiRestartTicketAndSession": true,
+    "postgresRestartTicket": true,
+    "stoppedMlBaselineUnderMs": 3000
+  },
+  "containerHealthEvidence": "release-container-health.json",
+  "visualEvidence": "release-visual-checks.json",
+  "cleanDevelopmentEvidence": "clean-development.json",
+  "syntheticModelPolicy": "model-policy.json",
+  "queueInvariantEvidence": "../performance/queue-invariants.json",
+  "academicDiagrams": {
+    "count": 9,
+    "parsedAndRendered": true,
+    "formats": ["SVG", "PNG"],
+    "manifest": "../academic/figures/manifest.json",
+    "renderer": "Mermaid 12.4.1, temporary tooling only"
+  }
+}

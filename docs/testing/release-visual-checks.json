@@ -1,0 +1,54 @@
+[
+  {
+    "route": "/admin/predictions",
+    "width": 1440,
+    "all168CellsRetained": true,
+    "keyboardScroll": true,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "route": "/admin/predictions",
+    "width": 768,
+    "all168CellsRetained": true,
+    "keyboardScroll": true,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "route": "/admin/predictions",
+    "width": 390,
+    "all168CellsRetained": true,
+    "keyboardScroll": true,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "route": "/services",
+    "width": 320,
+    "overflow": false
+  },
+  {
+    "route": "/services",
+    "width": 375,
+    "overflow": false
+  },
+  {
+    "route": "/services",
+    "width": 1024,
+    "overflow": false
+  },
+  {
+    "route": "/services",
+    "width": 1280,
+    "overflow": false
+  },
+  {
+    "route": "/display",
+    "width": 1920,
+    "overflow": false,
+    "viewportHeight": 1080,
+    "allNineActiveDemoTokensFit": true,
+    "verticalFitAssertionPassed": true
+  }
+]

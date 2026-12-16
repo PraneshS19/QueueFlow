@@ -1,0 +1,37 @@
+[
+  {
+    "name": "typecheck",
+    "exitCode": 0,
+    "durationSeconds": 15.441
+  },
+  {
+    "name": "lint",
+    "exitCode": 0,
+    "durationSeconds": 9.863
+  },
+  {
+    "name": "typescript",
+    "exitCode": 0,
+    "durationSeconds": 17.705
+  },
+  {
+    "name": "build",
+    "exitCode": 0,
+    "durationSeconds": 17.444
+  },
+  {
+    "name": "python",
+    "exitCode": 0,
+    "durationSeconds": 42.099
+  },
+  {
+    "name": "ruff",
+    "exitCode": 0,
+    "durationSeconds": 1.695
+  },
+  {
+    "name": "pip",
+    "exitCode": 0,
+    "durationSeconds": 4.941
+  }
+]
