@@ -173,7 +173,7 @@ The [REST and Socket.IO contract](docs/api/README.md) describes endpoints, cooki
 
 ### Automated testing
 
-The performance-source record includes 26 TypeScript, 19 Python, 7 real-stack Chrome and 6 isolated preview Chrome tests. The final UI adds a preview regression for the sticky service cards. See [testing commands](docs/testing.md), [historical evidence](docs/testing/optimisation-regression.json), and the [GitHub workflow](.github/workflows/ci.yml) for the current suite.
+The fresh publication checkout passed **59 tests** across 26 TypeScript, 19 Python, 7 real-stack Chrome and 7 isolated preview Chrome tests. See [publication verification](docs/testing/publication.md), [testing commands](docs/testing.md) and the [GitHub workflow](.github/workflows/ci.yml).
 
 ## Deployment architecture
 
