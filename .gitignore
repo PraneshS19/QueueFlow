@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .env
-.env.*.local
+.env.*
+!.env.example
+!.env.production.example
 .venv/
 __pycache__/
 .pytest_cache/
@@ -19,3 +21,16 @@ LOCAL_ACCESS.md
 .demo/
 
 .performance/
+build/
+.cache/
+.vite/
+venv/
+ACCESS.md
+*.pem
+*.key
+*.bak
+*.dump
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

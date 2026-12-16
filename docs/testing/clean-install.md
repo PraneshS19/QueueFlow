@@ -8,7 +8,7 @@ From the repository root:
 node scripts/verify-clean-install.mjs
 ```
 
-The verifier refuses to overwrite an existing `.verification/clean-install` directory. It copies only Git-visible source/documentation, excludes dependencies, build output, private environments and generated credentials, then creates fresh random local credentials. The isolated Compose project is `queueflow-clean-install`; the original application, databases and volumes remain intact.
+The verifier refuses to overwrite an existing `.verification/clean-install` directory. It copies tracked source and documentation, excludes dependencies, build output and private environments, and creates fresh random local credentials. The default Compose project is `queueflow-clean-install`. For another independent run, supply a fresh `QF_CLEAN_INSTALL_NAME` such as `clean-install-release` and unused `QF_CLEAN_DATABASE_PORT` and `QF_CLEAN_WEB_PORT` values. The name scopes the directory, logs and Compose project.
 
 The exact sequence in that new directory is `npm ci`, `npm run setup`, `npm run typecheck`, `npm test`, `npm run build`, `docker compose up --build -d --wait`, then actual SPA/API/readiness/service HTTP checks. Setup starts its separate PostgreSQL, applies migrations, generates Prisma through installation and provisions development users. Docker builds and starts the frontend, API and Flask runtime. It intentionally does not seed fictional history into the basic development database.
 

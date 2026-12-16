@@ -1,5 +1,7 @@
 name: Verify QueueFlow
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -24,12 +26,14 @@ jobs:
       NODE_ENV: test
       WEB_ORIGIN: http://127.0.0.1:5173
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: pip
@@ -70,17 +74,18 @@ jobs:
           done
           $ready || { cat /tmp/queueflow-mock.log; exit 1; }
           E2E_MODE=mock E2E_BASE_URL=http://127.0.0.1:5174 E2E_REPORT_DIR=playwright-report/mock E2E_RESULTS_DIR=test-results/mock npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: verification-evidence
+          name: synthetic-model-evaluation
+          retention-days: 14
           path: |
-            playwright-report
-            test-results
             docs/machine-learning/evaluation.json
             docs/machine-learning/figures
   containers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: docker build -f apps/api/Dockerfile . && docker build -f apps/web/Dockerfile . && docker build services/ml

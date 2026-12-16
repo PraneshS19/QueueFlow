@@ -4,7 +4,7 @@ node_modules
 **/.venv
 .git
 .env
-.env.*.local
+.env.*
 LOCAL_ACCESS.md
 .verification
 *.log
@@ -19,3 +19,16 @@ docs/design/audit
 .demo
 
 .performance/
+**/build
+**/coverage
+**/.cache
+**/.vite
+**/venv
+**/ACCESS.md
+**/*.pem
+**/*.key
+**/*.bak
+**/*.dump
+**/.pytest_cache
+**/services/ml/data/**/*.csv
+**/services/ml/models/*.joblib
